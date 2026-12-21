@@ -43,34 +43,40 @@ SOFTWARE.
   main { padding: clamp(2rem, 8vw, 6rem); max-width: 48rem; }
   .logo {
     display: block;
-    width: 84px;
-    height: 84px;
-    margin-bottom: 1.5rem;
-    /* Cuts the 21 x 21 frame into 3px dots with 1px gaps. */
-    -webkit-mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 0 4px), repeating-linear-gradient(#000 0 3px, transparent 0 4px);
-    -webkit-mask-composite: source-in;
-    mask: repeating-linear-gradient(90deg, #000 0 3px, transparent 0 4px), repeating-linear-gradient(#000 0 3px, transparent 0 4px);
-    mask-composite: intersect;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 1.25rem;
   }
-  /* A strip of 40 frames, 84px each, stepped through once per loop. */
+  /* Cuts the 21 x 21 frame into dots. Half-pixel gaps need a high-density screen. */
+  @media (min-resolution: 2dppx) {
+    .logo {
+      -webkit-mask: repeating-linear-gradient(90deg, #000 0 1.5px, transparent 0 2px), repeating-linear-gradient(#000 0 1.5px, transparent 0 2px);
+      -webkit-mask-composite: source-in;
+      mask: repeating-linear-gradient(90deg, #000 0 1.5px, transparent 0 2px), repeating-linear-gradient(#000 0 1.5px, transparent 0 2px);
+      mask-composite: intersect;
+    }
+  }
+  /* A strip of 40 frames, 42px each, stepped through once per loop. */
   .logo span {
     display: block;
     height: 100%;
     background: currentColor;
     image-rendering: pixelated;
-    -webkit-mask: var(--vortex) 0 0 / 84px 3360px no-repeat;
-    mask: var(--vortex) 0 0 / 84px 3360px no-repeat;
+    -webkit-mask: var(--vortex) 0 0 / 42px 1680px no-repeat;
+    mask: var(--vortex) 0 0 / 42px 1680px no-repeat;
     animation: vortex 2600ms steps(40, jump-none) infinite;
   }
   @keyframes vortex {
-    to { -webkit-mask-position: 0 -3276px; mask-position: 0 -3276px; }
+    to { -webkit-mask-position: 0 -1638px; mask-position: 0 -1638px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .logo span { animation: none; }
   }
   h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
   p { max-width: 28rem; font-size: 1.125rem; color: #666; line-height: 1.6; margin-bottom: 2rem; }
-  a {
+  p a { color: #1a1a1a; text-decoration: underline; text-decoration-color: #bbb; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s ease; }
+  p a:hover { text-decoration-color: currentColor; }
+  .button {
     display: inline-block;
     font-size: 1rem;
     color: #1a1a1a;
@@ -80,15 +86,15 @@ SOFTWARE.
     padding: 0.625rem 1rem;
     transition: border-color 0.2s ease, background 0.2s ease;
   }
-  a:hover { border-color: #1a1a1a; background: #fafafa; }
+  .button:hover { border-color: #1a1a1a; background: #fafafa; }
 </style>
 </head>
 <body>
   <main>
     <div class="logo" aria-hidden="true"><span></span></div>
     <h1>Arturo Liranzo</h1>
-    <p>Designing products at eMoney. Hacking on Ritmo, the fastest way to write drum notation.</p>
-    <a href="mailto:arturolzo@gmail.com">Get in touch</a>
+    <p>Designing products at <a href="https://emoneyadvisor.com/">eMoney</a>. Hacking on <a href="https://artlzo.github.io/ritmo/">Ritmo</a>, the fastest way to write drum notation.</p>
+    <a class="button" href="mailto:arturolzo@gmail.com">Get in touch</a>
   </main>
 </body>
 </html>
