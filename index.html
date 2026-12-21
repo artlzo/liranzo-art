@@ -4,23 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arturo — Product Designer</title>
+<!--
+The logo is the Vortex spinner from https://loading.dev, adapted to plain CSS.
+
+MIT License
+
+Copyright (c) 2026 Jakub Krehel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <style>
+  :root { --vortex: url("data:image/png;base64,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"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
     background: #ffffff;
     color: #1a1a1a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
-  main { text-align: center; padding: 2rem; max-width: 36rem; }
+  main { padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem); max-width: 48rem; }
+  .logo {
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 3.25rem;
+  }
+  /* Cuts the 21 x 21 frame into dots. Half-pixel gaps need a high-density screen. */
+  @media (min-resolution: 2dppx) {
+    .logo {
+      -webkit-mask: repeating-linear-gradient(90deg, #000 0 1.5px, transparent 0 2px), repeating-linear-gradient(#000 0 1.5px, transparent 0 2px);
+      -webkit-mask-composite: source-in;
+      mask: repeating-linear-gradient(90deg, #000 0 1.5px, transparent 0 2px), repeating-linear-gradient(#000 0 1.5px, transparent 0 2px);
+      mask-composite: intersect;
+    }
+  }
+  /* A strip of 40 frames, 42px each, stepped through once per loop. */
+  .logo span {
+    display: block;
+    height: 100%;
+    background: currentColor;
+    image-rendering: pixelated;
+    -webkit-mask: var(--vortex) 0 0 / 42px 1680px no-repeat;
+    mask: var(--vortex) 0 0 / 42px 1680px no-repeat;
+    animation: vortex 2600ms steps(40, jump-none) infinite;
+  }
+  @keyframes vortex {
+    to { -webkit-mask-position: 0 -1638px; mask-position: 0 -1638px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo span { animation: none; }
+  }
   h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-  p { font-size: 1.125rem; color: #666; line-height: 1.6; margin-bottom: 2rem; }
-  a {
+  p { max-width: 28rem; font-size: 1.125rem; color: #666; line-height: 1.6; margin-bottom: 2rem; }
+  p a { color: #1a1a1a; text-decoration: underline; text-decoration-color: #bbb; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s ease; }
+  p a:hover { text-decoration-color: currentColor; }
+  .button {
     display: inline-block;
     font-size: 1rem;
     color: #1a1a1a;
@@ -30,14 +86,15 @@
     padding: 0.625rem 1rem;
     transition: border-color 0.2s ease, background 0.2s ease;
   }
-  a:hover { border-color: #1a1a1a; background: #fafafa; }
+  .button:hover { border-color: #1a1a1a; background: #fafafa; }
 </style>
 </head>
 <body>
   <main>
+    <div class="logo" aria-hidden="true"><span></span></div>
     <h1>Arturo Liranzo</h1>
-    <p>Product designer at eMoney Advisor.</p>
-    <a href="mailto:arturolzo@gmail.com">Get in touch</a>
+    <p>Designing products at <a href="https://emoneyadvisor.com/">eMoney</a>. Hacking on <a href="https://artlzo.github.io/ritmo/">Ritmo</a>, the fastest way to write drum notation.</p>
+    <a class="button" href="mailto:arturolzo@gmail.com">Get in touch</a>
   </main>
 </body>
 </html>
