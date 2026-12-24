@@ -5,7 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CV — Arturo Liranzo</title>
 <meta name="description" content="Work experience of Arturo Liranzo, product designer.">
+<!--
+The logo is the Vortex spinner from https://loading.dev, adapted to plain CSS.
+
+MIT License
+
+Copyright (c) 2026 Jakub Krehel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 <style>
+  :root { --vortex: url("data:image/png;base64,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"); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -15,103 +41,359 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  main { padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem); max-width: 60rem; }
+  main { --step: 1.875rem; padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem); max-width: 76rem; }
+  .logo {
+    display: block;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 3.25rem;
+    color: inherit;
+  }
+  /* Cuts the 21 x 21 frame into dots. Half-pixel gaps need a high-density screen. */
+  @media (min-resolution: 2dppx) {
+    .logo {
+      -webkit-mask: repeating-linear-gradient(90deg, #000 0 1.5px, transparent 0 2px), repeating-linear-gradient(#000 0 1.5px, transparent 0 2px);
+      -webkit-mask-composite: source-in;
+      mask: repeating-linear-gradient(90deg, #000 0 1.5px, transparent 0 2px), repeating-linear-gradient(#000 0 1.5px, transparent 0 2px);
+      mask-composite: intersect;
+    }
+  }
+  /* A strip of 40 frames, 42px each, stepped through once per loop. */
+  .logo span {
+    display: block;
+    height: 100%;
+    background: currentColor;
+    image-rendering: pixelated;
+    -webkit-mask: var(--vortex) 0 0 / 42px 1680px no-repeat;
+    mask: var(--vortex) 0 0 / 42px 1680px no-repeat;
+    animation: vortex 2600ms steps(40, jump-none) infinite;
+  }
+  @keyframes vortex {
+    to { -webkit-mask-position: 0 -1638px; mask-position: 0 -1638px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo span { animation: none; }
+  }
+  h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.75rem; }
   a { color: #1a1a1a; text-decoration: underline; text-decoration-color: #bbb; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s ease; }
   a:hover { text-decoration-color: currentColor; }
-  h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin: 2rem 0 0.75rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  h2 { font-size: 1.125rem; font-weight: 650; margin: 4rem 0 2rem; }
-  .jobs { list-style: none; }
-  .jobs > li { display: grid; grid-template-columns: 8rem 1fr; margin-bottom: 2.5rem; break-inside: avoid; }
-  .jobs > li:last-child { margin-bottom: 0; }
-  .dates { color: #666; font-variant-numeric: tabular-nums; }
-  h3 { font-size: 1rem; font-weight: 650; }
-  .jobs p, .jobs ul { max-width: 36rem; color: #666; margin-top: 0.5rem; }
-  .jobs p.dates { margin-top: 0; }
-  .jobs ul { padding-left: 1.125rem; list-style: disc; }
-  @media (max-width: 40rem) {
-    .jobs > li { grid-template-columns: 1fr; }
+  :focus-visible { outline: 2px solid #1a1a1a; outline-offset: 0.25rem; border-radius: 0.25rem; }
+
+  .bar { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-top: 4rem; padding-bottom: 0.75rem; }
+  .play {
+    font: inherit;
+    color: #1a1a1a;
+    background: none;
+    border: 1px solid #e2e2e2;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .play:hover { border-color: #1a1a1a; background: #fafafa; }
+  .play[aria-pressed="true"] { color: #fff; background: #1a1a1a; border-color: #1a1a1a; }
+  .years, .track { display: grid; grid-template-columns: repeat(14, var(--step)); flex: none; }
+  .years { font-size: 0.75rem; line-height: 1; color: #767676; text-align: center; font-variant-numeric: tabular-nums; }
+  .years .now { color: #1a1a1a; font-weight: 650; }
+
+  .jobs { list-style: none; border-bottom: 1px solid #ececec; }
+  .jobs > li { border-top: 1px solid #ececec; break-inside: avoid; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.875rem 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .job strong { display: block; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; transition: color 0.25s ease; }
+  .job span { color: #666; font-variant-numeric: tabular-nums; }
+  .job strong::after { content: "+"; content: "+" / ""; display: inline-block; margin-left: 0.5rem; font-weight: 400; color: #999; transition: transform 0.2s ease; }
+  details[open] .job strong::after { transform: rotate(45deg); }
+  summary:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .about { max-width: 38rem; padding: 0.25rem 0 1.75rem; color: #666; }
+  .about > * + * { margin-top: 0.5rem; }
+  .about ul { padding-left: 1.125rem; list-style: disc; }
+
+  /* One cell per year. Years in the role are discs cut into dots, like the logo. */
+  .track i { position: relative; height: var(--step); }
+  .track i::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #d9d9d9;
+  }
+  .track i.hit:not(.wait)::before {
+    width: 22px;
+    height: 22px;
+    background: #1a1a1a;
+    -webkit-mask: radial-gradient(circle, #000 0.8px, transparent 1.2px) 0 0 / 2.75px 2.75px;
+    mask: radial-gradient(circle, #000 0.8px, transparent 1.2px) 0 0 / 2.75px 2.75px;
+  }
+  .track i.now::before { background: #1a1a1a; }
+  .track i.hit.now::before { -webkit-mask: none; mask: none; animation: hit 0.28s ease-out; }
+  @keyframes hit { from { transform: scale(1.35); } }
+  .playing strong { color: #b8b8b8; }
+  .playing .sounding strong { color: #1a1a1a; transition-duration: 0s; }
+
+  @media (max-width: 56rem) {
+    main { --step: calc((100vw - 2 * clamp(2rem, 8vw, 6rem)) / 14); }
+    .bar { flex-direction: column; align-items: start; }
+    summary { flex-direction: column; align-items: start; gap: 0.5rem; }
+    .job strong { font-size: 1.375rem; }
+  }
+  @media (max-width: 26rem) {
+    .track i.hit:not(.wait)::before { width: 19.25px; height: 19.25px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track i.hit.now::before { animation: none; }
+    .job strong, .job strong::after { transition: none; }
   }
   @media print {
     main { padding: 0; }
-    h2 { margin: 2rem 0 1rem; }
-    .jobs > li { margin-bottom: 1.25rem; }
+    .logo, .bar, .track, .job strong::after { display: none; }
+    .jobs { margin-top: 1.5rem; }
+    summary { padding: 0.5rem 0 0; }
+    .about { max-width: none; padding-bottom: 0.75rem; }
   }
 </style>
 </head>
 <body>
   <main>
-    <a href="/">Home</a>
+    <a class="logo" href="/" aria-label="Home"><span></span></a>
     <h1>Arturo Liranzo</h1>
     <div class="links">
       <a href="https://www.linkedin.com/in/arturo-liranzo-08b07868/">LinkedIn</a>
       <a href="mailto:arturolzo@gmail.com">Email</a>
     </div>
 
-    <h2>Work experience</h2>
+    <h2 class="sr">Work experience</h2>
+    <div class="bar">
+      <button class="play" type="button" aria-pressed="false" hidden>Play my career</button>
+      <div class="years" aria-hidden="true"><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span></div>
+    </div>
     <ol class="jobs">
       <li>
-        <p class="dates">Now</p>
-        <div>
-          <h3>Product Designer at <a href="https://emoneyadvisor.com/">eMoney</a></h3>
-        </div>
+        <details>
+          <summary>
+            <span class="job"><strong>eMoney</strong><span>Product Designer, Now</span></span>
+            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i></span>
+          </summary>
+          <div class="about">
+            <p><a href="https://emoneyadvisor.com/">emoneyadvisor.com</a></p>
+          </div>
+        </details>
       </li>
       <li>
-        <p class="dates">2023–2024</p>
-        <div>
-          <h3>UX Designer at Acclivity Health</h3>
-          <p>Sole designer, responsible for all aspects of design from research to implementation.</p>
-        </div>
+        <details>
+          <summary>
+            <span class="job"><strong>Acclivity Health</strong><span>UX Designer, 2023–2024</span></span>
+            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i></i><i></i></span>
+          </summary>
+          <div class="about">
+            <p>Sole designer, responsible for all aspects of design from research to implementation.</p>
+          </div>
+        </details>
       </li>
       <li>
-        <p class="dates">2022–2023</p>
-        <div>
-          <h3>Senior Product Designer at Signal Advisors</h3>
-          <p>Lead designer responsible for shaping all wealth-related products and bringing them from idea to market, from revamping the ticketing service to integrating investment accounts and portfolios into the web platform.</p>
-        </div>
+        <details>
+          <summary>
+            <span class="job"><strong>Signal Advisors</strong><span>Senior Product Designer, 2022–2023</span></span>
+            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i></span>
+          </summary>
+          <div class="about">
+            <p>Lead designer responsible for shaping all wealth-related products and bringing them from idea to market, from revamping the ticketing service to integrating investment accounts and portfolios into the web platform.</p>
+          </div>
+        </details>
       </li>
       <li>
-        <p class="dates">2019–2022</p>
-        <div>
-          <h3>Senior Product Designer at DEPT (formerly Rocket Insights)</h3>
-          <p>Designed enterprise and consumer products in embedded, cross-functional teams.</p>
-          <ul>
-            <li>Led the design of international internal and consumer products for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</li>
-            <li>Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</li>
-            <li>Took part in week-long design sprints to help clients envision products and quickly validate them with consumers.</li>
-          </ul>
-        </div>
+        <details>
+          <summary>
+            <span class="job"><strong>DEPT</strong><span>Senior Product Designer, 2019–2022</span></span>
+            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i></span>
+          </summary>
+          <div class="about">
+            <p>Formerly Rocket Insights. Designed enterprise and consumer products in embedded, cross-functional teams.</p>
+            <ul>
+              <li>Led the design of international internal and consumer products for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</li>
+              <li>Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</li>
+              <li>Took part in week-long design sprints to help clients envision products and quickly validate them with consumers.</li>
+            </ul>
+          </div>
+        </details>
       </li>
       <li>
-        <p class="dates">2017–2019</p>
-        <div>
-          <h3>Senior Interface Designer at <a href="https://www.patientslikeme.com/">PatientsLikeMe</a></h3>
-          <p>Responsible for the interface design, visual design, and design systems of the iOS and Android apps. Evolved the branding and social media content, and supported the product and marketing teams.</p>
-          <p>Led internal workshops on prototyping, design systems, and design best practices. Helped move the team to Figma, which improved efficiency and communication across scrum teams and stakeholders.</p>
-        </div>
+        <details>
+          <summary>
+            <span class="job"><strong>PatientsLikeMe</strong><span>Senior Interface Designer, 2017–2019</span></span>
+            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </summary>
+          <div class="about">
+            <p>Responsible for the interface design, visual design, and design systems of the iOS and Android apps. Evolved the branding and social media content, and supported the product and marketing teams.</p>
+            <p>Led internal workshops on prototyping, design systems, and design best practices. Helped move the team to Figma, which improved efficiency and communication across scrum teams and stakeholders.</p>
+          </div>
+        </details>
       </li>
       <li>
-        <p class="dates">2016–2017</p>
-        <div>
-          <h3>Lead Digital Designer at Blossom Creative</h3>
-          <p>Led design of user interfaces, e-commerce websites, branding, and communications materials. Mentored and guided interns.</p>
-        </div>
+        <details>
+          <summary>
+            <span class="job"><strong>Blossom Creative</strong><span>Lead Digital Designer, 2016–2017</span></span>
+            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </summary>
+          <div class="about">
+            <p>Led design of user interfaces, e-commerce websites, branding, and communications materials. Mentored and guided interns.</p>
+          </div>
+        </details>
       </li>
       <li>
-        <p class="dates">2014–2016</p>
-        <div>
-          <h3>Graphic/UI Designer at CV Family Corporation</h3>
-          <p>Helped create visual identity systems, packaging, communications, and email marketing campaigns for internal automotive brands. Designed and prototyped the first version of a consumer mobile app.</p>
-        </div>
+        <details>
+          <summary>
+            <span class="job"><strong>CV Family Corporation</strong><span>Graphic/UI Designer, 2014–2016</span></span>
+            <span class="track" aria-hidden="true"><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </summary>
+          <div class="about">
+            <p>Helped create visual identity systems, packaging, communications, and email marketing campaigns for internal automotive brands. Designed and prototyped the first version of a consumer mobile app.</p>
+          </div>
+        </details>
       </li>
       <li>
-        <p class="dates">2013–2014</p>
-        <div>
-          <h3>Digital Designer at Shift Digital Media</h3>
-          <p>Designed websites, digital communications materials, and visual identities.</p>
-        </div>
+        <details>
+          <summary>
+            <span class="job"><strong>Shift Digital Media</strong><span>Digital Designer, 2013–2014</span></span>
+            <span class="track" aria-hidden="true"><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </summary>
+          <div class="about">
+            <p>Designed websites, digital communications materials, and visual identities.</p>
+          </div>
+        </details>
       </li>
     </ol>
   </main>
+  <script>
+    // The work history is a drum pattern: each year is a step, each role an instrument.
+    const STEPS = 14;
+    const STEP_SECONDS = 0.17;
+    const jobs = document.querySelector('.jobs');
+    const button = document.querySelector('.play');
+    const years = [...document.querySelectorAll('.years span')];
+    const rows = [...jobs.children].map(el => ({ el, cells: [...el.querySelectorAll('.track i')] }));
+    const hits = (row, step) => row.cells[step].classList.contains('hit');
+
+    function show(step) {
+      years.forEach((year, i) => year.classList.toggle('now', i === step));
+      rows.forEach(row => {
+        row.cells.forEach((cell, i) => cell.classList.toggle('now', i === step));
+        row.el.classList.toggle('sounding', step >= 0 && hits(row, step));
+      });
+    }
+
+    let ctx, out, noise;
+    function setUpAudio() {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      out = ctx.createDynamicsCompressor();
+      out.connect(ctx.destination);
+      noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate);
+      const data = noise.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    }
+    function envelope(source, time, volume, length) {
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(volume, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + length);
+      source.connect(gain).connect(out);
+    }
+    function tone(time, from, to, volume, length) {
+      const osc = ctx.createOscillator();
+      osc.frequency.setValueAtTime(from, time);
+      osc.frequency.exponentialRampToValueAtTime(to, time + length / 2);
+      envelope(osc, time, volume, length);
+      osc.start(time);
+      osc.stop(time + length);
+    }
+    function hiss(time, type, frequency, volume, length) {
+      const source = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      source.buffer = noise;
+      filter.type = type;
+      filter.frequency.value = frequency;
+      source.connect(filter);
+      envelope(filter, time, volume, length);
+      source.start(time);
+      source.stop(time + length);
+    }
+    const kick = t => tone(t, 150, 45, 0.9, 0.3);
+    const snare = t => { hiss(t, 'highpass', 1500, 0.4, 0.16); tone(t, 220, 160, 0.3, 0.1); };
+    // Top row to bottom row.
+    const drums = [
+      t => { kick(t); hiss(t, 'highpass', 6000, 0.2, 0.3); },
+      t => tone(t, 130, 80, 0.7, 0.3),
+      snare,
+      t => hiss(t, 'highpass', 8000, 0.22, 0.05),
+      t => hiss(t, 'bandpass', 9000, 0.35, 0.18),
+      snare,
+      t => hiss(t, 'highpass', 7000, 0.25, 0.06),
+      kick,
+    ];
+
+    let frame = 0;
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      show(-1);
+      jobs.classList.remove('playing');
+      button.setAttribute('aria-pressed', 'false');
+      button.textContent = 'Play my career';
+      if (ctx) ctx.suspend();
+    }
+    async function play() {
+      if (!ctx) setUpAudio();
+      endIntro();
+      button.setAttribute('aria-pressed', 'true');
+      button.textContent = 'Stop';
+      await ctx.resume();
+      if (button.getAttribute('aria-pressed') !== 'true') return;
+      jobs.classList.add('playing');
+      const start = ctx.currentTime + 0.08;
+      let next = 0, shown = -1;
+      (function tick() {
+        while (start + next * STEP_SECONDS < ctx.currentTime + 0.1) {
+          rows.forEach((row, i) => hits(row, next % STEPS) && drums[i](start + next * STEP_SECONDS));
+          next++;
+        }
+        const current = Math.floor((ctx.currentTime - start) / STEP_SECONDS);
+        if (current > shown) show((shown = current) % STEPS);
+        frame = requestAnimationFrame(tick);
+      })();
+    }
+
+    // On load, fill the pattern in once, year by year, without sound.
+    let intro = 0;
+    function endIntro() {
+      clearInterval(intro);
+      show(-1);
+      jobs.querySelectorAll('.wait').forEach(cell => cell.classList.remove('wait'));
+    }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let step = 0;
+      rows.forEach(row => row.cells.forEach(cell => cell.classList.contains('hit') && cell.classList.add('wait')));
+      intro = setInterval(() => {
+        if (step === STEPS) return endIntro();
+        rows.forEach(row => row.cells[step].classList.remove('wait'));
+        show(step++);
+      }, 90);
+    }
+
+    button.hidden = false;
+    button.addEventListener('click', () => button.getAttribute('aria-pressed') === 'true' ? stop() : play());
+    document.addEventListener('visibilitychange', () => document.hidden && button.getAttribute('aria-pressed') === 'true' && stop());
+
+    // A printed CV shows every description.
+    let closed = [];
+    addEventListener('beforeprint', () => {
+      closed = [...document.querySelectorAll('details:not([open])')];
+      closed.forEach(el => el.open = true);
+    });
+    addEventListener('afterprint', () => closed.forEach(el => el.open = false));
+  </script>
 </body>
 </html>
