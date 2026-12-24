@@ -5,98 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CV — Arturo Liranzo</title>
 <meta name="description" content="Work experience of Arturo Liranzo, product designer.">
+<link rel="alternate" type="text/markdown" href="/resume.md" title="Resume in Markdown">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --ink: #1a1a1a; --soft: #666; --mark: 3.25rem; --gutter: 1.25rem; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.875rem;
+    line-height: 1.55;
     background: #ffffff;
-    color: #1a1a1a;
+    color: var(--ink);
     min-height: 100vh;
-    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   main {
     display: grid;
-    grid-template-columns: 18rem minmax(0, 42rem);
+    grid-template-columns: 17.5rem minmax(0, 36rem);
     gap: clamp(3rem, 8vw, 8rem);
     padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem);
   }
   header { position: sticky; top: clamp(4rem, 8vw, 6rem); align-self: start; }
-  a { color: inherit; text-decoration: underline; text-decoration-color: #bbb; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s ease; }
-  a:hover { text-decoration-color: currentColor; }
-  h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1rem; }
-  .intro { font-size: 1.125rem; color: #666; margin-bottom: 1.5rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
-  h2 { font-size: 1rem; font-weight: 400; color: #666; margin-bottom: 1.5rem; }
+  /* Links: dotted at rest, solid on hover. */
+  a {
+    color: var(--ink);
+    text-decoration: underline dotted #8a8a8a 1px;
+    text-underline-offset: 0.25em;
+    border-radius: 0.125rem;
+  }
+  a:hover { text-decoration: underline solid var(--ink) 1px; }
+  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 0.1875rem; }
+  .site a { color: inherit; text-decoration-color: transparent; }
+  .site a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+  h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.022em; line-height: 1.2; }
+  .intro { color: var(--soft); margin-top: 0.25rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.125rem; margin-top: 1.25rem; }
+
+  h2 { font-size: inherit; font-weight: 400; color: var(--soft); margin-bottom: 1.5rem; }
+  h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.011em; line-height: 1.375; }
   .jobs { list-style: none; }
   .jobs > li {
     display: grid;
-    grid-template-columns: 2.75rem 1fr auto;
-    column-gap: 1rem;
+    grid-template-columns: var(--mark) 1fr auto;
+    column-gap: var(--gutter);
     align-items: baseline;
-    padding-bottom: 3rem;
     break-inside: avoid;
   }
-  .jobs > li:last-child { padding-bottom: 0; }
+  .jobs > li + li { margin-top: 2.75rem; }
   .jobs > li > * { grid-column: 2 / -1; }
-  .jobs h3 { grid-column: 2; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+  .jobs h3 { grid-column: 2; }
+  .jobs .dates { grid-column: 3; color: var(--soft); font-variant-numeric: tabular-nums; }
   .jobs .mark {
     grid-column: 1;
-    grid-row: 1 / span 2;
+    grid-row: 1 / span 3;
     align-self: start;
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-top: 0.125rem;
-    border-radius: 0.625rem;
-    background: #f2f2f2;
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
-    color: #666;
+    width: var(--mark);
+    height: var(--mark);
+    margin-top: 0.1875rem;
+    border-radius: 23%;
+    background: #f4f4f4;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+    color: var(--soft);
     font-size: 1.125rem;
-    font-weight: 650;
+    font-weight: 600;
   }
-  .jobs img.mark { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
-  .jobs small { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: #666; white-space: nowrap; }
-  .jobs .dates { grid-column: 3; color: #666; font-variant-numeric: tabular-nums; }
-  .role { margin-top: 0; }
-  .role ~ p { color: #555; margin-top: 0.75rem; }
+  .site { color: var(--soft); }
+  .did { color: #4d4d4d; margin-top: 0.375rem; text-wrap: pretty; }
+  .role + .did, .site + .did { margin-top: 0.75rem; }
+
+  .stack { margin-top: 4rem; }
+  .stack ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; }
 
   @media (max-width: 60rem) {
-    main { grid-template-columns: minmax(0, 42rem); gap: 4rem; }
+    main { grid-template-columns: minmax(0, 36rem); gap: 3.5rem; }
     header { position: static; }
   }
   @media (max-width: 40rem) {
-    main { gap: 3rem; }
-    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
-    .intro { font-size: 1rem; margin-bottom: 1rem; }
-    .links, .dates, .role, .jobs small { font-size: 0.875rem; }
-    .jobs { font-size: 0.875rem; }
-    .jobs > li { grid-template-columns: 2rem 1fr; column-gap: 0.75rem; padding-bottom: 2.5rem; }
-    .jobs h3 { font-size: 1.0625rem; letter-spacing: -0.01em; }
-    .jobs .mark { width: 2rem; height: 2rem; border-radius: 0.5rem; font-size: 0.875rem; }
-    .jobs .role { order: 1; }
-    .jobs .dates { grid-column: 2; order: 2; }
-    .jobs .role ~ p { order: 3; }
-    .jobs small { display: block; }
+    :root { --mark: 2.75rem; --gutter: 1rem; }
+    body { font-size: 0.8125rem; }
+    h1 { font-size: 1.375rem; }
+    h3 { font-size: 0.9375rem; }
+    .jobs > li + li { margin-top: 2.5rem; }
   }
   @media print {
+    :root { --mark: 2.75rem; }
     html { font-size: 8.75pt; }
-    body { line-height: 1.5; }
+    body { font-size: 1rem; line-height: 1.45; }
     main { display: block; padding: 0; }
     header { position: static; margin-bottom: 1.5rem; }
-    .jobs .mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-    .links .home { display: none; }
+    a { text-decoration: none; }
+    .links { margin-top: 0.25rem; }
+    .links .web { display: none; }
     .links a { font-size: 0; }
     .links a::after { content: attr(data-print); font-size: 1rem; }
-    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
-    .intro { margin-bottom: 0.25rem; }
-    h2 { margin-bottom: 0.5rem; }
-    .jobs h3 { font-size: 1.25rem; }
-    .jobs > li { padding-bottom: 1.125rem; }
-    .role { font-size: 1rem; }
-    .role ~ p { margin-top: 0.25rem; }
+    h2 { margin-bottom: 0.75rem; }
+    h3 { font-size: 1.125rem; }
+    .jobs > li + li { margin-top: 1.25rem; }
+    .jobs .mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .did { margin-top: 0.125rem; }
+    .role + .did, .site + .did { margin-top: 0.25rem; }
+    .stack { margin-top: 1.5rem; }
   }
 </style>
 </head>
@@ -106,73 +118,91 @@
       <h1>Arturo Liranzo</h1>
       <p class="intro">Product designer in finance and health.</p>
       <div class="links">
-        <a class="home" href="/">Home</a>
+        <a class="web" href="/">Home</a>
         <a href="mailto:arturolzo@gmail.com" data-print="arturolzo@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/arturo-liranzo-08b07868/" data-print="linkedin.com/in/arturo-liranzo-08b07868">LinkedIn</a>
+        <a class="web" href="/resume.md">resume.md</a>
       </div>
     </header>
-    <section>
-      <h2>Work experience</h2>
-      <ol class="jobs">
-        <li>
-          <img class="mark" src="/logos/emoney.png" alt="" width="44" height="44">
-          <h3><a href="https://emoneyadvisor.com/">eMoney</a></h3>
-          <p class="dates">Now</p>
-          <p class="role">Advisory Product Designer</p>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">A</span>
-          <h3>Acclivity Health</h3>
-          <p class="dates">2023–2024</p>
-          <p class="role">UX Designer</p>
-          <p>Sole designer, from research to implementation.</p>
-        </li>
-        <li>
-          <img class="mark" src="/logos/signal-advisors.png" alt="" width="44" height="44">
-          <h3>Signal Advisors</h3>
-          <p class="dates">2022–2023</p>
-          <p class="role">Senior Product Designer</p>
-          <p>Led design of all wealth products, from idea to market.</p>
-        </li>
-        <li>
-          <img class="mark" src="/logos/dept.png" alt="" width="44" height="44">
-          <h3>DEPT <small>formerly Rocket Insights</small></h3>
-          <p class="dates">2019–2022</p>
-          <p class="role">Senior Product Designer</p>
-          <p>Led product design for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</p>
-          <p>Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</p>
-        </li>
-        <li>
-          <img class="mark" src="/logos/patientslikeme.png" alt="" width="44" height="44">
-          <h3><a href="https://www.patientslikeme.com/">PatientsLikeMe</a></h3>
-          <p class="dates">2017–2019</p>
-          <p class="role">Senior Interface Designer</p>
-          <p>Designed the iOS and Android apps and their design systems.</p>
-          <p>Ran design workshops and helped move the team to Figma.</p>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">B</span>
-          <h3>Blossom Creative</h3>
-          <p class="dates">2016–2017</p>
-          <p class="role">Lead Digital Designer</p>
-          <p>Led design of interfaces, e-commerce sites, and branding. Mentored interns.</p>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">C</span>
-          <h3>CV Family Corporation</h3>
-          <p class="dates">2014–2016</p>
-          <p class="role">Graphic/UI Designer</p>
-          <p>Helped design identities, packaging, and campaigns for automotive brands. Prototyped the first version of a mobile app.</p>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">S</span>
-          <h3>Shift Digital Media</h3>
-          <p class="dates">2013–2014</p>
-          <p class="role">Digital Designer</p>
-          <p>Designed websites and visual identities.</p>
-        </li>
-      </ol>
-    </section>
+    <div>
+      <section>
+        <h2>Work experience</h2>
+        <ol class="jobs">
+          <li>
+            <img class="mark" src="/logos/emoney.png" alt="" width="52" height="52">
+            <h3>eMoney</h3>
+            <p class="dates">Now</p>
+            <p class="role">Advisory Product Designer</p>
+            <p class="site"><a href="https://emoneyadvisor.com/">emoneyadvisor.com</a></p>
+            <p class="did">Design the tools financial advisors use to win clients, gather their data, and assess their finances.</p>
+            <p class="did">Take flows from advisor research through to engineering handoff.</p>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true">A</span>
+            <h3>Acclivity Health</h3>
+            <p class="dates">2023–2024</p>
+            <p class="role">UX Designer</p>
+            <p class="site"><a href="https://www.acclivityhealth.com/">acclivityhealth.com</a></p>
+            <p class="did">Sole designer, from research to implementation.</p>
+          </li>
+          <li>
+            <img class="mark" src="/logos/signal-advisors.png" alt="" width="52" height="52">
+            <h3>Signal Advisors</h3>
+            <p class="dates">2022–2023</p>
+            <p class="role">Senior Product Designer</p>
+            <p class="site"><a href="https://www.signaladvisors.com/">signaladvisors.com</a></p>
+            <p class="did">Led design of all wealth products, from idea to market.</p>
+          </li>
+          <li>
+            <img class="mark" src="/logos/dept.png" alt="" width="52" height="52">
+            <h3>DEPT</h3>
+            <p class="dates">2019–2022</p>
+            <p class="role">Senior Product Designer</p>
+            <p class="site"><a href="https://www.deptagency.com/">deptagency.com</a>, formerly Rocket Insights</p>
+            <p class="did">Led product design for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</p>
+            <p class="did">Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</p>
+          </li>
+          <li>
+            <img class="mark" src="/logos/patientslikeme.png" alt="" width="52" height="52">
+            <h3>PatientsLikeMe</h3>
+            <p class="dates">2017–2019</p>
+            <p class="role">Senior Interface Designer</p>
+            <p class="site"><a href="https://www.patientslikeme.com/">patientslikeme.com</a></p>
+            <p class="did">Designed the iOS and Android apps and their design systems.</p>
+            <p class="did">Ran design workshops and helped move the team to Figma.</p>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true">B</span>
+            <h3>Blossom Creative</h3>
+            <p class="dates">2016–2017</p>
+            <p class="role">Lead Digital Designer</p>
+            <p class="did">Led design of interfaces, e-commerce sites, and branding. Mentored interns.</p>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true">C</span>
+            <h3>CV Family Corporation</h3>
+            <p class="dates">2014–2016</p>
+            <p class="role">Graphic/UI Designer</p>
+            <p class="did">Helped design identities, packaging, and campaigns for automotive brands. Prototyped the first version of a mobile app.</p>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true">S</span>
+            <h3>Shift Digital Media</h3>
+            <p class="dates">2013–2014</p>
+            <p class="role">Digital Designer</p>
+            <p class="did">Designed websites and visual identities.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="stack">
+        <h2>Stack</h2>
+        <ul>
+          <li><a href="https://claude.com/product/claude-code">Claude Code</a></li>
+          <li><a href="https://paper.design/">Paper</a></li>
+          <li><a href="https://www.figma.com/">Figma</a></li>
+        </ul>
+      </section>
+    </div>
   </main>
 </body>
 </html>
