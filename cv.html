@@ -41,12 +41,18 @@ SOFTWARE.
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  main { --step: 1.875rem; padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem); max-width: 76rem; }
+  main {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 42rem);
+    gap: clamp(3rem, 8vw, 8rem);
+    padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem);
+  }
+  header { position: sticky; top: clamp(4rem, 8vw, 6rem); align-self: start; }
   .logo {
     display: block;
     width: 42px;
     height: 42px;
-    margin-bottom: 3.25rem;
+    margin-bottom: 2rem;
     color: inherit;
   }
   /* Cuts the 21 x 21 frame into dots. Half-pixel gaps need a high-density screen. */
@@ -74,326 +80,128 @@ SOFTWARE.
   @media (prefers-reduced-motion: reduce) {
     .logo span { animation: none; }
   }
-  h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.75rem; }
-  a { color: #1a1a1a; text-decoration: underline; text-decoration-color: #bbb; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s ease; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: #bbb; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-color 0.2s ease; }
   a:hover { text-decoration-color: currentColor; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  h1 { font-size: 2.5rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 1rem; }
+  .intro { font-size: 1.125rem; color: #666; margin-bottom: 1.5rem; }
   .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-  :focus-visible { outline: 2px solid #1a1a1a; outline-offset: 0.25rem; border-radius: 0.25rem; }
 
-  .bar { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-top: 4rem; padding-bottom: 0.75rem; }
-  .play {
-    font: inherit;
-    color: #1a1a1a;
-    background: none;
-    border: 1px solid #e2e2e2;
-    border-radius: 999px;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background 0.2s ease;
+  h2 { font-size: 1rem; font-weight: 400; color: #666; margin-bottom: 1rem; }
+  .jobs { list-style: none; }
+  .jobs > li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1.5rem;
+    align-items: baseline;
+    border-top: 1px solid #1a1a1a;
+    padding: 1.25rem 0 3rem;
+    break-inside: avoid;
   }
-  .play:hover { border-color: #1a1a1a; background: #fafafa; }
-  .play[aria-pressed="true"] { color: #fff; background: #1a1a1a; border-color: #1a1a1a; }
-  .years, .track { display: grid; grid-template-columns: repeat(14, var(--step)); flex: none; }
-  .years { font-size: 0.75rem; line-height: 1; color: #767676; text-align: center; font-variant-numeric: tabular-nums; }
-  .years .now { color: #1a1a1a; font-weight: 650; }
+  .jobs > li:last-child { padding-bottom: 0; }
+  .jobs > li > * { grid-column: 1 / -1; }
+  .jobs h3 { grid-column: 1; font-size: 1.75rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
+  .jobs small { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: #666; white-space: nowrap; }
+  .jobs .dates { grid-column: 2; font-variant-numeric: tabular-nums; }
+  .role { font-size: 1.125rem; margin-top: 0.125rem; }
+  .role ~ p, .jobs ul { color: #555; margin-top: 0.75rem; }
+  .jobs ul { padding-left: 1.125rem; list-style: disc; }
+  .jobs ul li + li { margin-top: 0.25rem; }
 
-  .jobs { list-style: none; border-bottom: 1px solid #ececec; }
-  .jobs > li { border-top: 1px solid #ececec; break-inside: avoid; }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 0.875rem 0; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  .job strong { display: block; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; transition: color 0.25s ease; }
-  .job span { color: #666; font-variant-numeric: tabular-nums; }
-  .job strong::after { content: "+"; content: "+" / ""; display: inline-block; margin-left: 0.5rem; font-weight: 400; color: #999; transition: transform 0.2s ease; }
-  details[open] .job strong::after { transform: rotate(45deg); }
-  summary:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-  .about { max-width: 38rem; padding: 0.25rem 0 1.75rem; color: #666; }
-  .about > * + * { margin-top: 0.5rem; }
-  .about ul { padding-left: 1.125rem; list-style: disc; }
-
-  /* One cell per year. Years in the role are discs cut into dots, like the logo. */
-  .track i { position: relative; height: var(--step); }
-  .track i::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #d9d9d9;
+  @media (max-width: 60rem) {
+    main { grid-template-columns: minmax(0, 42rem); gap: 4rem; }
+    header { position: static; }
   }
-  .track i.hit:not(.wait)::before {
-    width: 22px;
-    height: 22px;
-    background: #1a1a1a;
-    -webkit-mask: radial-gradient(circle, #000 0.8px, transparent 1.2px) 0 0 / 2.75px 2.75px;
-    mask: radial-gradient(circle, #000 0.8px, transparent 1.2px) 0 0 / 2.75px 2.75px;
-  }
-  .track i.now::before { background: #1a1a1a; }
-  .track i.hit.now::before { -webkit-mask: none; mask: none; animation: hit 0.28s ease-out; }
-  @keyframes hit { from { transform: scale(1.35); } }
-  .playing strong { color: #b8b8b8; }
-  .playing .sounding strong { color: #1a1a1a; transition-duration: 0s; }
-
-  @media (max-width: 56rem) {
-    main { --step: calc((100vw - 2 * clamp(2rem, 8vw, 6rem)) / 14); }
-    .bar { flex-direction: column; align-items: start; }
-    summary { flex-direction: column; align-items: start; gap: 0.5rem; }
-    .job strong { font-size: 1.375rem; }
-  }
-  @media (max-width: 26rem) {
-    .track i.hit:not(.wait)::before { width: 19.25px; height: 19.25px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .track i.hit.now::before { animation: none; }
-    .job strong, .job strong::after { transition: none; }
+  @media (max-width: 40rem) {
+    .jobs h3 { font-size: 1.5rem; }
+    .jobs > li { padding-bottom: 2.5rem; }
   }
   @media print {
-    main { padding: 0; }
-    .logo, .bar, .track, .job strong::after { display: none; }
-    .jobs { margin-top: 1.5rem; }
-    summary { padding: 0.5rem 0 0; }
-    .about { max-width: none; padding-bottom: 0.75rem; }
+    html { font-size: 8.75pt; }
+    body { line-height: 1.5; }
+    main { display: block; padding: 0; }
+    header { position: static; margin-bottom: 1.5rem; }
+    .logo { display: none; }
+    .links a { font-size: 0; }
+    .links a::after { content: attr(data-print); font-size: 1rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+    .intro { margin-bottom: 0.25rem; }
+    h2 { margin-bottom: 0.5rem; }
+    .jobs h3 { font-size: 1.25rem; }
+    .jobs > li { padding: 0.5rem 0 0.875rem; }
+    .role { font-size: 1rem; }
+    .role ~ p, .jobs ul { margin-top: 0.25rem; }
   }
 </style>
 </head>
 <body>
   <main>
-    <a class="logo" href="/" aria-label="Home"><span></span></a>
-    <h1>Arturo Liranzo</h1>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/arturo-liranzo-08b07868/">LinkedIn</a>
-      <a href="mailto:arturolzo@gmail.com">Email</a>
-    </div>
-
-    <h2 class="sr">Work experience</h2>
-    <div class="bar">
-      <button class="play" type="button" aria-pressed="false" hidden>Play my career</button>
-      <div class="years" aria-hidden="true"><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span></div>
-    </div>
-    <ol class="jobs">
-      <li>
-        <details>
-          <summary>
-            <span class="job"><strong>eMoney</strong><span>Product Designer, Now</span></span>
-            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i></span>
-          </summary>
-          <div class="about">
-            <p><a href="https://emoneyadvisor.com/">emoneyadvisor.com</a></p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details>
-          <summary>
-            <span class="job"><strong>Acclivity Health</strong><span>UX Designer, 2023–2024</span></span>
-            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i></i><i></i></span>
-          </summary>
-          <div class="about">
-            <p>Sole designer, responsible for all aspects of design from research to implementation.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details>
-          <summary>
-            <span class="job"><strong>Signal Advisors</strong><span>Senior Product Designer, 2022–2023</span></span>
-            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i></span>
-          </summary>
-          <div class="about">
-            <p>Lead designer responsible for shaping all wealth-related products and bringing them from idea to market, from revamping the ticketing service to integrating investment accounts and portfolios into the web platform.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details>
-          <summary>
-            <span class="job"><strong>DEPT</strong><span>Senior Product Designer, 2019–2022</span></span>
-            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i></span>
-          </summary>
-          <div class="about">
-            <p>Formerly Rocket Insights. Designed enterprise and consumer products in embedded, cross-functional teams.</p>
-            <ul>
-              <li>Led the design of international internal and consumer products for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</li>
-              <li>Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</li>
-              <li>Took part in week-long design sprints to help clients envision products and quickly validate them with consumers.</li>
-            </ul>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details>
-          <summary>
-            <span class="job"><strong>PatientsLikeMe</strong><span>Senior Interface Designer, 2017–2019</span></span>
-            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          </summary>
-          <div class="about">
-            <p>Responsible for the interface design, visual design, and design systems of the iOS and Android apps. Evolved the branding and social media content, and supported the product and marketing teams.</p>
-            <p>Led internal workshops on prototyping, design systems, and design best practices. Helped move the team to Figma, which improved efficiency and communication across scrum teams and stakeholders.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details>
-          <summary>
-            <span class="job"><strong>Blossom Creative</strong><span>Lead Digital Designer, 2016–2017</span></span>
-            <span class="track" aria-hidden="true"><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          </summary>
-          <div class="about">
-            <p>Led design of user interfaces, e-commerce websites, branding, and communications materials. Mentored and guided interns.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details>
-          <summary>
-            <span class="job"><strong>CV Family Corporation</strong><span>Graphic/UI Designer, 2014–2016</span></span>
-            <span class="track" aria-hidden="true"><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          </summary>
-          <div class="about">
-            <p>Helped create visual identity systems, packaging, communications, and email marketing campaigns for internal automotive brands. Designed and prototyped the first version of a consumer mobile app.</p>
-          </div>
-        </details>
-      </li>
-      <li>
-        <details>
-          <summary>
-            <span class="job"><strong>Shift Digital Media</strong><span>Digital Designer, 2013–2014</span></span>
-            <span class="track" aria-hidden="true"><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          </summary>
-          <div class="about">
-            <p>Designed websites, digital communications materials, and visual identities.</p>
-          </div>
-        </details>
-      </li>
-    </ol>
+    <header>
+      <a class="logo" href="/" aria-label="Home"><span></span></a>
+      <h1>Arturo Liranzo</h1>
+      <p class="intro">Product designer with experience in finance, health, and agency work.</p>
+      <div class="links">
+        <a href="mailto:arturolzo@gmail.com" data-print="arturolzo@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/arturo-liranzo-08b07868/" data-print="linkedin.com/in/arturo-liranzo-08b07868">LinkedIn</a>
+      </div>
+    </header>
+    <section>
+      <h2>Work experience</h2>
+      <ol class="jobs">
+        <li>
+          <h3><a href="https://emoneyadvisor.com/">eMoney</a></h3>
+          <p class="dates">Now</p>
+          <p class="role">Product Designer</p>
+        </li>
+        <li>
+          <h3>Acclivity Health</h3>
+          <p class="dates">2023–2024</p>
+          <p class="role">UX Designer</p>
+          <p>Sole designer, responsible for all aspects of design from research to implementation.</p>
+        </li>
+        <li>
+          <h3>Signal Advisors</h3>
+          <p class="dates">2022–2023</p>
+          <p class="role">Senior Product Designer</p>
+          <p>Lead designer responsible for shaping all wealth-related products and bringing them from idea to market, from revamping the ticketing service to integrating investment accounts and portfolios into the web platform.</p>
+        </li>
+        <li>
+          <h3>DEPT <small>formerly Rocket Insights</small></h3>
+          <p class="dates">2019–2022</p>
+          <p class="role">Senior Product Designer</p>
+          <p>Designed enterprise and consumer products in embedded, cross-functional teams.</p>
+          <ul>
+            <li>Led the design of international internal and consumer products for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</li>
+            <li>Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</li>
+            <li>Took part in week-long design sprints to help clients envision products and quickly validate them with consumers.</li>
+          </ul>
+        </li>
+        <li>
+          <h3><a href="https://www.patientslikeme.com/">PatientsLikeMe</a></h3>
+          <p class="dates">2017–2019</p>
+          <p class="role">Senior Interface Designer</p>
+          <p>Responsible for the interface design, visual design, and design systems of the iOS and Android apps. Evolved the branding and social media content, and supported the product and marketing teams.</p>
+          <p>Led internal workshops on prototyping, design systems, and design best practices. Helped move the team to Figma, which improved efficiency and communication across scrum teams and stakeholders.</p>
+        </li>
+        <li>
+          <h3>Blossom Creative</h3>
+          <p class="dates">2016–2017</p>
+          <p class="role">Lead Digital Designer</p>
+          <p>Led design of user interfaces, e-commerce websites, branding, and communications materials. Mentored and guided interns.</p>
+        </li>
+        <li>
+          <h3>CV Family Corporation</h3>
+          <p class="dates">2014–2016</p>
+          <p class="role">Graphic/UI Designer</p>
+          <p>Helped create visual identity systems, packaging, communications, and email marketing campaigns for internal automotive brands. Designed and prototyped the first version of a consumer mobile app.</p>
+        </li>
+        <li>
+          <h3>Shift Digital Media</h3>
+          <p class="dates">2013–2014</p>
+          <p class="role">Digital Designer</p>
+          <p>Designed websites, digital communications materials, and visual identities.</p>
+        </li>
+      </ol>
+    </section>
   </main>
-  <script>
-    // The work history is a drum pattern: each year is a step, each role an instrument.
-    const STEPS = 14;
-    const STEP_SECONDS = 0.17;
-    const jobs = document.querySelector('.jobs');
-    const button = document.querySelector('.play');
-    const years = [...document.querySelectorAll('.years span')];
-    const rows = [...jobs.children].map(el => ({ el, cells: [...el.querySelectorAll('.track i')] }));
-    const hits = (row, step) => row.cells[step].classList.contains('hit');
-
-    function show(step) {
-      years.forEach((year, i) => year.classList.toggle('now', i === step));
-      rows.forEach(row => {
-        row.cells.forEach((cell, i) => cell.classList.toggle('now', i === step));
-        row.el.classList.toggle('sounding', step >= 0 && hits(row, step));
-      });
-    }
-
-    let ctx, out, noise;
-    function setUpAudio() {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      out = ctx.createDynamicsCompressor();
-      out.connect(ctx.destination);
-      noise = ctx.createBuffer(1, ctx.sampleRate / 2, ctx.sampleRate);
-      const data = noise.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    }
-    function envelope(source, time, volume, length) {
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(volume, time);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + length);
-      source.connect(gain).connect(out);
-    }
-    function tone(time, from, to, volume, length) {
-      const osc = ctx.createOscillator();
-      osc.frequency.setValueAtTime(from, time);
-      osc.frequency.exponentialRampToValueAtTime(to, time + length / 2);
-      envelope(osc, time, volume, length);
-      osc.start(time);
-      osc.stop(time + length);
-    }
-    function hiss(time, type, frequency, volume, length) {
-      const source = ctx.createBufferSource();
-      const filter = ctx.createBiquadFilter();
-      source.buffer = noise;
-      filter.type = type;
-      filter.frequency.value = frequency;
-      source.connect(filter);
-      envelope(filter, time, volume, length);
-      source.start(time);
-      source.stop(time + length);
-    }
-    const kick = t => tone(t, 150, 45, 0.9, 0.3);
-    const snare = t => { hiss(t, 'highpass', 1500, 0.4, 0.16); tone(t, 220, 160, 0.3, 0.1); };
-    // Top row to bottom row.
-    const drums = [
-      t => { kick(t); hiss(t, 'highpass', 6000, 0.2, 0.3); },
-      t => tone(t, 130, 80, 0.7, 0.3),
-      snare,
-      t => hiss(t, 'highpass', 8000, 0.22, 0.05),
-      t => hiss(t, 'bandpass', 9000, 0.35, 0.18),
-      snare,
-      t => hiss(t, 'highpass', 7000, 0.25, 0.06),
-      kick,
-    ];
-
-    let frame = 0;
-    function stop() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      show(-1);
-      jobs.classList.remove('playing');
-      button.setAttribute('aria-pressed', 'false');
-      button.textContent = 'Play my career';
-      if (ctx) ctx.suspend();
-    }
-    async function play() {
-      if (!ctx) setUpAudio();
-      endIntro();
-      button.setAttribute('aria-pressed', 'true');
-      button.textContent = 'Stop';
-      await ctx.resume();
-      if (button.getAttribute('aria-pressed') !== 'true') return;
-      jobs.classList.add('playing');
-      const start = ctx.currentTime + 0.08;
-      let next = 0, shown = -1;
-      (function tick() {
-        while (start + next * STEP_SECONDS < ctx.currentTime + 0.1) {
-          rows.forEach((row, i) => hits(row, next % STEPS) && drums[i](start + next * STEP_SECONDS));
-          next++;
-        }
-        const current = Math.floor((ctx.currentTime - start) / STEP_SECONDS);
-        if (current > shown) show((shown = current) % STEPS);
-        frame = requestAnimationFrame(tick);
-      })();
-    }
-
-    // On load, fill the pattern in once, year by year, without sound.
-    let intro = 0;
-    function endIntro() {
-      clearInterval(intro);
-      show(-1);
-      jobs.querySelectorAll('.wait').forEach(cell => cell.classList.remove('wait'));
-    }
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let step = 0;
-      rows.forEach(row => row.cells.forEach(cell => cell.classList.contains('hit') && cell.classList.add('wait')));
-      intro = setInterval(() => {
-        if (step === STEPS) return endIntro();
-        rows.forEach(row => row.cells[step].classList.remove('wait'));
-        show(step++);
-      }, 90);
-    }
-
-    button.hidden = false;
-    button.addEventListener('click', () => button.getAttribute('aria-pressed') === 'true' ? stop() : play());
-    document.addEventListener('visibilitychange', () => document.hidden && button.getAttribute('aria-pressed') === 'true' && stop());
-
-    // A printed CV shows every description.
-    let closed = [];
-    addEventListener('beforeprint', () => {
-      closed = [...document.querySelectorAll('details:not([open])')];
-      closed.forEach(el => el.open = true);
-    });
-    addEventListener('afterprint', () => closed.forEach(el => el.open = false));
-  </script>
 </body>
 </html>
