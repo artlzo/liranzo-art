@@ -27,8 +27,7 @@ Most recent first.
 - Dates: current role
 - Website: https://emoneyadvisor.com/
 
-Design the tools financial advisors use to win clients, gather their data, and assess their finances.
-Take flows from advisor research through to engineering handoff.
+Designing the software financial advisors use to bring on new clients and understand their finances.
 
 ### UX Designer, Acclivity Health
 
