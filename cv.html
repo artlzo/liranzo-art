@@ -86,15 +86,14 @@ SOFTWARE.
   .intro { font-size: 1.125rem; color: #666; margin-bottom: 1.5rem; }
   .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 
-  h2 { font-size: 1rem; font-weight: 400; color: #666; margin-bottom: 1rem; }
+  h2 { font-size: 1rem; font-weight: 400; color: #666; margin-bottom: 1.5rem; }
   .jobs { list-style: none; }
   .jobs > li {
     display: grid;
     grid-template-columns: 2.75rem 1fr auto;
     column-gap: 1rem;
     align-items: baseline;
-    border-top: 1px solid #e2e2e2;
-    padding: 1.5rem 0 2.5rem;
+    padding-bottom: 3rem;
     break-inside: avoid;
   }
   .jobs > li:last-child { padding-bottom: 0; }
@@ -121,8 +120,8 @@ SOFTWARE.
   .jobs .dates { grid-column: 3; color: #666; font-variant-numeric: tabular-nums; }
   .role { margin-top: 0; }
   .role ~ p, .jobs ul { color: #555; margin-top: 0.75rem; }
-  .jobs ul { padding-left: 1.125rem; list-style: disc; }
-  .jobs ul li + li { margin-top: 0.25rem; }
+  .jobs ul { list-style: none; }
+  .jobs ul li + li { margin-top: 0.75rem; }
 
   @media (max-width: 60rem) {
     main { grid-template-columns: minmax(0, 42rem); gap: 4rem; }
@@ -134,10 +133,12 @@ SOFTWARE.
     .intro { font-size: 1rem; margin-bottom: 1rem; }
     .links, .dates, .role, .jobs small { font-size: 0.875rem; }
     .jobs { font-size: 0.875rem; }
-    .jobs > li { grid-template-columns: 2.5rem 1fr auto; column-gap: 0.75rem; padding: 1.25rem 0 1.75rem; }
+    .jobs > li { grid-template-columns: 2rem 1fr; column-gap: 0.75rem; padding-bottom: 2.5rem; }
     .jobs h3 { font-size: 1.0625rem; letter-spacing: -0.01em; }
-    .jobs .mark { width: 2.5rem; height: 2.5rem; }
-    .jobs .role ~ p, .jobs ul { grid-column: 1 / -1; }
+    .jobs .mark { width: 2rem; height: 2rem; border-radius: 0.5rem; font-size: 0.875rem; }
+    .jobs .role { order: 1; }
+    .jobs .dates { grid-column: 2; order: 2; }
+    .jobs .role ~ p, .jobs ul { order: 3; }
     .jobs small { display: block; }
   }
   @media print {
@@ -153,9 +154,9 @@ SOFTWARE.
     .intro { margin-bottom: 0.25rem; }
     h2 { margin-bottom: 0.5rem; }
     .jobs h3 { font-size: 1.25rem; }
-    .jobs > li { padding: 0.5rem 0 0.875rem; }
+    .jobs > li { padding-bottom: 1.125rem; }
     .role { font-size: 1rem; }
-    .role ~ p, .jobs ul { margin-top: 0.25rem; }
+    .role ~ p, .jobs ul, .jobs ul li + li { margin-top: 0.25rem; }
   }
 </style>
 </head>
