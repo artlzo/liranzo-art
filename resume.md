@@ -27,7 +27,7 @@ Most recent first.
 - Dates: current role
 - Website: https://emoneyadvisor.com/
 
-Designing the software financial advisors use to bring on new clients and understand their finances.
+Designing lead capture, client onboarding, and financial assessments.
 
 ### UX Designer, Acclivity Health
 
