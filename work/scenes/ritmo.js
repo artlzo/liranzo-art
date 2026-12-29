@@ -13,16 +13,23 @@ ${[47, 59, 71, 83, 95].map((y) => `<path class="staff" d="M0 ${y}H952"/>`).join(
 ${STEPS.map((i) => { const x = sx(i); return `<g class="step" data-s="${i}"><path class="stem" d="M${x + 7} 1V41"/><path class="n" data-n="H${i}" d="m${x - 5.5} ${HEAD.H - 5.5} 11 11m0-11-11 11"/>${['S', 'K'].map((r) => `<ellipse class="n" data-n="${r}${i}" cx="${x}" cy="${HEAD[r]}" rx="8" ry="5.400"/>`).join('')}</g>`; }).join('')}
 ${[0, 1, 2, 3].map((b) => `<g class="beam" data-b="${b}"><path d="M${sx(b * 4) + 6} 0h161v6h-161z"/><path class="b2" d="M${sx(b * 4) + 6} 10h161v6h-161z"/></g>`).join('')}</svg>`;
 
+// Icons only Ritmo uses.
+const own = (d) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const HAND = own('<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.500V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.900-6-2.300l-3.600-3.600a2 2 0 0 1 2.800-2.800L7 15"/>');
+const DRUM = own('<path d="m2 2 8 8M22 2l-8 8"/><ellipse cx="12" cy="9" rx="10" ry="5"/><path d="M7 13.400v7.900M12 14v8M17 13.400v7.900M2 9v8a10 5 0 0 0 20 0V9"/>');
+const SAVE = own('<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>');
+const VOL = own('<path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.500 9a4 4 0 0 1 0 6M18.500 6a8 8 0 0 1 0 12"/><path class="q" d="m16 9.500 5 5m0-5-5 5"/>');
+
 const COUNT = ['', 'e', '&amp;', 'a'];
 const cells = (r) => STEPS.map((i) => `<i class="c ${r}" data-c="${r}${i}"${i % 4 === 0 && i ? ' style="margin-left:12px"' : ''}></i>`).join('');
 const grid = `<div class="grid"><div class="names"><b>HH</b><b>SN</b><b>KK</b></div><div class="win"><div class="cols page"><div class="row count">${STEPS.map((i) => `<span${i % 4 === 0 && i ? ' style="margin-left:12px"' : ''}>${i % 4 ? COUNT[i % 4] : `<b>${i / 4 + 1}</b>`}</span>`).join('')}</div>${['H', 'S', 'K'].map((r) => `<div class="row">${cells(r)}</div>`).join('')}</div></div><span class="more">${icon('plus')}</span></div>`;
 const PADS = { d: ['Rim W', 'Accent E', 'Hi tom R', 'Lo tom U', 'Crash I', 'Bell O', 'Ghost S', 'Snare D', 'Kick F', 'Hi-hat J', 'Open K', 'Ride L'], m: ['Lo tom U', 'Crash I', 'Bell O', 'Hi-hat J', 'Open K', 'Ride L', 'Rim W', 'Accent E', 'Hi tom R', 'Ghost S', 'Snare D', 'Kick F'] };
 const pads = (k) => `<div class="pads"><p class="measure">Measure 1${icon('plus')}</p><div class="strip">${['H', 'S', 'K'].map((r) => STEPS.map((i) => `<i class="${r}" data-c="${r}${i}" style="left:${i * 6.25}%"></i>`).join('')).join('')}<u></u></div><div class="keys">${PADS[k].map((p) => `<span data-pad="${p.slice(-1)}">${p.slice(0, -2)}<small>${p.slice(-1)}</small></span>`).join('')}</div></div>`;
 
-const bar = (on) => `<div class="bar">${icon('down')}<hr><b class="${on ? '' : 'on'}">Grid</b><b class="${on ? 'on' : ''}">Pads</b><hr>${icon('undo')}${icon('redo')}<hr class="wide"><b class="on">4/4</b><b class="on">1/16</b><s></s>${icon('trash')}</div>`;
+const bar = (on) => `<div class="bar">${icon('down')}<hr><b class="${on ? '' : 'on'}">Grid</b><b class="${on ? 'on' : ''}">Pads</b><hr>${icon('undo')}${icon('redo')}<hr class="wide"><b class="on">4/4</b><b class="on">1/16</b><span class="extra"><hr><span class="stick">${HAND}</span><span class="toms">${DRUM}</span></span><s></s>${icon('trash')}</div>`;
 const transport = `<span class="round play">${PLAY}</span><span class="round rec"><i></i></span><span class="bpm">${icon('minus')}<b>110</b><small>BPM</small><span class="up">${icon('plus')}</span></span>`;
-const desktop = (panel, on) => `<div class="rt d"><header><strong>Ritmo</strong>${transport}<b class="tap">Tap</b><hr>${icon('metro')}${icon('sliders')}${icon('screen')}<s></s>${icon('shelf')}${icon('share')}${icon('gear')}</header><div class="sheet">${score()}</div><div class="panel">${bar(on)}${panel}</div></div>`;
-const mobile = (panel, on) => `<div class="rt m">${status}<header><strong>Ritmo</strong><s></s>${icon('share')}${icon('gear')}</header><div class="sheet">${score()}</div><div class="panel">${bar(on)}${panel}<footer>${transport}<s></s>${icon('metro')}${icon('sliders')}${icon('dots')}</footer></div><i class="homebar"></i></div>`;
+const desktop = (panel, on) => `<div class="rt d"><header><strong>Ritmo</strong>${transport}<b class="tap">Tap</b><hr>${icon('metro')}${icon('sliders').replace('ic', 'ic sl')}${icon('screen')}<s></s><span class="lift">${icon('shelf')}</span>${icon('share')}${icon('gear')}</header><div class="sheet">${score()}</div><div class="panel">${bar(on)}${panel}</div></div>`;
+const mobile = (panel, on) => `<div class="rt m">${status}<header><strong>Ritmo</strong><s></s>${icon('share')}${icon('gear')}</header><div class="sheet">${score()}</div><div class="panel">${bar(on)}${panel}<footer>${transport}<s></s>${icon('metro')}${icon('sliders').replace('ic', 'ic sl')}${icon('dots')}</footer></div><i class="homebar"></i></div>`;
 
 // Put a hit in the groove, on the grid and on the staff.
 const REACH = { H: 41, S: 65, K: 89 };
@@ -133,6 +140,155 @@ async function rehearse(t) {
   }
   await run;
 }
+
+// Put the groove on the staff and grid.
+const PLAIN = ['K0', 'K3', 'S4', 'K8', 'K10', 'S12'];
+const load = (t, ids) => {
+  t.$$('.n.on, .stem.on, .beam.on, .b2.on, .c.on').forEach((el) => el.classList.remove('on'));
+  ids.forEach((id) => hit(t, id));
+};
+const eights = STEPS.filter((i) => i % 2 === 0).map((i) => `H${i}`), sixteenths = STEPS.map((i) => `H${i}`);
+
+// The library of grooves.
+const SHELF = [
+  ['8th Note Rock', 100, [...eights, 'K0', 'S4', 'K8', 'S12']],
+  ['16th Note Rock', 80, [...sixteenths, 'K0', 'S4', 'K8', 'S12']],
+  ['Train Beat', 110, [...sixteenths, ...[0, 4, 8, 12].flatMap((i) => [`K${i}`, `S${i}`, `S${i + 2}`])]],
+  ['Basic Funk', 95, [...sixteenths, 'K0', 'K3', 'S4', 'S7', 'K8', 'K10', 'S12'], 7],
+];
+const shelf = `<div class="pop shelf"><div class="roll"><p class="mine"><span>My grooves</span><b>${SAVE}Save</b></p><p class="empty">Save the groove you’re working on and it shows up here.</p><h4>Rock</h4>${SHELF.map(([name, bpm, , ghost], i) => `${ghost ? '<h4 class="next">Funk</h4>' : ''}<div class="card" data-g="${i}"><div class="mini"><small>${ghost ? 1 : i + 1}</small>${ghost ? score().replace('</svg>', `<path class="ghost" d="M${sx(ghost) - 13} 57q-5 8 0 16M${sx(ghost) + 13} 57q5 8 0 16"/></svg>`) : score()}</div><b>${name}</b><span>4/4 · 16ths · ${bpm} BPM</span></div>`).join('')}</div></div>`;
+const more = `<div class="pop dotsmenu"><p>${icon('screen')}Practice mode</p><p class="lib">${icon('shelf')}Library<s></s>${icon('chev')}</p><hr><p class="st">${HAND}Stickings<s></s><span>Off</span></p><p>${DRUM}Toms<s></s><span>Off</span></p></div>`;
+const inside = (html, extra) => html.replace(/<\/div>$/, `${extra}</div>`);
+
+const open = async (t, sel) => { t.$(sel).classList.add('up'); await t.wait(320); };
+async function browse(t) {
+  const phone = !!t.$('.m');
+  load(t, [...sixteenths, ...PLAIN]);
+  t.$('.bpm b').textContent = 95;
+  t.$$('.card').forEach((card, i) => SHELF[i][2].forEach((id) => hit({ $: (q) => card.querySelector(q) }, id)));
+  await t.wait(900);
+  if (phone) {
+    await t.tap('footer > .ic:last-child');
+    await open(t, '.dotsmenu');
+    await t.tap('.lib', { dx: 0.35, ms: 420 });
+    t.$('.dotsmenu').classList.remove('up');
+  } else await t.tap('header .lift', { ms: 700 });
+  await open(t, '.shelf');
+  await t.wait(450);
+  for (const i of [0, 1, 2]) {
+    const card = t.$(`.card[data-g="${i}"]`);
+    await t.move(card, { dx: 0.6, dy: 0.6, ms: 420 });
+    card.classList.add('over');
+    await t.wait(i === 2 ? 200 : 420);
+    if (i < 2) card.classList.remove('over');
+  }
+  await t.tap('.card[data-g="2"]', { dx: 0.6, dy: 0.6, ms: 60 });
+  t.$('.shelf').classList.remove('up');
+  await t.wait(160);
+  t.$('.bpm b').textContent = 110;
+  load(t, []);
+  for (const i of STEPS) {
+    SHELF[2][2].filter((id) => +id.slice(1) === i).forEach((id) => hit(t, id));
+    await t.wait(34);
+  }
+  await t.wait(450);
+  await t.tap('.play', { ms: 620 });
+  t.hide();
+  await playback(t, 2, 136);
+}
+
+// Right and left hand, above every note.
+const hands = `<div class="row sk">${STEPS.map((i) => `<i class="c SK" data-c="X${i}"${i % 4 === 0 && i ? ' style="margin-left:12px"' : ''}></i>`).join('')}</div>`;
+const handGrid = grid.replace('<b>HH</b>', '<b class="skn">SK</b><b>HH</b>').replace('<div class="row"><i class="c H"', `${hands}<div class="row"><i class="c H"`);
+const rowMenu = '<div class="pop rowmenu"><p>All Off</p><p class="alt">Alternate R/L</p><p>All R</p><p>All L</p><hr><p class="dim">Remove row</p></div>';
+const letters = `<g class="hands">${STEPS.map((i) => `<text x="${sx(i) + 1}" y="-14" data-h="${i}">${i % 2 ? 'L' : 'R'}</text>`).join('')}</g></svg>`;
+const withHands = (html) => inside(html.replace('</svg></div><div class="panel">', `${letters}</div><div class="panel">`), rowMenu);
+async function sticking(t) {
+  const phone = !!t.$('.m');
+  load(t, [...sixteenths, ...PLAIN]);
+  await t.wait(900);
+  if (phone) {
+    await t.tap('footer > .ic:last-child');
+    await open(t, '.dotsmenu');
+    await t.tap('.st', { dx: 0.35, ms: 420 });
+    t.$('.st span').textContent = 'On';
+    await t.wait(260);
+    t.$('.dotsmenu').classList.remove('up');
+  } else {
+    await t.tap('.stick', { ms: 700 });
+    t.$('.stick').classList.add('lit');
+  }
+  t.$('.grid').classList.add('tall');
+  await t.wait(620);
+  const label = await t.tap('.skn', { ms: 620 });
+  const menu = t.$('.rowmenu'), box = t.$('.rt').getBoundingClientRect(), k = box.width / t.$('.rt').offsetWidth, at = label.getBoundingClientRect();
+  menu.style.left = `${(at.left - box.left) / k + 34}px`;
+  menu.style.bottom = `${(box.bottom - at.bottom) / k - 40}px`;
+  await open(t, '.rowmenu');
+  await t.tap('.alt', { ms: 360 });
+  menu.classList.remove('up');
+  for (const i of STEPS) {
+    const c = t.$(`[data-c="X${i}"]`);
+    c.textContent = i % 2 ? 'L' : 'R';
+    c.classList.add('on');
+    t.$(`[data-h="${i}"]`).classList.add('on');
+    await t.wait(48);
+  }
+  await t.wait(500);
+  await t.tap('.play', { ms: 620 });
+  t.hide();
+  await playback(t, 2, 150);
+}
+
+// Levels for each drum, and the sound of the kit.
+const CH = [['Hi-hat', 80], ['Snare', 80], ['Kick', 80], ['Toms', 56], ['Click', 92]];
+const mixer = `<div class="pop mixer"><h3>Mixer</h3><div class="chans">${CH.map(([n, v]) => `<div class="ch${n === 'Click' ? ' off' : ''}" data-ch="${n}" style="--v:${v}"><b>${n === 'Click' ? 'Off' : v}</b><div class="fader"><i></i><u></u></div><span class="vol">${VOL}</span><em>${n}</em></div>`).join('')}</div><hr><h4>Sound</h4><div class="kits"><i></i>${['Default', 'Punchy', 'Room', 'Warm'].map((k) => `<span data-kit="${k}">${k}</span>`).join('')}</div></div>`;
+async function mix(t) {
+  const phone = !!t.$('.m');
+  load(t, [...sixteenths, ...PLAIN]);
+  const set = (ch, v) => { ch.style.setProperty('--v', v); ch.querySelector('b').textContent = Math.round(v); };
+  // Drag a fader. The pointer and the knob move together.
+  const drag = async (name, to) => {
+    const ch = t.$(`[data-ch="${name}"]`), from = +ch.style.getPropertyValue('--v'), h = ch.querySelector('.fader').offsetHeight;
+    await t.move(ch.querySelector('u'), { ms: 480 });
+    t.pointer.classList.add('down');
+    await t.wait(120);
+    const [x, y] = t.at, end = y - ((to - from) / 100) * h;
+    await t.tween(760, (e) => { set(ch, from + (to - from) * e); t.at = [x, y + (end - y) * e]; t.place(); });
+    t.pointer.classList.remove('down');
+    await t.wait(160);
+  };
+  await t.wait(800);
+  await t.tap('.play', { ms: 620 });
+  let on = true;
+  const loop = (async () => { while (on) await playback(t, 1, 136); })();
+  await t.wait(420);
+  await t.tap(phone ? 'footer .ic.sl' : 'header .ic.sl', { ms: 560 });
+  await open(t, '.mixer');
+  await t.wait(250);
+  await drag('Hi-hat', 46);
+  await drag('Kick', 96);
+  const click = t.$('[data-ch="Click"]');
+  await t.tap(click.querySelector('.vol'), { ms: 460 });
+  click.classList.remove('off');
+  click.querySelector('b').textContent = 92;
+  await t.wait(380);
+  for (const [i, k] of [[2, 'Room'], [3, 'Warm']]) {
+    await t.tap(`[data-kit="${k}"]`, { ms: 420 });
+    t.$('.kits').style.setProperty('--k', i);
+    await t.wait(560);
+  }
+  on = false;
+  await loop;
+}
+
+const pair = (panel, extra, run, wrap = (h) => h) => ({
+  desktop: { html: wrap(inside(desktop(panel, 0), extra)), run },
+  mobile: { html: wrap(inside(mobile(panel, 0), extra + more)), run },
+});
+export const library = pair(grid, shelf, browse);
+export const stickings = pair(handGrid, '', sticking, withHands);
+export const levels = pair(grid, mixer, mix);
 
 export const groove = { desktop: { html: desktop(grid, 0), run: write }, mobile: { html: mobile(grid, 0), run: write } };
 export const take = { desktop: { html: desktop(pads('d'), 1), run: record }, mobile: { html: mobile(pads('m'), 1), run: record } };

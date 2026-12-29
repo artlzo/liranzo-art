@@ -137,27 +137,12 @@ device-view { display: block; margin-top: 1.5rem; color: var(--soft); font-size:
 .caption { margin-top: 0.75rem; }
 nav a[aria-current] { color: var(--ink); }
 
-/* A thumbnail on the CV grows into the device view of its page, and back. */
+/* A soft fade between the CV and a case study. The two pages never overlap. */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-/* The two pages never overlap: the old one clears first. Only the device moves. */
 ::view-transition-old(root) { animation: vt-out 0.12s linear both; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: vt-in 0.3s ease-out 0.16s both; mix-blend-mode: normal; }
-::view-transition-group(device) { overflow: clip; border-radius: 0.75rem; animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); }
-::view-transition-image-pair(device) { isolation: auto; }
-::view-transition-old(device), ::view-transition-new(device) { mix-blend-mode: normal; }
-/* The page's device is the solid layer. It starts zoomed in on what the thumbnail
-   shows, then pulls back. The thumbnail on top of it fades straight away. */
-::view-transition-old(device) { z-index: 1; animation: vt-out 0.16s linear both, vt-ride 0.5s cubic-bezier(0.32, 0.72, 0, 1) both; transform-origin: 0 0; }
-::view-transition-new(device) { animation: vt-open 0.5s cubic-bezier(0.32, 0.72, 0, 1) both; transform-origin: 0 0; }
+::view-transition-new(root) { animation: vt-in 0.3s ease-out 0.1s both; mix-blend-mode: normal; }
 @keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-open { from { transform: scale(var(--z, 1)) translate(var(--x, 0%), var(--y, 0%)); } to { transform: scale(1) translate(0%, 0%); } }
-@keyframes vt-ride { from { transform: scale(1) translate(0%, 0%); } to { transform: scale(var(--tz, 1)) translate(var(--tx, 0%), var(--ty, 0%)); } }
 @keyframes vt-in { from { opacity: 0; } }
-.feature:first-of-type device-view, device-view.hero { view-transition-name: device; }
-.deep device-view:not(.hero), .away device-view { view-transition-name: none !important; }
-/* Controls arrive once the device has landed. */
-.tools, .seg { transition: opacity 0.25s; }
-.landing .tools, .landing .seg { opacity: 0; }
 device-view:not(:defined) { aspect-ratio: 3 / 2; border-radius: 1rem; background: var(--stage); }
 
 @media (max-width: 60rem) {

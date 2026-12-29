@@ -34,7 +34,7 @@ const node = (html) => {
 // Runs one scene in a loop. All timing goes through one clock, so pause and
 // half speed apply to scripted steps and CSS transitions alike.
 class Player {
-  // `filled` opens the first take with everything in place, for the device a CV thumbnail grows into.
+  // `filled` opens the first take with everything in place, so the page never opens on an empty screen.
   constructor(screen, device, scene, filled) {
     Object.assign(this, { screen, device, scene, filled, rate: 1, playing: false, jobs: new Set(), run: 0 });
     this.screen.innerHTML = POINTER[this.device];
@@ -179,46 +179,6 @@ class Player {
   }
 }
 
-// While the thumbnail grows into the device, scenes hold their opening pose so
-// nothing competes with the motion. They start once it has landed.
-let landing = false;
-const root = document.documentElement;
-const hero = () => document.querySelector('device-view.hero') ?? document.querySelector('device-view');
-// Where the CV thumbnail sits inside the device view. A crop is "x y width", as
-// fractions of the screen's width. It feeds the zoom in the page transition.
-const zoom = () => {
-  const crop = sessionStorage.getItem('crop')?.split(' ').map(Number);
-  const screen = hero().querySelector('.frame:not(.off) .screen');
-  if (!crop || !screen) return '';
-  const d = hero().getBoundingClientRect(), s = screen.getBoundingClientRect();
-  const x = (s.left + crop[0] * s.width - d.left) / d.width, y = (s.top + crop[1] * s.width - d.top) / d.height;
-  const z = d.width / (crop[2] * s.width);
-  // The thumbnail (3:2) rides along, so both pictures stay lined up while one fades.
-  return `--z: ${z}; --x: ${-x * 100}%; --y: ${-y * 100}%; --tz: ${1 / z}; --tx: ${x * z * 100}%; --ty: ${y * z * 150 * d.height / d.width}%`;
-};
-addEventListener('pagereveal', (e) => {
-  root.classList.remove('away');
-  if (!e.viewTransition) return;
-  root.style.cssText = zoom();
-  landing = true;
-  root.classList.add('landing');
-  const done = () => {
-    landing = false;
-    root.classList.remove('landing');
-    document.querySelectorAll('device-view').forEach((d) => d.sync());
-  };
-  e.viewTransition.finished.then(done, done);
-});
-// Leaving with the device scrolled out of sight: just fade, rather than fly it in from off screen.
-const leave = () => {
-  const { top, bottom } = hero().getBoundingClientRect();
-  const away = bottom < innerHeight * 0.2 || top > innerHeight * 0.8;
-  sessionStorage.setItem('zoom', away ? '' : zoom());
-  root.classList.toggle('away', away);
-  document.querySelectorAll('device-view').forEach((v) => v.views?.forEach((x) => x.player?.stop()));
-};
-addEventListener('pageswap', leave);
-
 class DeviceView extends HTMLElement {
   async connectedCallback() {
     if (this.ready) return;
@@ -277,7 +237,7 @@ class DeviceView extends HTMLElement {
       const css = document.querySelector(`link[data-scene="${file}"]`) ?? document.head.appendChild(node(`<link rel="stylesheet" data-scene="${file}" href="/work/scenes/${file}.css">`));
       css.loaded ??= css.sheet ? Promise.resolve() : new Promise((done) => { css.onload = css.onerror = done; });
       view.load = Promise.all([import(`./scenes/${file}.js`), css.loaded]).then(([m]) => {
-        view.player = new Player(screen, device, m[scene][name], this === hero());
+        view.player = new Player(screen, device, m[scene][name], this === document.querySelector('device-view'));
         // Start only once the pictures are in, so the screen never plays blank.
         return Promise.all([...screen.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
       });
@@ -318,7 +278,7 @@ class DeviceView extends HTMLElement {
     this.play.setAttribute('aria-label', this.play.title);
     this.speed.setAttribute('aria-pressed', this.rate !== 1);
     for (const v of this.views) {
-      const on = v === this.current && this.seen && this.wanted && !landing;
+      const on = v === this.current && this.seen && this.wanted;
       if (v.player) { v.player.rate = this.rate; on ? v.player.start() : v.player.stop(); }
       if (v.video) { v.video.playbackRate = this.rate; on ? v.video.play().catch(() => {}) : v.video.pause(); }
     }
@@ -343,12 +303,7 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50%' });
 links.forEach((a, f) => spy.observe(f));
 const target = location.hash && document.getElementById(location.hash.slice(1));
-if (target) {
-  target.scrollIntoView();
-  // The thumbnail on the CV grows into this device instead of the first one.
-  root.classList.add('deep');
-  target.querySelector('device-view')?.classList.add('hero');
-}
+target && target.scrollIntoView();
 
 // Go back in history when the CV is where you came from, so it keeps its scroll position.
 const arrived = location.href;
@@ -356,6 +311,5 @@ document.querySelector('nav a[href="/cv"]')?.addEventListener('click', (e) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || location.href !== arrived) return;
   if (!/^\/cv(\.html)?$/.test(document.referrer && new URL(document.referrer).pathname)) return;
   e.preventDefault();
-  leave();
   history.back();
 });
