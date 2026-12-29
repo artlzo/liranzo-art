@@ -1,4 +1,4 @@
-// Signal Advisors: client assets, investment account, sleeves. Sample data.
+// Signal Advisors: client assets, investment account, sleeves, holdings. Sample data.
 import { icon, status, money, lerp, line } from './kit.js';
 
 const nav = `<header><strong>signal</strong><nav>${['Marketing', 'Case Design', 'New Business', 'Inforce', 'Finance'].map((n) => `<span${n === 'Inforce' ? ' class="on"' : ''}>${n}</span>`).join('')}</nav><div class="end">${icon('book')}${icon('bell')}<em>SA</em></div></header>`;
@@ -179,8 +179,47 @@ async function runSleeves(t) {
   await t.scroll('.page', t.device === 'phone' ? 330 : 300, 1200);
 }
 
+/* Holdings */
+const HOLDINGS = [['VTSAX', 'Vanguard Total Stock Market Index', 24, 361], ['VBTLX', 'Vanguard Total Bond Market Index', 20, 3724], ['VEMAX', 'Vanguard Emerging Markets Index', 18, 902], ['VTMGX', 'Vanguard Developed Markets Index', 16, 1843], ['VENAX', 'Vanguard Energy Index', 12, 356], ['Cash', 'FDIC', 10, 0]];
+const HIGH = [['Cash & Equivalents', 18000], ['YTD Income', 2140.5], ['YTD Contributions', 6500], ['YTD Withdrawals', 1200]];
+const sort = `<svg class="sort" viewBox="0 0 10 6"><path d="M0 0h10L5 6z" fill="currentColor"/></svg>`;
+const holdings = `<div class="body flat"><h2>Highlights</h2><div class="highs">${HIGH.map(([n, v]) => `<p class="card"><b data-n="${v}">${money(v)}</b>${n}</p>`).join('')}</div>
+<h2 class="h">Holdings</h2><div class="card grid4"><div class="hh"><span data-s="0">Security${sort}</span><span data-s="2" class="on">Weight${sort}</span><span data-s="3">Shares${sort}</span><span data-s="4">Value${sort}</span></div>
+<div class="hb">${HOLDINGS.map(([a, b, w, n]) => `<div class="hr rise"><span><b>${a}</b><small>${b}</small></span><span>${w}%</span><span>${n ? n.toLocaleString('en-US') : '--'}</span><span>${money(1800 * w)}</span></div>`).join('')}</div></div></div>`;
+
+async function runHoldings(t) {
+  const phone = t.device === 'phone';
+  count(t, '[data-n]', 1100);
+  await t.stagger('.hr', 80);
+  await t.wait(500);
+  await t.scroll('.page', phone ? 150 : 112, 1000);
+  const by = async (col, up) => {
+    const head = await t.tap(`[data-s="${col}"]`, { ms: 620 });
+    t.$('.hh .on').classList.remove('on');
+    head.classList.add('on');
+    head.classList.toggle('up', up);
+    // Reorder, then slide every row from its old place to the new one.
+    const body = t.$('.hb'), rows = t.$$('.hr'), was = new Map(rows.map((r) => [r, r.offsetTop]));
+    const val = (r) => { const [a, , w, n] = HOLDINGS.find((x) => x[0] === r.querySelector('b').textContent); return col === 0 ? a : col === 3 ? n : w; };
+    rows.sort((a, b) => (val(a) > val(b) ? 1 : -1) * (up ? 1 : -1)).forEach((r) => body.append(r));
+    await Promise.all(rows.map((r) => t.shift([r], was.get(r) - r.offsetTop, 700)));
+    await t.wait(700);
+  };
+  await by(0, true);
+  await by(phone ? 4 : 3, false);
+  if (!phone) await by(4, false);
+  for (const r of t.$$('.hr').slice(0, 3).reverse()) {
+    await t.move(r, { dx: 0.4, ms: 380 });
+    r.classList.add('on');
+    await t.wait(380);
+    r.classList.remove('on');
+  }
+  t.hide();
+}
+
 const both = (page, run) => ({ desktop: { html: desk(page(false)), run }, mobile: { html: phone(page(true)), run } });
 const assetsScene = both(() => assets, runAssets);
 const accountScene = both(account, runAccount);
 const sleevesScene = both(() => sleeves, runSleeves);
-export { assetsScene as assets, accountScene as account, sleevesScene as sleeves };
+const holdingsScene = both(() => holdings, runHoldings);
+export { assetsScene as assets, accountScene as account, sleevesScene as sleeves, holdingsScene as holdings };

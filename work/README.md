@@ -43,3 +43,7 @@ Helpers: `tap`, `move`, `type`, `scroll`, `stagger`, `tween`, `wait`. They live 
 Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `resume.md`.
 
 Fonts are Figtree, Nunito Sans, Lato, Hanken Grotesk, Roboto Condensed and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).
+
+## Thumbnails on the CV
+
+Each case study link in `cv.html` has a picture, `media/thumb-<name>.webp` (640 x 427, the top of the device view without its controls). `-phone.webp` is the version for small screens, for pages that open on the phone view. On click the picture grows into the first device view of the page, or into the one inside the linked section when the link has a `#section`. Browsers without cross-page view transitions just open the page.

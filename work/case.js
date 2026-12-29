@@ -92,8 +92,9 @@ class Player {
   }
 
   // Helpers for scenes.
-  $(s) { return this.screen.querySelector(s); }
-  $$(s) { return [...this.screen.querySelectorAll(s)]; }
+  // Only the newest take, because the last one is still fading out.
+  $(s) { return this.screen.querySelector('.ui').querySelector(s); }
+  $$(s) { return [...this.screen.querySelector('.ui').querySelectorAll(s)]; }
   tween(ms, fn, ease = EASE) {
     fn(ease(0), 0);
     return new Promise((done) => {
@@ -298,4 +299,19 @@ const spy = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) links.forEach((a, f) => a.toggleAttribute('aria-current', f === e.target));
 }, { rootMargin: '-45% 0px -50%' });
 links.forEach((a, f) => spy.observe(f));
-if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+const target = location.hash && document.getElementById(location.hash.slice(1));
+if (target) {
+  target.scrollIntoView();
+  // The thumbnail on the CV grows into this device instead of the first one.
+  document.documentElement.classList.add('deep');
+  target.querySelector('device-view')?.classList.add('hero');
+}
+
+// Go back in history when the CV is where you came from, so it keeps its scroll position.
+const arrived = location.href;
+document.querySelector('nav a[href="/cv"]')?.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || location.href !== arrived) return;
+  if (!/^\/cv(\.html)?$/.test(document.referrer && new URL(document.referrer).pathname)) return;
+  e.preventDefault();
+  history.back();
+});

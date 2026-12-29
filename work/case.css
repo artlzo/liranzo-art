@@ -137,6 +137,17 @@ device-view { display: block; margin-top: 1.5rem; color: var(--soft); font-size:
 .caption { margin-top: 0.75rem; }
 nav a[aria-current] { color: var(--ink); }
 
+/* A thumbnail on the CV grows into the device view of its page, and back. */
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+::view-transition-group(device), ::view-transition-group(name) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1); }
+::view-transition-group(device) { overflow: clip; border-radius: 0.75rem; background: #f6f6f5; }
+::view-transition-old(device), ::view-transition-new(device) { animation-duration: 0.2s; }
+::view-transition-old(name), ::view-transition-new(name) { width: auto; height: 100%; }
+article > h1 { width: fit-content; view-transition-name: name; }
+.feature:first-of-type device-view, device-view.hero { view-transition-name: device; }
+.deep article > h1, .deep device-view:not(.hero) { view-transition-name: none !important; }
+device-view:not(:defined) { aspect-ratio: 3 / 2; border-radius: 1rem; background: var(--stage); }
+
 @media (max-width: 60rem) {
   main { grid-template-columns: minmax(0, 48rem); gap: 2rem; }
   nav { position: static; }

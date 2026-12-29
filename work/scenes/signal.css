@@ -79,6 +79,24 @@
 .sg .hold td b { font-weight: 600; }
 .sg .hold small { display: block; font-size: 12.5px; color: #4c5566; }
 
+.sg .highs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.sg .highs p { padding: 16px 18px; font-size: 12.5px; color: #69717f; }
+.sg .highs b { display: block; margin-bottom: 2px; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #001833; font-variant-numeric: tabular-nums; }
+.sg .hh, .sg .hr { display: grid; grid-template-columns: 1fr 100px 100px 120px; align-items: center; text-align: right; font-variant-numeric: tabular-nums; }
+.sg .hh { height: 34px; padding: 0 14px; border-radius: 4px 4px 0 0; background: #e4e6eb; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #69717f; }
+.sg .hh > * { transition: color 0.2s; }
+.sg .hh > :first-child, .sg .hr > :first-child { text-align: left; }
+.sg .hh .on { color: #001833; }
+.sg .sort { width: 8px; height: 5px; margin-left: 5px; vertical-align: 1px; color: #5b75ff; opacity: 0; transition: opacity 0.2s; }
+.sg .on .sort { opacity: 1; }
+.sg .up .sort { rotate: 180deg; }
+.sg .hb { position: relative; }
+.sg .hr { height: 56px; padding: 0 14px; border-bottom: 1px solid #e4e6eb; background: #fff; font-size: 14px; }
+.sg .hr.rise { transition: opacity 0.5s, translate 0.6s cubic-bezier(0.2, 0.9, 0.3, 1), background 0.2s; }
+.sg .hr.on { background: #eff2ff; }
+.sg .hr b { font-weight: 600; }
+.sg .hr small { display: block; font-size: 12.5px; color: #4c5566; }
+
 .sg.m { font-size: 15px; }
 .sg .top { position: relative; z-index: 5; height: 104px; background: #001a35; color: #fff; }
 .sg .bar { position: absolute; inset: 54px 0 0; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
@@ -110,3 +128,10 @@
 .sg.m .hold small { max-width: 160px; }
 .sg.m .row td:first-child { white-space: nowrap; }
 .sg.m .sleeves th { white-space: nowrap; font-size: 10px; }
+.sg.m .highs { grid-template-columns: 1fr 1fr; gap: 10px; }
+.sg.m .highs p { padding: 14px; }
+.sg.m .grid4 { padding: 12px; }
+.sg.m .hh, .sg.m .hr { grid-template-columns: 1fr 66px 92px; padding: 0 8px; }
+.sg.m .hh > :nth-child(3), .sg.m .hr > :nth-child(3) { display: none; }
+.sg.m .hr { height: 72px; }
+.sg.m .hr small { max-width: 140px; line-height: 1.25; }
