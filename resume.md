@@ -9,7 +9,7 @@ email: arturolzo@gmail.com
 linkedin: https://www.linkedin.com/in/arturo-liranzo-08b07868/
 website: https://liranzo-art.pages.dev/
 source: https://liranzo-art.pages.dev/cv
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 
 # Arturo Liranzo
@@ -96,6 +96,12 @@ Helped design identities, packaging, and campaigns for automotive brands. Protot
 - Dates: 2013 to 2014
 
 Designed websites and visual identities.
+
+## Side project
+
+[Ritmo](https://artlzo.github.io/ritmo/), the fastest way to write drum notation.
+
+Case study: https://liranzo-art.pages.dev/work/ritmo
 
 ## Stack
 

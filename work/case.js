@@ -20,6 +20,9 @@ const POINTER = {
 const ICON = {
   pause: '<svg viewBox="0 0 16 16"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   play: '<svg viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg>',
+  slow: '<svg viewBox="0 0 24 24" class="line"><path d="m12 10 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a8 8 0 1 0-16 0v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3l2-4h4zM4.8 14h14.4M18 12h2a2 2 0 0 0 0-4h-1.500"/></svg>',
+  desktop: '<svg viewBox="0 0 24 24" class="line"><rect x="4.500" y="5" width="15" height="10.500" rx="1.800"/><path d="M2.500 19h19"/></svg>',
+  mobile: '<svg viewBox="0 0 24 24" class="line"><rect x="7" y="2.800" width="10" height="18.400" rx="2.600"/><path d="M11 18.200h2"/></svg>',
 };
 
 const node = (html) => {
@@ -180,22 +183,20 @@ class DeviceView extends HTMLElement {
     const title = this.closest('.feature')?.querySelector('h2')?.textContent ?? caption;
     const names = Object.keys(VIEWS).filter((n) => this.getAttribute(n));
     if (!names.length) return;
-    this.replaceChildren(node('<div class="stage"><div class="tools"><button type="button" class="play"></button><button type="button" class="speed"></button></div></div>'));
+    this.replaceChildren(node(`<div class="stage"><div class="tools"><button type="button" class="play"></button><button type="button" class="speed" aria-label="Half speed" title="Half speed">${ICON.slow}</button></div></div>`));
     this.stage = this.firstElementChild;
     this.views = names.map((n) => this.build(n, this.getAttribute(n), title));
     this.stage.prepend(...this.views.map((v) => v.frame));
 
-    const below = node('<div class="below"><p></p></div>');
-    below.firstChild.textContent = caption;
     if (names.length > 1) {
       this.seg = node('<div class="seg" role="group" aria-label="Device"><i></i></div>');
       this.seg.append(...this.views.map((v) => v.button));
-      below.append(this.seg);
+      this.stage.append(this.seg);
     }
-    if (caption || this.seg) this.append(below);
+    if (caption) this.append(Object.assign(node('<p class="caption"></p>'), { textContent: caption }));
 
-    this.play = this.querySelector('.play');
-    this.speed = this.querySelector('.speed');
+    this.play = this.querySelector('.tools .play');
+    this.speed = this.querySelector('.tools .speed');
     this.wanted = !calm;
     this.play.onclick = () => { this.wanted = !this.wanted; this.sync(); };
     this.speed.onclick = () => { this.rate = this.rate === 0.5 ? 1 : 0.5; this.sync(); };
@@ -235,7 +236,7 @@ class DeviceView extends HTMLElement {
         view.player = new Player(screen, device, m[scene][name]);
       });
     }
-    view.button = node(`<button type="button">${label}</button>`);
+    view.button = node(`<button type="button" aria-label="${label}" title="${label}">${ICON[name]}</button>`);
     view.button.onclick = () => this.show(view);
     return view;
   }
@@ -265,11 +266,11 @@ class DeviceView extends HTMLElement {
   sync() {
     if (!this.play) return;
     const moving = this.current.player || this.current.video;
-    this.play.parentNode.hidden = !moving;
+    this.querySelector('.tools').hidden = !moving;
     this.play.innerHTML = this.wanted ? ICON.pause : ICON.play;
-    this.play.setAttribute('aria-label', this.wanted ? 'Pause' : 'Play');
-    this.speed.textContent = `${this.rate}x`;
-    this.speed.setAttribute('aria-label', `Speed ${this.rate}x`);
+    this.play.title = this.wanted ? 'Pause' : 'Play';
+    this.play.setAttribute('aria-label', this.play.title);
+    this.speed.setAttribute('aria-pressed', this.rate !== 1);
     for (const v of this.views) {
       const on = v === this.current && this.seen && this.wanted;
       if (v.player) { v.player.rate = this.rate; on ? v.player.start() : v.player.stop(); }

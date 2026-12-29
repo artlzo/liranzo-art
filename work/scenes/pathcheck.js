@@ -1,5 +1,5 @@
-// PathCheck: daily check-in, self screener, places. Sample content.
-import { icon, status } from './kit.js';
+// PathCheck: daily check-in, self screener, places, test centers. Sample content.
+import { icon, status, keyboard } from './kit.js';
 
 const tabs = (on) => `<nav class="tabs">${[['home', 'Home'], ['sun', 'Exposures'], ['pulse', 'My Health'], ['hand', 'Places']].map(([i, n], k) => `<span${k === on ? ' class="on"' : ''}>${icon(i)}${n}</span>`).join('')}</nav>`;
 const wrap = (html) => `<div class="pc">${status}${html}<i class="homebar"></i></div>`;
@@ -60,5 +60,41 @@ async function runPlaces(t) {
   t.hide();
 }
 
+const CENTERS = [['Riverside Urgent Care', '60 Hospital Road', '9am to 5pm', 150, 118], ['Northside Family Clinic', '214 Gore Street', '8am to 8pm', 258, 168], ['Drive-up Testing Site', '18 Morgan Avenue', '10am to 4pm', 318, 96]];
+const pin = ([, , , x, y], i) => `<g class="pin" data-p="${i}" transform="translate(${x} ${y})"><path d="M0 0C-5-9-15-15-15-26a15 15 0 1 1 30 0C15-15 5-9 0 0z"/><circle cy="-26" r="5.500"/></g>`;
+const town = `<svg class="town" viewBox="0 0 393 300" preserveAspectRatio="xMidYMid slice"><rect width="393" height="760" y="-60" fill="#e4e3e0"/><path d="M393 150C330 170 300 200 285 250S200 330 150 360 90 480 60 700H393z" fill="#7cc9ee"/><path d="M20 60h52l-10 44H12zM186 200l44-14 10 30-40 16zM338 20h40v36h-46z" fill="#b9dfa6"/><g stroke="#fff" fill="none" stroke-width="7"><path d="M-10 130 400 40M-10 210 300 150M-10 286 250 236M60-40 20 360M130-40 96 360M206-40 168 360M280-40 236 300M-10 60 200 20M20 360-20 600M96 360 60 600M168 360 110 600M-10 340 170 306M-10 400 140 372"/></g><g stroke="#fff" fill="none" stroke-width="3.500"><path d="M-10 96 330 24M-10 172 330 100M-10 250 280 196M96-40 58 360M168-40 132 360M244-40 204 330M320-40 290 180"/></g><path d="M120-40C180 30 250 60 300 110S380 180 420 190" fill="none" stroke="#f0c869" stroke-width="10"/><path d="M340-40C340 20 370 60 420 80" fill="none" stroke="#eda574" stroke-width="10"/></svg>`;
+const testing = `<div class="find"><div class="bar">${icon('back')}<b>Find a test center</b><span>Cancel</span></div><div class="zip">${icon('search')}<p class="q"></p>${icon('x')}</div><div class="mapbox"><div class="pan">${town}<svg class="pins" viewBox="0 0 393 300" preserveAspectRatio="xMidYMid slice">${CENTERS.map(pin).join('')}</svg></div></div>
+<div class="tray"><i class="grab"></i>${CENTERS.map(([n, a, h], i) => `<div class="ctr" data-c="${i}"><h2>${n}</h2><small>${a}</small><small>${h}</small><i class="call">${icon('phone')}</i></div>`).join('')}</div>
+<div class="tray one away"><i class="grab"></i><h2>${CENTERS[1][0]}</h2><small>${CENTERS[1][1]}, ${CENTERS[1][2]}</small><p class="may">Restrictions may apply. Verify before you go.</p><div class="go"><span class="cta">${icon('phone')}</span><span class="cta soft">${icon('car')}</span></div></div>
+<div class="dim"></div><div class="act away"><p>${icon('phone')}Call (555) 010-0764</p><p><b>Cancel</b></p></div>${keyboard}</div>`;
+
+async function runTesting(t) {
+  await t.wait(700);
+  t.$('.q').classList.add('caret');
+  await t.type(t.$('.q'), '55415', 90);
+  await t.wait(250);
+  t.$('.q').classList.remove('caret');
+  t.$('.kb').classList.add('away');
+  await t.wait(200);
+  for (const p of t.$$('.pin')) { p.classList.add('on'); await t.wait(130); }
+  await t.stagger('.ctr', 110);
+  await t.wait(700);
+  t.$$('.pin').forEach((p) => p.classList.remove('sel'));
+  await t.tap('.pin[data-p="1"]', { dy: 0.4, ms: 700 });
+  t.$('.pin[data-p="1"]').classList.add('sel');
+  t.$('.tray').classList.add('away');
+  t.animate(t.$('.pan'), { translate: ['0 0', '-52px 26px'], scale: ['1', '1.22'] }, 800);
+  await t.wait(180);
+  t.$('.one').classList.remove('away');
+  await t.wait(1000);
+  await t.tap('.go .cta', { ms: 560 });
+  t.$('.dim').classList.add('on');
+  t.$('.act').classList.remove('away');
+  await t.wait(350);
+  t.hide();
+  await t.wait(1100);
+}
+
+export const tests = { mobile: { html: wrap(testing), run: runTesting } };
 export const checkin = { mobile: { html: wrap(health), run: runCheckin } };
 export const places = { mobile: { html: wrap(placesHtml), run: runPlaces } };

@@ -1,4 +1,4 @@
-// PatientsLikeMe: community feed, DailyMe check-in, messages. Sample content.
+// PatientsLikeMe: community feed, DailyMe check-in, messages, onboarding card. Sample content.
 import { icon, status, keyboard } from './kit.js';
 
 const MOOD = [['#2fb996', 'M7 13.5a5 4.5 0 0 0 10 0z', 1], ['#86dccb', 'M7.5 14a5 4 0 0 0 9 0'], ['#fbd22f', 'M8 15.500h8'], ['#f39a9a', 'M8 16.500a5 4 0 0 1 8 0'], ['#e4474c', 'M7 17.500a5 4.5 0 0 1 10 0z', 1]];
@@ -137,6 +137,44 @@ async function runMessages(t) {
   await t.wait(900);
 }
 
+const PHOTOS = ['#3b4a57,#90a7b5', '#8a4b34,#d39a72', '#c7a04c,#f3dfa5', '#476a43,#a9c37d', '#223,#889', '#7d1f22,#d5564d', '#e58aa5,#fbe0e6', '#2b6f8f,#8fd0dd', '#5b5470,#b8a9d4', '#c9742c,#f7c777', '#2f5d50,#8dc4a7', '#6a6a6a,#cfcfcf'];
+const TREES = '<svg viewBox="0 0 120 120" class="trees"><rect width="120" height="120" fill="#41474d"/><path d="M120 6C86 22 74 40 44 62l10 2C80 50 96 34 120 28z" fill="#d9dde0" opacity=".85"/><circle cx="40" cy="78" r="15" fill="#15181b"/><circle cx="54" cy="84" r="11" fill="#1b1f22"/><circle cx="86" cy="58" r="21" fill="#121518"/><circle cx="102" cy="68" r="16" fill="#181c1f"/><path d="M39 88h3v18h-3zM88 74h4v32h-4z" fill="#0d0f11"/><path d="M0 104c40-5 80-5 120 0v16H0z" fill="#262b2f"/></svg>';
+const nudge = feed.replace(/(<article class="post">[\s\S]*?<\/article>)/, `$1<section class="nudge"><i class="big"><b>K</b>${TREES}</i><h3>Complete your profile, add a photo</h3><p>Add a photo to your profile and help others connect with you.</p><span class="ask-btn">Take or choose a photo</span></section>`)
+  + `<div class="dim2"></div><div class="menu2 away"><div><small>Change your profile picture</small><p>Take photo</p><p class="choose">Choose from my photos</p></div><p><b>Cancel</b></p></div>
+<div class="album away"><div class="bar"><h1>Albums</h1><span class="act save ready">Cancel</span></div><h4>Tuesday</h4><div class="pics">${PHOTOS.map((c, i) => `<i style="background:linear-gradient(140deg,${c})">${i === 4 ? TREES : ''}</i>`).join('')}</div></div>`;
+
+async function runOnboarding(t) {
+  await t.wait(800);
+  await t.move('.nudge p', { ms: 520 });
+  t.pointer.classList.add('down');
+  t.glide([t.at[0], t.at[1] - 110], 700);
+  await t.scroll('.page', 110, 700);
+  t.pointer.classList.remove('down');
+  await t.wait(250);
+  await t.tap('.ask-btn', { ms: 420 });
+  t.$('.dim2').classList.add('on');
+  t.$('.menu2').classList.remove('away');
+  await t.wait(550);
+  await t.tap('.choose', { ms: 420 });
+  t.$('.menu2').classList.add('away');
+  t.$('.dim2').classList.remove('on');
+  t.$('.album').classList.remove('away');
+  await t.wait(800);
+  await t.tap('.pics i:nth-child(5)', { ms: 560 });
+  t.$('.album').classList.add('away');
+  t.hide();
+  await t.wait(480);
+  t.$('.big').classList.add('set');
+  await t.wait(350);
+  t.$('.nudge h3').textContent = 'Your profile has been updated';
+  t.$('.nudge p').textContent = 'To change your photo later, go to your profile from the tab bar below.';
+  t.$('.ask-btn').textContent = 'Done';
+  t.animate(t.$('.nudge h3'), { opacity: [0, 1] }, 400, 'ease');
+  t.animate(t.$('.nudge p'), { opacity: [0, 1] }, 400, 'ease');
+  await t.wait(1500);
+}
+
+export const onboarding = { mobile: { html: wrap(nudge, 0), run: runOnboarding } };
 export const community = { mobile: { html: wrap(feed, 0), run: runFeed } };
 export const dailyme = { mobile: { html: wrap(me, 1, true), run: runDaily } };
 export const messages = { mobile: { html: wrap(inbox, 2), run: runMessages } };

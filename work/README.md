@@ -16,7 +16,7 @@ One HTML file per company. `case.css` and `case.js` are shared.
 - A value is one of two things:
   - A **file**: `.png`, `.jpg`, `.webp`, `.mp4` or `.webm`. Best sizes are 2048 x 1280 for desktop and 1179 x 2556 for mobile. Taller screenshots scroll.
   - A **scene**: `signal/account` means the `account` export in `scenes/signal.js`, styled by `scenes/signal.css`.
-- Everything that moves gets pause and half speed buttons, stops when it is off screen, and does not autoplay for people who prefer reduced motion.
+- Everything that moves gets pause and half speed icons, stops when it is off screen, and does not autoplay for people who prefer reduced motion.
 - The side list is built from the headings.
 
 ## Make a scene
@@ -42,4 +42,4 @@ Helpers: `tap`, `move`, `type`, `scroll`, `stagger`, `tween`, `wait`. They live 
 
 Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `resume.md`.
 
-Fonts are Figtree, Nunito Sans and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).
+Fonts are Figtree, Nunito Sans, Lato and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).

@@ -1,4 +1,4 @@
-// Indigo Ag, Brazil Grower: field monitoring and Crop Health Score. Sample data.
+// Indigo Ag: field monitoring, Crop Health Score, and the loan review tool. Sample data.
 import { icon, smooth, lerp } from './kit.js';
 
 const wrap = (title, html) => `<div class="ig"><header><strong>indigo</strong><span>Brazil Grower</span><nav><b>Monitoring</b><b>Loan Information</b><b>Insights</b><b class="u">${icon('user')}User</b></nav></header><h1>${title}</h1><div class="card">${html}</div></div>`;
@@ -97,5 +97,50 @@ async function runHealth(t) {
   t.hide();
 }
 
+const STAGES = ['Background Check', 'Credit Analysis', 'Guarantee'];
+const CHECKS = [['Environmental', 'Clear', 'No open cases on the property'], ['Credit bureau', 'Clear', 'One bank, no late payments'], ['Labor', 'Clear', 'Nothing found']];
+const loansHtml = `<div class="ig loan"><header><strong>indigo</strong><span>Ag Finance Admin, Brazil</span><nav><b>Growers</b><b>Tools</b><b class="u">${icon('user')}User</b></nav></header><h1>Fazenda Boa Vista</h1><div class="tabs2"><b class="on">AgFinance</b><b>Profile</b><b>Requests</b><b>Documents</b></div>
+<div class="cols"><ol>${STAGES.map((s, i) => `<li class="${i ? '' : 'here'}"><i><span>${i + 1}</span>${icon('check')}</i>${s}</li>`).join('')}</ol>
+<div class="review"><div class="rh"><div><h2>Background Check</h2><p>Status: <span class="st"><i></i><span>In review</span></span></p></div><span class="dec">${icon('stamp')}Decision</span></div><div class="fold"><div class="verdict"><b>Decision</b><span class="st clear"><i></i><span>Clear</span></span><p class="say"></p><small>Just now</small></div></div>
+<div class="rows">${CHECKS.map(([a, b, c]) => `<div class="rw"><h4>${a}</h4><p><span>Evaluation</span><em class="ev">Checking</em></p><p><span>Notes</span><em class="nt">${c}</em></p><span class="file">${icon('clip')}${a} report</span></div>`).join('')}</div></div>
+<aside><h2>Quote Highlights</h2>${[['Contract value', 'R$ 1.250.000,00'], ['Contract area', '2.400 ha'], ['Crop', 'Soy'], ['Season', '2020/2021'], ['Products', 'Seeds, Fertilizer']].map(([a, b]) => `<p><b>${a}</b>${b}</p>`).join('')}</aside></div>
+<div class="pop"><b>Decision</b><span class="opt" data-o="clear"><i></i>Clear</span><span class="opt"><i class="r"></i>Not clear</span><p class="field2"></p><span class="cta2">Submit</span></div></div>`;
+
+async function runLoans(t) {
+  await t.wait(800);
+  for (const row of t.$$('.rw')) {
+    await t.move(row.querySelector('.ev'), { ms: 480 });
+    row.classList.add('ok');
+    row.querySelector('.ev').textContent = 'Clear';
+    await t.wait(420);
+  }
+  await t.tap('.dec', { ms: 620 });
+  t.$('.pop').classList.add('up');
+  await t.wait(350);
+  (await t.tap('.pop .opt', { ms: 420 })).classList.add('on');
+  t.$('.field2').classList.add('caret');
+  await t.type(t.$('.field2'), 'All checks look good.', 42);
+  t.$('.field2').classList.remove('caret');
+  await t.tap('.cta2', { ms: 420 });
+  t.$('.pop').classList.remove('up');
+  t.hide();
+  await t.wait(250);
+  const st = t.$('.rh .st');
+  st.classList.add('clear');
+  st.querySelector('span').textContent = 'Clear';
+  t.$('.say').textContent = 'All checks look good.';
+  const fold = t.$('.fold');
+  fold.style.height = `${fold.firstElementChild.offsetHeight + 28}px`;
+  t.shift([t.$('.rows')], -fold.offsetHeight, 520);
+  t.animate(fold, { opacity: [0, 1] }, 500, 'ease');
+  await t.wait(500);
+  const [a, b] = t.$$('ol li');
+  a.classList.replace('here', 'done');
+  await t.wait(450);
+  b.classList.add('here');
+  await t.wait(1300);
+}
+
+export const loans = { desktop: { html: loansHtml, run: runLoans } };
 export const fields = { desktop: { html: wrap('Report', map), run: runFields } };
 export const health = { desktop: { html: wrap('Crop Health Score', chart), run: runHealth } };
