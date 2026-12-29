@@ -1,0 +1,10 @@
+@import url("kit.css");
+.fe { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+.fe img { display: block; width: 100%; } .fe .page { position: relative; }
+.fe .hot { position: absolute; transition: background 0.25s, scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.fe .nav { top: 66px; height: 2px; background: #fff; scale: 0 1; } .fe .nav.hov { scale: 1 1; }
+.fe .n1 { left: 331px; width: 36px; } .fe .n2 { left: 408px; width: 66px; } .fe .n3 { left: 517px; width: 60px; }
+.fe .read { left: 473px; top: 300px; width: 78px; height: 29px; } .fe .read.hov { background: rgb(255 255 255 / 0.28); }
+.fe .ring { position: absolute; left: 481px; top: 1120px; width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 0 0 0 rgb(255 255 255 / 0.45); transition: box-shadow 0.4s; } .fe .ring.hov { box-shadow: 0 0 0 16px rgb(255 255 255 / 0.4); }
+.fe.m { color: #fff; background: #1e1e1e; } .fe .barimg { position: absolute; top: 54px; width: 100%; } .fe.m .view { position: absolute; inset: 112px 0 0; overflow: hidden; background: #fff; } .fe .part { position: relative; }
+.fe.m .read { left: 138px; top: 275px; width: 118px; height: 43px; } .fe.m .two { left: 23px; top: 432px; width: 107px; height: 44px; } .fe.m .homebar { color: #111; }

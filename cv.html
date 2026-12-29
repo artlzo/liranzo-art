@@ -79,6 +79,7 @@
 
   .stack { margin-top: 4rem; }
   .stack ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; }
+  .stack.side ul { flex-direction: column; gap: 1.75rem; }
 
   @media (max-width: 60rem) {
     main { grid-template-columns: minmax(0, 36rem); gap: 3.5rem; }
@@ -198,9 +199,12 @@
         </ol>
       </section>
       <section class="stack side">
-        <h2>Side project</h2>
-        <p><a href="https://artlzo.github.io/ritmo/">Ritmo</a>, the fastest way to write drum notation.</p>
-        <p class="case"><a href="/work/ritmo" aria-label="Ritmo case study">Case study</a></p>
+        <h2>More work</h2>
+        <ul>
+          <li><h3>Ritmo</h3><p class="did">A <a href="https://artlzo.github.io/ritmo/">side project</a>. The fastest way to write drum notation.</p><p class="did case"><a href="/work/ritmo" aria-label="Ritmo case study">Case study</a></p></li>
+          <li><h3>Northland Church</h3><p class="did">Website and iOS app.</p><p class="did case"><a href="/work/northland" aria-label="Northland Church case study">Case study</a></p></li>
+          <li><h3>Filutowski Eye Institute</h3><p class="did">Website.</p><p class="did case"><a href="/work/filutowski" aria-label="Filutowski Eye Institute case study">Case study</a></p></li>
+        </ul>
       </section>
       <section class="stack">
         <h2>Stack</h2>

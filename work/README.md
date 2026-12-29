@@ -42,4 +42,4 @@ Helpers: `tap`, `move`, `type`, `scroll`, `stagger`, `tween`, `wait`. They live 
 
 Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `resume.md`.
 
-Fonts are Figtree, Nunito Sans, Lato and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).
+Fonts are Figtree, Nunito Sans, Lato, Hanken Grotesk, Roboto Condensed and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).

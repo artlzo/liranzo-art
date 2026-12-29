@@ -97,11 +97,25 @@ Helped design identities, packaging, and campaigns for automotive brands. Protot
 
 Designed websites and visual identities.
 
-## Side project
+## More work
 
-[Ritmo](https://artlzo.github.io/ritmo/), the fastest way to write drum notation.
+### Ritmo
+
+A [side project](https://artlzo.github.io/ritmo/). The fastest way to write drum notation.
 
 Case study: https://liranzo-art.pages.dev/work/ritmo
+
+### Northland Church
+
+Website and iOS app.
+
+Case study: https://liranzo-art.pages.dev/work/northland
+
+### Filutowski Eye Institute
+
+Website.
+
+Case study: https://liranzo-art.pages.dev/work/filutowski
 
 ## Stack
 
