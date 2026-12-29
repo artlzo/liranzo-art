@@ -251,7 +251,7 @@ class DeviceView extends HTMLElement {
     const k = v.device === 'phone' ? Math.min(small.matches ? 0.68 : 0.76, (W - 24) / w) : (W - (small.matches ? 16 : 64)) / w;
     v.body.style.transform = `translate(${(W - w * k) / 2}px, 0) scale(${k})`;
     v.frame.style.height = `${v.body.offsetHeight * k}px`;
-    if (v === this.current) this.stage.style.height = `${v.body.offsetHeight * k + (small.matches ? 88 : 112)}px`;
+    if (v === this.current) this.stage.style.height = `${v.body.offsetHeight * k + (small.matches ? 108 : 120)}px`;
   }
 
   show(view) {
