@@ -30,8 +30,8 @@ const node = (html) => {
 // Runs one scene in a loop. All timing goes through one clock, so pause and
 // half speed apply to scripted steps and CSS transitions alike.
 class Player {
-  constructor(screen, device, scene, pan) {
-    Object.assign(this, { screen, device, scene, pan, rate: 1, playing: false, jobs: new Set(), run: 0 });
+  constructor(screen, device, scene) {
+    Object.assign(this, { screen, device, scene, rate: 1, playing: false, jobs: new Set(), run: 0 });
     this.reset();
   }
   reset() {
@@ -98,7 +98,6 @@ class Player {
   place() {
     const [x, y] = this.at;
     this.pointer.style.translate = `${x}px ${y}px`;
-    this.pan?.(x);
   }
   async move(target, { dx = 0.5, dy = 0.5, ms = 650 } = {}) {
     const el = typeof target === 'string' ? this.$(target) : target;
@@ -208,7 +207,7 @@ class DeviceView extends HTMLElement {
       const css = document.querySelector(`link[data-scene="${file}"]`) ?? document.head.appendChild(node(`<link rel="stylesheet" data-scene="${file}" href="/work/scenes/${file}.css">`));
       css.loaded ??= new Promise((done) => { css.onload = css.onerror = done; });
       view.load = Promise.all([import(`./scenes/${file}.js`), css.loaded]).then(([m]) => {
-        view.player = new Player(screen, device, m[scene][name], (x) => { view.x = x; this.fitOne(view); });
+        view.player = new Player(screen, device, m[scene][name]);
       });
     }
     view.button = node(`<button type="button">${label}</button>`);
@@ -217,17 +216,12 @@ class DeviceView extends HTMLElement {
   }
 
   fit() { this.views.forEach((v) => this.fitOne(v)); }
-  // Scale the device to the stage. On a narrow stage a laptop stays readable:
-  // it runs past the edge and follows the pointer.
+  // Scale the device so all of it fits the stage.
   fitOne(v) {
     const W = this.stage.clientWidth, w = v.body.offsetWidth;
     if (!W || !w) return;
-    const target = v.device === 'phone' ? 0 : W < 560 ? 600 : W - 64;
-    const k = v.device === 'phone' ? (small.matches ? 0.68 : 0.76) : target / w;
-    const over = v.device === 'laptop' && target > W;
-    const max = target - W + 32;
-    const x = over ? 16 - Math.min(Math.max((v.x ?? 0) * k - W / 2 + 16, 0), max) : (W - w * k) / 2;
-    v.body.style.transform = `translate(${x}px, 0) scale(${k})`;
+    const k = v.device === 'phone' ? Math.min(small.matches ? 0.68 : 0.76, (W - 24) / w) : (W - (small.matches ? 16 : 64)) / w;
+    v.body.style.transform = `translate(${(W - w * k) / 2}px, 0) scale(${k})`;
     v.frame.style.height = `${v.body.offsetHeight * k}px`;
     if (v === this.current) this.stage.style.height = `${v.body.offsetHeight * k + (small.matches ? 88 : 112)}px`;
   }

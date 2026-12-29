@@ -149,6 +149,8 @@ nav a[aria-current] { color: var(--ink); }
   .feature { margin-top: 3.5rem; }
   .stage { border-radius: 0.75rem; }
   .frame { top: 2.75rem; }
+  .laptop { width: 1088px; }
+  .lid { left: 18px; }
   .seg button { height: 2.375rem; }
 }
 @media (prefers-reduced-motion: reduce) {
