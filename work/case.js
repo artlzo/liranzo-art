@@ -234,6 +234,8 @@ class DeviceView extends HTMLElement {
       css.loaded ??= new Promise((done) => { css.onload = css.onerror = done; });
       view.load = Promise.all([import(`./scenes/${file}.js`), css.loaded]).then(([m]) => {
         view.player = new Player(screen, device, m[scene][name]);
+        // Start only once the pictures are in, so the screen never plays blank.
+        return Promise.all([...screen.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
       });
     }
     view.button = node(`<button type="button" aria-label="${label}" title="${label}">${ICON[name]}</button>`);
