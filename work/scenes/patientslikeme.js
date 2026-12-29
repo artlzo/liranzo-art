@@ -38,10 +38,11 @@ async function runFeed(t) {
   };
   await bump('.post:nth-of-type(1) [data-r="hug"]');
   await t.move('.post:nth-of-type(2) .text', { dx: 0.7, dy: 0.5, ms: 450 });
-  const y = t.at[1];
+  // The page stays under the finger while it drags.
   t.pointer.classList.add('down');
-  t.tween(750, (e) => { t.at = [t.at[0], y - 250 * e]; t.place(); }).then(() => t.pointer.classList.remove('down'));
-  await t.scroll('.page', 292, 1050);
+  t.glide([t.at[0], t.at[1] - 292], 1000);
+  await t.scroll('.page', 292, 1000);
+  t.pointer.classList.remove('down');
   await t.wait(350);
   await bump('.post:nth-of-type(3) [data-r="like"]');
   t.hide();
@@ -80,9 +81,10 @@ async function runDaily(t) {
   const box = document.createElement('div');
   box.className = 'new';
   box.innerHTML = `<div><article class="post">${av(...ZEBRA)}<div class="by"><p><b>You</b> are feeling very good ${face(0)}</p><small>Just now</small></div><p class="text">Went for a walk. It helped a lot.</p>${react(0, 0, 0, '')}</article></div>`;
+  const later = [...t.$('.acts').children];
   t.$('.acts').prepend(box);
-  await t.wait(40);
-  box.classList.add('open');
+  t.shift(later, -box.offsetHeight, 600);
+  t.animate(box, { opacity: [0, 1] }, 450, 'ease');
   await t.wait(1100);
   const [a, b] = box.querySelectorAll('.react b');
   for (let i = 1; i <= 6; i++) { a.textContent = i; if (i > 2) b.textContent = i - 2; await t.wait(170); }
@@ -121,7 +123,9 @@ async function runMessages(t) {
     const d = document.createElement('div');
     d.className = `${cls} pop`;
     d.innerHTML = html;
+    const earlier = [...t.$('.talk').children];
     t.$('.talk').append(d);
+    t.shift(earlier, d.offsetHeight + 8, 420);
     return d;
   };
   await say('The second one!');

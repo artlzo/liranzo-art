@@ -26,10 +26,10 @@ async function runCheckin(t) {
   t.$('.home').classList.add('behind');
   await t.wait(700);
   const bar = t.$('.prog b'), steps = t.$('.steps');
-  bar.style.width = '34%';
+  bar.style.scale = '0.34 1';
   const [fever, cough, taste] = t.$$('.step:nth-child(1) .opt');
   for (const o of [cough, taste]) { (await t.tap(o, { dx: 0.4, ms: 480 })).classList.add('on'); await t.wait(180); }
-  const next = async (i) => { await t.tap('.cta.wide', { ms: 480 }); steps.style.translate = `${-393 * i}px 0`; bar.style.width = `${34 + 33 * i}%`; await t.wait(700); };
+  const next = async (i) => { await t.tap('.cta.wide', { ms: 480 }); steps.style.translate = `${-393 * i}px 0`; bar.style.scale = `${0.34 + 0.33 * i} 1`; await t.wait(700); };
   await next(1);
   (await t.tap('.step:nth-child(2) .opt:nth-of-type(2)', { dx: 0.4, ms: 480 })).classList.add('on');
   await t.wait(200);

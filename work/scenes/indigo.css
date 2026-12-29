@@ -20,5 +20,5 @@
 .ig .graph { position: relative; margin-top: 24px; } .ig .graph svg { display: block; width: 100%; overflow: visible; }
 .ig .gl { stroke: #d9d9d9; } .ig text { font-size: 12px; fill: #6d6d6d; } .ig .ln { fill: none; stroke-width: 2.4; stroke-linecap: round; } .ig .avg { stroke: #2f6bf2; stroke-dasharray: 2 6; } .ig .fld { stroke: #f1c84c; } .ig .now { stroke: #f26a1b; }
 .ig .cross { opacity: 0; transition: opacity 0.2s; } .ig .cross.up { opacity: 1; } .ig .cross path { stroke: #9aa3ad; stroke-dasharray: 3 3; } .ig .cross circle { stroke: #fff; stroke-width: 2; }
-.ig .graph .tip { top: 0; } .ig .graph .tip p { display: flex; align-items: center; gap: 8px; } .ig .graph .tip i { width: 10px; height: 10px; border-radius: 50%; } .ig .graph .tip span { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ig .graph .tip { left: 0; top: 0; will-change: transform; } .ig .graph .tip p { display: flex; align-items: center; gap: 8px; } .ig .graph .tip i { width: 10px; height: 10px; border-radius: 50%; } .ig .graph .tip span { margin-left: auto; font-variant-numeric: tabular-nums; }
 .ig .legend { display: flex; justify-content: center; gap: 28px; margin-top: 18px; font-size: 13px; } .ig .legend span { display: flex; align-items: center; gap: 9px; } .ig .legend i { width: 12px; height: 12px; border-radius: 50%; }

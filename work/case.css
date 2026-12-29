@@ -56,9 +56,9 @@ device-view { display: block; margin-top: 1.5rem; color: var(--soft); font-size:
   position: absolute;
   inset: 0 0 auto;
   top: 3.5rem;
-  transition: opacity 0.35s, scale 0.5s cubic-bezier(0.3, 0.9, 0.3, 1), filter 0.35s, visibility 0s;
+  transition: opacity 0.35s, scale 0.5s cubic-bezier(0.3, 0.9, 0.3, 1), visibility 0s;
 }
-.frame.off { opacity: 0; scale: 0.96; filter: blur(6px); visibility: hidden; transition-delay: 0s, 0s, 0s, 0.35s; }
+.frame.off { opacity: 0; scale: 0.96; visibility: hidden; transition-delay: 0s, 0s, 0.35s; }
 .phone, .laptop { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 .screen { position: relative; overflow: hidden; background: #fff; color: #111; isolation: isolate; }
 .screen > img, .screen > video { display: block; width: 100%; height: auto; }
@@ -114,9 +114,8 @@ device-view { display: block; margin-top: 1.5rem; color: var(--soft); font-size:
 }
 .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 170px; height: 9px; margin-left: -85px; border-radius: 0 0 10px 10px; background: linear-gradient(90deg, #909195, #c6c7cb 12% 88%, #909195); }
 
-.ui { position: absolute; inset: 0; transition: opacity 0.3s; }
-.fade .ui, .fade .pointer { opacity: 0; }
-.pointer { position: absolute; left: 0; top: 0; z-index: 99; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+.ui { position: absolute; inset: 0; background: #fff; }
+.pointer { position: absolute; left: 0; top: 0; z-index: 99; pointer-events: none; opacity: 0; transition: opacity 0.25s; will-change: translate; }
 .pointer.seen { opacity: 1; }
 .cursor svg { display: block; width: 21px; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35)); transition: scale 0.12s; transform-origin: 0 0; }
 .cursor.down svg { scale: 0.86; }

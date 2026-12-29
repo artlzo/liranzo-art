@@ -7,6 +7,7 @@ const VIEWS = {
 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const small = matchMedia('(max-width: 40rem)');
+const GLIDE = 'cubic-bezier(0.45, 0, 0.15, 1)';
 const EASE = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
 const FRAMES = {
   phone: '<div class="phone"><i class="btn action"></i><i class="btn up"></i><i class="btn down"></i><i class="btn power"></i><div class="shell"><div class="bezel"><div class="screen"></div><i class="island"></i></div></div></div>',
@@ -32,12 +33,24 @@ const node = (html) => {
 class Player {
   constructor(screen, device, scene) {
     Object.assign(this, { screen, device, scene, rate: 1, playing: false, jobs: new Set(), run: 0 });
+    this.screen.innerHTML = POINTER[this.device];
+    this.pointer = this.screen.firstElementChild;
     this.reset();
+    // Set up the opening pose now, so nothing jumps when the scene scrolls into view.
+    if (!calm) this.loop();
   }
+  // Each take fades in over the last one. The new take goes first in the DOM,
+  // so scenes always find their own elements.
   reset() {
     this.jobs.clear();
-    this.screen.innerHTML = `<div class="ui">${this.scene.html}</div>${POINTER[this.device]}`;
-    this.pointer = this.screen.querySelector('.pointer');
+    this.hide();
+    const old = this.screen.querySelector('.ui');
+    const ui = node(`<div class="ui">${this.scene.html}</div>`);
+    this.screen.prepend(ui);
+    if (old) {
+      ui.style.zIndex = 1;
+      this.animate(ui, { opacity: [0, 1] }, 500, 'ease').then(() => { old.remove(); ui.style.zIndex = ''; });
+    }
     this.at = this.device === 'phone' ? [300, 700] : [620, 420];
     this.place();
   }
@@ -59,11 +72,7 @@ class Player {
     while (id === this.run) {
       await this.scene.run(this);
       await this.wait(1600);
-      this.screen.classList.add('fade');
-      await this.wait(350);
       this.reset();
-      this.screen.classList.remove('fade');
-      await this.wait(150);
     }
   }
   animations() { return this.screen.getAnimations({ subtree: true }); }
@@ -83,6 +92,7 @@ class Player {
   $(s) { return this.screen.querySelector(s); }
   $$(s) { return [...this.screen.querySelectorAll(s)]; }
   tween(ms, fn, ease = EASE) {
+    fn(ease(0), 0);
     return new Promise((done) => {
       let t = 0;
       const job = (dt) => {
@@ -93,6 +103,20 @@ class Player {
       };
       this.jobs.add(job);
     });
+  }
+  // Movement runs as a browser animation, off the main thread, so it stays
+  // smooth on phones while numbers and charts update.
+  async animate(el, frames, ms, easing = GLIDE) {
+    const a = el.animate(frames, { duration: ms, easing, fill: 'both' });
+    a.playbackRate = this.rate;
+    if (!this.playing) a.pause();
+    await a.finished;
+    for (const [k, v] of Object.entries(frames)) el.style[k] = v.at(-1);
+    a.cancel();
+  }
+  // Slide existing elements out of the way after a layout change.
+  async shift(els, y, ms = 480) {
+    await Promise.all(els.map((el) => this.animate(el, { transform: [`translateY(${y}px)`, 'none'] }, ms, 'cubic-bezier(0.2, 0.9, 0.3, 1)')));
   }
   wait(ms) { return this.tween(ms, () => {}); }
   place() {
@@ -106,11 +130,12 @@ class Player {
     const from = this.at;
     const to = [(r.left - s.left + r.width * dx) / k, (r.top - s.top + r.height * dy) / k];
     this.pointer.classList.add('seen');
-    await this.tween(ms, (e) => {
-      this.at = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e];
-      this.place();
-    });
+    await this.glide(to, ms, from);
     return el;
+  }
+  glide(to, ms, from = this.at) {
+    this.at = to;
+    return this.animate(this.pointer, { translate: [from, to].map(([x, y]) => `${x}px ${y}px`) }, ms);
   }
   async tap(target, opts) {
     const el = await this.move(target, opts);
@@ -137,7 +162,7 @@ class Player {
     const box = typeof el === 'string' ? this.$(el) : el;
     const from = box._y ?? 0;
     box._y = y;
-    return this.tween(ms, (e) => { box.style.translate = `0 ${-(from + (y - from) * e)}px`; });
+    return this.animate(box, { translate: [`0 ${-from}px`, `0 ${-y}px`] }, ms);
   }
   async stagger(sel, gap = 90) {
     const all = this.$$(sel);

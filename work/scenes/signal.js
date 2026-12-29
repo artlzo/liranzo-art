@@ -86,12 +86,13 @@ async function range(t, from, to) {
   el.classList.add('on');
   const a = RANGES[from], b = RANGES[to];
   t.$('.xs').innerHTML = b.x.map((x) => `<span>${x}</span>`).join('');
-  await t.tween(800, (e) => {
+  const ys = t.$$('.ys span');
+  await t.tween(900, (e) => {
     const axis = [0, 1].map((i) => lerp(a.axis[i], b.axis[i], e));
     const [l, f] = paths(a.data.map((v, i) => lerp(v, b.data[i], e)), axis);
     t.$('.stroke').setAttribute('d', l);
     t.$('.area').setAttribute('d', f);
-    t.$('.ys').innerHTML = ticks(axis);
+    ys.forEach((el, i) => { el.textContent = `$${Math.round(lerp(axis[1], axis[0], i / 4))}K`; });
   });
 }
 
@@ -113,15 +114,18 @@ async function runAccount(t) {
   await t.move('.plot svg', { dx: 0.22, dy: 0.5 });
   const { data, axis } = RANGES['1Y'], probe = t.$('.probe'), box = t.$('.plot svg');
   const start = t.at[0], w = box.getBoundingClientRect().width / (t.screen.getBoundingClientRect().width / t.screen.offsetWidth);
+  const line = pts(data, axis);
+  probe.style.left = 'var(--y)';
   probe.classList.add('seen');
   await t.tween(2600, (e) => {
-    const x = 0.22 + 0.62 * e, i = Math.round(x * 63), [px, py] = pts(data, axis)[i];
+    const x = 0.22 + 0.62 * e, i = Math.floor(x * 63), f = x * 63 - i;
+    const py = lerp(line[i][1], line[i + 1][1], f), value = lerp(data[i], data[i + 1], f);
     t.at = [start + 0.62 * e * w, t.at[1]];
     t.place();
-    probe.style.left = `calc(var(--y) + (100% - var(--y)) * ${px / W})`;
+    probe.style.transform = `translateX(${x * w}px)`;
     probe.style.setProperty('--top', `${(py / H) * 100}%`);
-    probe.firstChild.textContent = money(data[i], 0);
-    t.$('.big').textContent = money(data[i]);
+    probe.firstChild.textContent = money(value, 0);
+    t.$('.big').textContent = money(value);
   });
   await t.wait(500);
   probe.classList.remove('seen');

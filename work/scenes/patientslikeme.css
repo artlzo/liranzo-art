@@ -49,7 +49,6 @@
 .plm .stack { display: flex; } .plm .stack .face { width: 27px; height: 27px; margin-right: -12px; }
 .plm .tick { display: grid; place-items: center; width: 32px; height: 32px; margin-left: auto; border: 2px solid #dcdcdc; border-radius: 50%; color: #dcdcdc; transition: all 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); } .plm .tick .ic { width: 20px; height: 20px; }
 .plm .todo.done .tick { background: #2fb996; border-color: #2fb996; color: #fff; scale: 1.08; }
-.plm .new { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s 0.1s; } .plm .new > div { overflow: hidden; } .plm .new.open { grid-template-rows: 1fr; opacity: 1; }
 .plm .sheet { position: absolute; z-index: 16; inset: 0; background: #f3f0eb; transition: translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); } .plm .sheet.away { translate: 0 100%; }
 .plm .ask { margin-top: 9px !important; padding: 18px 0 10px; background: #fff; text-align: center; font-weight: 800; font-size: 17px; }
 .plm .moods { display: flex; justify-content: space-between; padding: 6px 24px 24px; background: #fff; }
@@ -59,8 +58,8 @@
 .plm .ph { position: absolute; color: #9b9b9b; }
 .plm .photo { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 9px; padding: 13px 18px; border-top: 1px solid #ececec; color: #777; font-size: 15px; }
 
-.plm .list, .plm .thread { position: absolute; inset: 0; background: #fff; transition: translate 0.48s cubic-bezier(0.2, 0.9, 0.3, 1), filter 0.4s; }
-.plm .list.behind { translate: -30% 0; filter: brightness(0.86); }
+.plm .list, .plm .thread { position: absolute; inset: 0; background: #fff; transition: translate 0.48s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s; }
+.plm .list.behind { translate: -30% 0; opacity: 0.6; }
 .plm .thread { z-index: 14; box-shadow: -10px 0 30px rgb(0 0 0 / 0.12); } .plm .thread.away { translate: 105% 0; }
 .plm .list .bar, .plm .thread .bar { border-bottom: 1px solid #eee; }
 .plm ul { list-style: none; }
@@ -71,7 +70,7 @@
 .plm .talk > div { flex: none; max-width: 78%; padding: 10px 15px; border-radius: 19px; background: #f0eeea; align-self: flex-start; }
 .plm .talk > .you { align-self: flex-end; background: #fbd22f; transform-origin: 100% 100%; }
 .plm .pop { transform-origin: 0 100%; animation: plm-in 0.42s cubic-bezier(0.2, 1.4, 0.4, 1); }
-@keyframes plm-in { from { opacity: 0; scale: 0.6; margin-bottom: -44px; } }
+@keyframes plm-in { from { opacity: 0; scale: 0.6; } }
 .plm .dots { display: flex; gap: 5px; padding: 15px !important; } .plm .dots i { width: 8px; height: 8px; border-radius: 50%; background: #9a958c; animation: plm-dot 1s infinite; } .plm .dots i:nth-child(2) { animation-delay: 0.15s; } .plm .dots i:nth-child(3) { animation-delay: 0.3s; }
 @keyframes plm-dot { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -5px; } }
 .plm .write { position: absolute; z-index: 16; inset: auto 0 290px; display: flex; align-items: center; height: 56px; padding: 0 16px; border-top: 1px solid #e2e2e2; background: #fff; font-size: 16px; }

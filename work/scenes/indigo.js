@@ -3,37 +3,23 @@ import { icon, smooth, lerp } from './kit.js';
 
 const wrap = (title, html) => `<div class="ig"><header><strong>indigo</strong><span>Brazil Grower</span><nav><b>Monitoring</b><b>Loan Information</b><b>Insights</b><b class="u">${icon('user')}User</b></nav></header><h1>${title}</h1><div class="card">${html}</div></div>`;
 
-/* A drawn stand-in for satellite imagery. */
-let seed = 7;
-const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-const INK = ['#6f7a52', '#7d7a5a', '#8c7d63', '#5d6b48', '#96816b', '#6a7050', '#7f6f5c', '#59664a', '#a18c74', '#738059'];
+/* Drawn stand-ins for satellite imagery, saved as images so phones don't redraw them. */
 const FW = 800, FH = 430;
-let land = '';
-for (let y = -200; y < 640; y += 62) for (let x = -160; x < 1000;) {
-  const w = 50 + rnd() * 100;
-  land += `<rect x="${x.toFixed(0)}" y="${y + (rnd() * 6 - 3).toFixed(0) * 1}" width="${w.toFixed(0)}" height="62" fill="${INK[Math.floor(rnd() * INK.length)]}"/>`;
-  if (rnd() > 0.55) for (let i = 1; i < 6; i++) land += `<path d="M${x.toFixed(0)} ${y + i * 10}h${w.toFixed(0)}" stroke="#000" stroke-opacity=".07"/>`;
-  x += w;
-}
-const wood = Array.from({ length: 15 }, () => { const x = rnd() * FW, y = rnd() * FH; return `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(18 + rnd() * 42).toFixed(0)}" ry="${(10 + rnd() * 22).toFixed(0)}" transform="rotate(${(rnd() * 90).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; }).join('');
+const pic = (n) => `<image href="/work/media/indigo-${n}.webp" width="${FW}" height="${FH}" preserveAspectRatio="none"/>`;
 const FIELDS = [['#448', 'M236 244 372 292 338 384 200 332z', [62, 58, 71], 'Flowering'], ['#450', 'M414 150c22-10 40-4 58 14 18 12 40 6 62 8l-14-24 14-30 68 26-32 104-164-62z', [90, 88, 74], 'Full Vegetation'], ['#451', 'M420 268c18-8 34-12 58-14l74 26-24 74-106-42c-2-20-8-30-2-44z', [78, 81, 66], 'Full Vegetation']];
-const map = `<h2>${icon('sat')}Fields</h2><div class="map"><svg viewBox="0 0 ${FW} ${FH}" preserveAspectRatio="xMidYMid slice"><defs>
-<filter id="igw"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="26"/></filter>
-<filter id="ign" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.12"/></filter>
-<filter id="igb"><feGaussianBlur stdDeviation="16"/></filter><clipPath id="igc">${FIELDS.map((f) => `<path d="${f[1]}"/>`).join('')}</clipPath><clipPath id="igs"><rect class="sweep" width="0" height="${FH}"/></clipPath></defs>
-<g class="land"><g transform="rotate(20 400 215)">${land}</g><g fill="#38442f" filter="url(#igw)">${wood}</g><path d="M-10 60C120 90 150 170 190 210s20 130 90 230" fill="none" stroke="#2f3d33" stroke-width="13" filter="url(#igw)"/><path d="M640-10 700 450M560 440 810 90" stroke="#b7a48c" stroke-width="3" fill="none"/><rect width="${FW}" height="${FH}" filter="url(#ign)"/></g>
-<g clip-path="url(#igs)"><g clip-path="url(#igc)" class="heat"></g></g>${FIELDS.map((f, i) => `<path class="field" data-f="${i}" d="${f[1]}"/>`).join('')}</svg>
+const map = `<h2>${icon('sat')}Fields</h2><div class="map"><svg viewBox="0 0 ${FW} ${FH}" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="igc">${FIELDS.map((f) => `<path d="${f[1]}"/>`).join('')}</clipPath><clipPath id="igs"><rect class="sweep" width="0" height="${FH}"/></clipPath></defs>
+${pic('land')}
+<g clip-path="url(#igs)"><g clip-path="url(#igc)" class="heat">${[1, 2, 3].map((l) => pic(`heat${l}`)).join('')}</g></g>${FIELDS.map((f, i) => `<path class="field" data-f="${i}" d="${f[1]}"/>`).join('')}</svg>
 <div class="layers">${[['sat', 'Satellite'], ['leaf', 'CHI'], ['wave', 'NDVI'], ['drop', 'NDWI']].map(([i, n], k) => `<span data-l="${k}"${k ? '' : ' class="on"'}>${icon(i)}${n}</span>`).join('')}</div>
 <p class="stamp">Image last updated 12/06/2019</p><div class="zoom"><b>+</b><b>−</b></div><div class="key"><span>Low</span><i></i><span>High</span></div>
 <div class="tip"><b></b><p>Growth Stage: <span class="s"></span></p><p>Planted Area: <span>300 HAS</span></p><p><span class="l">Crop Health Score</span>: <span class="v"></span></p></div></div>`;
 const RAMP = [null, ['#d9372b', '#f3a63b', '#f4e04d', '#58b54a', '#1d8a3c'], ['#a5522a', '#e3c06a', '#b7d968', '#4aa84a', '#0f5f33'], ['#e9d7a8', '#9fd6d2', '#4aa9d8', '#2470c0', '#123f8f']];
 const NAMES = [null, 'Crop Health Score', 'NDVI', 'NDWI'];
-const heat = (l) => { seed = 31 * l + 5; return `<rect width="${FW}" height="${FH}" fill="${RAMP[l][3]}"/><g filter="url(#igb)">${Array.from({ length: 30 }, () => `<circle cx="${(190 + rnd() * 430).toFixed(0)}" cy="${(110 + rnd() * 270).toFixed(0)}" r="${(16 + rnd() * 34).toFixed(0)}" fill="${RAMP[l][Math.floor(rnd() ** 0.6 * 5)]}"/>`).join('')}</g>`; };
 
 async function runFields(t) {
   const tip = t.$('.tip');
   let layer = 1;
-  await t.tween(1700, (e) => { t.$('.map svg').style.scale = 1.25 - 0.25 * e; });
+  await t.animate(t.$('.map svg'), { scale: ['1.2', '1'] }, 1700);
   const point = async (i) => {
     const f = await t.move(`[data-f="${i}"]`, { ms: 620 });
     t.$$('.field').forEach((x) => x.classList.toggle('on', x === f));
@@ -55,7 +41,7 @@ async function runFields(t) {
     const b = await t.tap(`[data-l="${l}"]`, { ms: 620 });
     t.$('.layers .on').classList.remove('on');
     b.classList.add('on');
-    t.$('.heat').innerHTML = heat(l);
+    t.$$('.heat image').forEach((x, i) => { x.style.display = i === l - 1 ? '' : 'none'; });
     t.$('.key').classList.add('up');
     t.$('.key i').style.background = `linear-gradient(90deg, ${RAMP[l].join()})`;
     await t.tween(850, (e) => t.$('.sweep').setAttribute('width', FW * e));
@@ -93,7 +79,7 @@ async function runHealth(t) {
     [n, f, a].forEach((v, i) => { vals[i].textContent = Math.round(v); });
     tip.querySelector('b').textContent = `Soy, ${MONTH[Math.round(x / 2)]} 2019`;
     const left = (px(x) + 40) * k;
-    tip.style.left = `${left + 18}px`;
+    tip.style.transform = `translateX(${left + 18}px)`;
   };
   await t.move(svg, { dx: (px(1) + 40) / (CW + 50), dy: 0.6, ms: 700 });
   const x0 = t.at[0];
