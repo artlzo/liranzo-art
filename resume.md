@@ -47,6 +47,8 @@ Sole designer, from research to implementation.
 
 Led design of all wealth products, from idea to market.
 
+Case study: https://liranzo-art.pages.dev/work/signal-advisors
+
 ### Senior Product Designer, DEPT
 
 - Company: DEPT (formerly Rocket Insights)
@@ -57,6 +59,8 @@ Led design of all wealth products, from idea to market.
 Led product design for [one of the biggest disruptors in the world](https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html).
 Helped redesign and launch a [digital contact tracing platform](https://www.pathcheck.org/).
 
+Case study: https://liranzo-art.pages.dev/work/dept
+
 ### Senior Interface Designer, PatientsLikeMe
 
 - Company: PatientsLikeMe
@@ -66,6 +70,8 @@ Helped redesign and launch a [digital contact tracing platform](https://www.path
 
 Designed the iOS and Android apps and their design systems.
 Ran design workshops and helped move the team to Figma.
+
+Case study: https://liranzo-art.pages.dev/work/patientslikeme
 
 ### Lead Digital Designer, Blossom Creative
 
