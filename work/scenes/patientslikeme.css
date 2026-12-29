@@ -1,0 +1,78 @@
+@import url("kit.css");
+@font-face { font-family: "Nunito Sans"; src: url("/work/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+.plm { position: absolute; inset: 0; overflow: hidden; background: #f3f0eb; color: #161616; font: 400 15.5px/1.42 "Nunito Sans", sans-serif; }
+.plm .view { position: absolute; inset: 148px 0 0; overflow: hidden; }
+.plm .view.me { inset: 0; }
+.plm .bar { position: relative; display: flex; align-items: center; justify-content: center; height: 104px; padding-top: 54px; background: #fff; }
+.plm h1 { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; letter-spacing: 0; color: inherit; }
+.plm .act { position: absolute; left: 18px; bottom: 13px; color: #2272d9; font-size: 16px; font-weight: 600; }
+.plm .act.save, .plm .act.r { left: auto; right: 18px; }
+.plm .act.l { bottom: 11px; left: 12px; }
+.plm .save { color: #b9b9b9; transition: color 0.2s; } .plm .save.ready { color: #2272d9; }
+.plm .seg3 { display: flex; height: 44px; background: #fff; border-top: 1px solid #eee; font-size: 14.5px; font-weight: 600; color: #6c6c6c; white-space: nowrap; }
+.plm .seg3 span { padding: 10px 19px; }
+.plm .seg3 .on { color: #161616; font-weight: 800; box-shadow: inset 0 -4px #fbd22f; }
+.plm .share { display: flex; align-items: center; gap: 16px; margin: 9px 0; padding: 11px 18px; background: #fff; }
+.plm .share i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fbd22f; }
+.plm .share em { flex: 1; font-size: 16px; }
+.plm .share .ic { color: #333; }
+.plm .post { display: grid; grid-template-columns: 42px 1fr 24px; gap: 0 11px; padding: 14px 16px 0; margin-bottom: 9px; background: #fff; }
+.plm .av { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; font: 700 21px "Nunito Sans"; }
+.plm .av.l { width: 54px; height: 54px; font-size: 26px; } .plm .av.xl { width: 92px; height: 92px; font-size: 50px; margin-bottom: 9px; } .plm .av.s { width: 27px; height: 27px; font-size: 10px; }
+.plm .by p { color: #5d5d5d; } .plm .by b { color: #161616; font-weight: 800; }
+.plm .face { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; }
+.plm small { display: block; font-size: 12.5px; color: #757575; line-height: 1.3; }
+.plm .more { color: #555; }
+.plm .text { grid-column: 1 / -1; margin: 11px 0 13px; }
+.plm .react { grid-column: 1 / -1; display: flex; gap: 26px; margin: 0 -16px; padding: 11px 18px; border-top: 1px solid #ececec; color: #555; font-size: 14.5px; }
+.plm .react span { position: relative; display: flex; align-items: center; gap: 7px; transition: color 0.2s; }
+.plm .react .ic { width: 22px; height: 22px; }
+.plm .react b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.plm .react span:nth-child(3) { margin-left: auto; } .plm .react .end { display: none; }
+.plm .react .done { color: #e4474c; } .plm .react .done[data-r="like"] { color: #2272d9; }
+.plm .done .ic { animation: plm-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes plm-pop { 0% { scale: 0.5; } 55% { scale: 1.35; } }
+.plm .spark { position: absolute; left: 8px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #fbd22f; }
+.plm .spark:nth-of-type(even) { background: currentColor; }
+.plm .tabs { position: absolute; z-index: 10; inset: auto 0 0; display: flex; justify-content: space-around; height: 80px; padding-top: 8px; background: #fff; border-top: 1px solid #dedede; font-size: 11px; color: #707070; }
+.plm .tabs span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 90px; }
+.plm .tabs .ic { width: 27px; height: 27px; } .plm .tabs .on { color: #333; font-weight: 800; }
+.plm .tabs em { position: absolute; left: 50px; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: #e4474c; color: #fff; font: 700 11px/18px "Nunito Sans"; text-align: center; transition: scale 0.3s; } .plm .tabs .gone { scale: 0; }
+.plm .homebar { color: #161616; }
+
+.plm .hero { position: relative; display: flex; flex-direction: column; align-items: center; padding: 66px 0 20px; background: #fff; }
+.plm .hero > .ic { position: absolute; top: 68px; right: 20px; width: 27px; height: 27px; color: #2272d9; } .plm .hero > .ic:first-child { right: auto; left: 20px; }
+.plm .hero b { font-size: 17px; font-weight: 800; }
+.plm h2 { padding: 18px 18px 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.03em; color: #6a6a6a; }
+.plm .todo { display: flex; align-items: center; gap: 12px; height: 62px; margin-bottom: 7px; padding: 0 18px; background: #fff; font-size: 16px; transition: opacity 0.2s; }
+.plm .todo b { font-weight: 800; }
+.plm .stack { display: flex; } .plm .stack .face { width: 27px; height: 27px; margin-right: -12px; }
+.plm .tick { display: grid; place-items: center; width: 32px; height: 32px; margin-left: auto; border: 2px solid #dcdcdc; border-radius: 50%; color: #dcdcdc; transition: all 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); } .plm .tick .ic { width: 20px; height: 20px; }
+.plm .todo.done .tick { background: #2fb996; border-color: #2fb996; color: #fff; scale: 1.08; }
+.plm .new { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.55s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s 0.1s; } .plm .new > div { overflow: hidden; } .plm .new.open { grid-template-rows: 1fr; opacity: 1; }
+.plm .sheet { position: absolute; z-index: 16; inset: 0; background: #f3f0eb; transition: translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1); } .plm .sheet.away { translate: 0 100%; }
+.plm .ask { margin-top: 9px !important; padding: 18px 0 10px; background: #fff; text-align: center; font-weight: 800; font-size: 17px; }
+.plm .moods { display: flex; justify-content: space-between; padding: 6px 24px 24px; background: #fff; }
+.plm .moods span { display: block; padding: 4px; border-radius: 50%; box-shadow: 0 0 0 0 #2272d9; transition: scale 0.35s cubic-bezier(0.2, 1.7, 0.4, 1), box-shadow 0.2s; } .plm .moods .face { display: block; width: 48px; height: 48px; }
+.plm .moods .on { scale: 1.12; box-shadow: 0 0 0 2.5px #2272d9; }
+.plm .note { position: relative; height: 210px; margin-top: 9px; padding: 18px; background: #fff; font-size: 17px; }
+.plm .ph { position: absolute; color: #9b9b9b; }
+.plm .photo { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 9px; padding: 13px 18px; border-top: 1px solid #ececec; color: #777; font-size: 15px; }
+
+.plm .list, .plm .thread { position: absolute; inset: 0; background: #fff; transition: translate 0.48s cubic-bezier(0.2, 0.9, 0.3, 1), filter 0.4s; }
+.plm .list.behind { translate: -30% 0; filter: brightness(0.86); }
+.plm .thread { z-index: 14; box-shadow: -10px 0 30px rgb(0 0 0 / 0.12); } .plm .thread.away { translate: 105% 0; }
+.plm .list .bar, .plm .thread .bar { border-bottom: 1px solid #eee; }
+.plm ul { list-style: none; }
+.plm li { display: flex; align-items: center; gap: 14px; height: 82px; padding: 0 16px; border-bottom: 1px solid #e2e2e2; background: #f6f4f1; } .plm li.unread { background: #fff; }
+.plm li p { flex: 1; min-width: 0; } .plm li b { display: block; font-weight: 800; font-size: 16.5px; } .plm li span { white-space: nowrap; }
+.plm time { align-self: flex-start; margin-top: 18px; font-size: 13px; color: #757575; }
+.plm .talk { position: absolute; inset: 104px 0 356px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 0 16px 14px; overflow: hidden; font-size: 16px; }
+.plm .talk > div { flex: none; max-width: 78%; padding: 10px 15px; border-radius: 19px; background: #f0eeea; align-self: flex-start; }
+.plm .talk > .you { align-self: flex-end; background: #fbd22f; transform-origin: 100% 100%; }
+.plm .pop { transform-origin: 0 100%; animation: plm-in 0.42s cubic-bezier(0.2, 1.4, 0.4, 1); }
+@keyframes plm-in { from { opacity: 0; scale: 0.6; margin-bottom: -44px; } }
+.plm .dots { display: flex; gap: 5px; padding: 15px !important; } .plm .dots i { width: 8px; height: 8px; border-radius: 50%; background: #9a958c; animation: plm-dot 1s infinite; } .plm .dots i:nth-child(2) { animation-delay: 0.15s; } .plm .dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes plm-dot { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -5px; } }
+.plm .write { position: absolute; z-index: 16; inset: auto 0 290px; display: flex; align-items: center; height: 56px; padding: 0 16px; border-top: 1px solid #e2e2e2; background: #fff; font-size: 16px; }
+.plm .typed { flex: 1; } .plm .send { margin-left: auto; color: #b5b5b5; font-weight: 700; transition: color 0.2s; } .plm .send.ready { color: #2272d9; }

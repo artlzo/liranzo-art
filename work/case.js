@@ -1,107 +1,279 @@
-// <device-view desktop="a.png" mobile="b.mp4">Caption</device-view>
-// Give a view a file to show it, leave it empty ("") for a placeholder,
-// or leave the attribute out to drop that view. See README.md.
+// <device-view desktop="signal/account" mobile="shot.png">Caption</device-view>
+// A value is either a scene ("file/name" in /work/scenes) or an image or video file.
+// See README.md.
 const VIEWS = {
-  desktop: { label: 'Desktop', frame: 'browser', min: 16 / 10 },
-  mobile: { label: 'Mobile', frame: 'phone', min: 9 / 19.5 },
-  ios: { label: 'iOS', frame: 'phone', min: 9 / 19.5 },
-  android: { label: 'Android', frame: 'phone', min: 9 / 19.5 },
+  desktop: { label: 'Desktop', device: 'laptop', size: [1024, 640] },
+  mobile: { label: 'Mobile', device: 'phone', size: [393, 852] },
 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const el = (tag, props = {}, ...children) => {
-  const node = Object.assign(document.createElement(tag), props);
-  node.append(...children);
-  return node;
+const small = matchMedia('(max-width: 40rem)');
+const EASE = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const FRAMES = {
+  phone: '<div class="phone"><i class="btn action"></i><i class="btn up"></i><i class="btn down"></i><i class="btn power"></i><div class="shell"><div class="bezel"><div class="screen"></div><i class="island"></i></div></div></div>',
+  laptop: '<div class="laptop"><div class="lid"><div class="screen"></div></div><div class="base"></div></div>',
+};
+const POINTER = {
+  phone: '<i class="pointer touch"></i>',
+  laptop: '<i class="pointer cursor"><svg viewBox="0 0 20 24"><path d="M2 1.5v17.2l4.5-4 2.8 6.5 3.3-1.4-2.8-6.4h6z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></i>',
+};
+const ICON = {
+  pause: '<svg viewBox="0 0 16 16"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  play: '<svg viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg>',
 };
 
+const node = (html) => {
+  const t = document.createElement('template');
+  t.innerHTML = html.trim();
+  return t.content.firstElementChild;
+};
+
+// Runs one scene in a loop. All timing goes through one clock, so pause and
+// half speed apply to scripted steps and CSS transitions alike.
+class Player {
+  constructor(screen, device, scene, pan) {
+    Object.assign(this, { screen, device, scene, pan, rate: 1, playing: false, jobs: new Set(), run: 0 });
+    this.reset();
+  }
+  reset() {
+    this.jobs.clear();
+    this.screen.innerHTML = `<div class="ui">${this.scene.html}</div>${POINTER[this.device]}`;
+    this.pointer = this.screen.querySelector('.pointer');
+    this.at = this.device === 'phone' ? [300, 700] : [620, 420];
+    this.place();
+  }
+  start() {
+    if (this.playing) return;
+    this.playing = true;
+    this.animations().forEach((a) => a.playState === 'paused' && a.play());
+    this.last = performance.now();
+    this.raf = requestAnimationFrame((n) => this.tick(n));
+    if (!this.run) this.loop();
+  }
+  stop() {
+    this.playing = false;
+    cancelAnimationFrame(this.raf);
+    this.animations().forEach((a) => a.playState === 'running' && a.pause());
+  }
+  async loop() {
+    const id = ++this.run;
+    while (id === this.run) {
+      await this.scene.run(this);
+      await this.wait(1600);
+      this.screen.classList.add('fade');
+      await this.wait(350);
+      this.reset();
+      this.screen.classList.remove('fade');
+      await this.wait(150);
+    }
+  }
+  animations() { return this.screen.getAnimations({ subtree: true }); }
+  tick(now) {
+    if (!this.playing) return;
+    const dt = Math.min(now - this.last, 60) * this.rate;
+    this.last = now;
+    for (const job of [...this.jobs]) job(dt);
+    if (this.rate !== 1 || this.slowed) {
+      this.slowed = this.rate !== 1;
+      for (const a of this.animations()) if (a.playbackRate !== this.rate) a.playbackRate = this.rate;
+    }
+    this.raf = requestAnimationFrame((n) => this.tick(n));
+  }
+
+  // Helpers for scenes.
+  $(s) { return this.screen.querySelector(s); }
+  $$(s) { return [...this.screen.querySelectorAll(s)]; }
+  tween(ms, fn, ease = EASE) {
+    return new Promise((done) => {
+      let t = 0;
+      const job = (dt) => {
+        t += dt;
+        const x = Math.min(t / ms, 1);
+        fn(ease(x), x);
+        if (x === 1) { this.jobs.delete(job); done(); }
+      };
+      this.jobs.add(job);
+    });
+  }
+  wait(ms) { return this.tween(ms, () => {}); }
+  place() {
+    const [x, y] = this.at;
+    this.pointer.style.translate = `${x}px ${y}px`;
+    this.pan?.(x);
+  }
+  async move(target, { dx = 0.5, dy = 0.5, ms = 650 } = {}) {
+    const el = typeof target === 'string' ? this.$(target) : target;
+    const s = this.screen.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const k = s.width / this.screen.offsetWidth;
+    const from = this.at;
+    const to = [(r.left - s.left + r.width * dx) / k, (r.top - s.top + r.height * dy) / k];
+    this.pointer.classList.add('seen');
+    await this.tween(ms, (e) => {
+      this.at = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e];
+      this.place();
+    });
+    return el;
+  }
+  async tap(target, opts) {
+    const el = await this.move(target, opts);
+    this.pointer.classList.add('down');
+    el.classList.add('press');
+    await this.wait(170);
+    this.pointer.classList.remove('down');
+    el.classList.remove('press');
+    await this.wait(60);
+    return el;
+  }
+  hide() { this.pointer.classList.remove('seen'); }
+  async type(el, text, ms = 62) {
+    for (const ch of text) {
+      const key = this.$(`[data-k="${ch === ' ' ? 'space' : ch.toLowerCase()}"]`);
+      key?.classList.add('hit');
+      el.textContent += ch;
+      await this.wait(ms);
+      key?.classList.remove('hit');
+      await this.wait(ms * (0.3 + Math.random() * 0.6));
+    }
+  }
+  scroll(el, y, ms = 900) {
+    const box = typeof el === 'string' ? this.$(el) : el;
+    const from = box._y ?? 0;
+    box._y = y;
+    return this.tween(ms, (e) => { box.style.translate = `0 ${-(from + (y - from) * e)}px`; });
+  }
+  async stagger(sel, gap = 90) {
+    const all = this.$$(sel);
+    all.forEach((el) => el.classList.add('pre'));
+    await this.wait(60);
+    for (const el of all) { el.classList.remove('pre'); await this.wait(gap); }
+  }
+}
+
 class DeviceView extends HTMLElement {
-  connectedCallback() {
+  async connectedCallback() {
     if (this.ready) return;
     this.ready = true;
     const caption = this.textContent.trim();
     const title = this.closest('.feature')?.querySelector('h2')?.textContent ?? caption;
-    this.views = Object.keys(VIEWS)
-      .filter((name) => this.hasAttribute(name))
-      .map((name) => this.build(name, this.getAttribute(name).trim(), title));
-    if (!this.views.length) return;
+    const names = Object.keys(VIEWS).filter((n) => this.getAttribute(n));
+    if (!names.length) return;
+    this.replaceChildren(node('<div class="stage"><div class="tools"><button type="button" class="play"></button><button type="button" class="speed"></button></div></div>'));
+    this.stage = this.firstElementChild;
+    this.views = names.map((n) => this.build(n, this.getAttribute(n), title));
+    this.stage.prepend(...this.views.map((v) => v.frame));
 
-    this.play = el('button', { type: 'button', onclick: () => this.togglePlay() });
-    this.speed = el('button', { type: 'button', onclick: () => this.toggleSpeed() });
-    const controls = el('div', { className: 'controls' }, this.play, this.speed);
-    if (this.views.length > 1) controls.append(...this.views.map((v) => v.button));
+    const below = node('<div class="below"><p></p></div>');
+    below.firstChild.textContent = caption;
+    if (names.length > 1) {
+      this.seg = node('<div class="seg" role="group" aria-label="Device"><i></i></div>');
+      this.seg.append(...this.views.map((v) => v.button));
+      below.append(this.seg);
+    }
+    if (caption || this.seg) this.append(below);
 
-    this.replaceChildren(
-      el('div', { className: 'stage' }, ...this.views.map((v) => v.frame)),
-      el('div', { className: 'below' }, el('p', { textContent: caption }), controls),
-    );
-    this.show(this.views[0]);
+    this.play = this.querySelector('.play');
+    this.speed = this.querySelector('.speed');
+    this.wanted = !calm;
+    this.play.onclick = () => { this.wanted = !this.wanted; this.sync(); };
+    this.speed.onclick = () => { this.rate = this.rate === 0.5 ? 1 : 0.5; this.sync(); };
+    this.rate = 1;
+
+    new ResizeObserver(() => this.fit()).observe(this.stage);
+    this.show(this.views.find((v) => v.name === (small.matches ? 'mobile' : 'desktop')) ?? this.views[0]);
+    new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; this.sync(); }, { threshold: 0.35 }).observe(this.stage);
+    await Promise.all(this.views.map((v) => v.load));
+    this.sync();
   }
 
   build(name, src, title) {
-    const { label, frame, min } = VIEWS[name];
-    const screen = el('div', { className: 'screen' });
-    const alt = `${title}, ${label}`;
-    // Taller than the device: keep the device shape and scroll inside it.
-    const fit = (w, h) => w && h && screen.style.setProperty('--ratio', Math.max(w / h, min));
-    let video;
-    if (!src) {
-      screen.append(el('div', { className: 'empty' }, `${label} screenshot to come`));
-    } else if (/\.(mp4|webm|mov)$/i.test(src)) {
-      video = el('video', { src, muted: true, loop: true, playsInline: true, preload: 'metadata' });
-      video.setAttribute('aria-label', alt);
-      video.onloadedmetadata = () => fit(video.videoWidth, video.videoHeight);
-      video.onplay = video.onpause = () => this.sync();
-      screen.append(video);
+    const { label, device, size } = VIEWS[name];
+    const frame = node(`<div class="frame" data-view="${name}">${FRAMES[device]}</div>`);
+    const screen = frame.querySelector('.screen');
+    const view = { name, frame, device, size, screen, body: frame.firstElementChild };
+    const alt = `${title}, ${label.toLowerCase()} view`;
+    if (/\.(mp4|webm|mov)$/i.test(src)) {
+      view.video = node('<video muted loop playsinline preload="metadata"></video>');
+      Object.assign(view.video, { src, muted: true });
+      view.video.setAttribute('aria-label', alt);
+      screen.append(view.video);
+    } else if (/\.\w+$/.test(src)) {
+      const img = node('<img>');
+      Object.assign(img, { src, alt });
+      screen.append(img);
+      screen.classList.add('still');
     } else {
-      const img = el('img', { alt });
-      img.onload = () => fit(img.naturalWidth, img.naturalHeight);
-      img.src = src;
-      screen.append(el('a', { href: src, title: 'Open full size' }, img));
+      const [file, scene] = src.split('/');
+      screen.setAttribute('role', 'img');
+      screen.setAttribute('aria-label', alt);
+      screen.inert = true;
+      const css = document.querySelector(`link[data-scene="${file}"]`) ?? document.head.appendChild(node(`<link rel="stylesheet" data-scene="${file}" href="/work/scenes/${file}.css">`));
+      css.loaded ??= new Promise((done) => { css.onload = css.onerror = done; });
+      view.load = Promise.all([import(`./scenes/${file}.js`), css.loaded]).then(([m]) => {
+        view.player = new Player(screen, device, m[scene][name], (x) => { view.x = x; this.fitOne(view); });
+      });
     }
-    const view = { video, frame: el('div', { className: `frame ${frame}` }, screen) };
-    view.button = el('button', { type: 'button', textContent: label, onclick: () => this.show(view) });
+    view.button = node(`<button type="button">${label}</button>`);
+    view.button.onclick = () => this.show(view);
     return view;
+  }
+
+  fit() { this.views.forEach((v) => this.fitOne(v)); }
+  // Scale the device to the stage. On a narrow stage a laptop stays readable:
+  // it runs past the edge and follows the pointer.
+  fitOne(v) {
+    const W = this.stage.clientWidth, w = v.body.offsetWidth;
+    if (!W || !w) return;
+    const target = v.device === 'phone' ? 0 : W < 560 ? 600 : W - 64;
+    const k = v.device === 'phone' ? (small.matches ? 0.68 : 0.76) : target / w;
+    const over = v.device === 'laptop' && target > W;
+    const max = target - W + 32;
+    const x = over ? 16 - Math.min(Math.max((v.x ?? 0) * k - W / 2 + 16, 0), max) : (W - w * k) / 2;
+    v.body.style.transform = `translate(${x}px, 0) scale(${k})`;
+    v.frame.style.height = `${v.body.offsetHeight * k}px`;
+    if (v === this.current) this.stage.style.height = `${v.body.offsetHeight * k + (small.matches ? 88 : 112)}px`;
   }
 
   show(view) {
     this.current = view;
     for (const v of this.views) {
-      v.frame.hidden = v !== view;
+      v.frame.classList.toggle('off', v !== view);
       v.button.setAttribute('aria-pressed', v === view);
-      v.video?.pause();
     }
-    if (!calm) view.video?.play().catch(() => {});
-    this.sync();
-  }
-
-  togglePlay() {
-    const { video } = this.current;
-    video.paused ? video.play() : video.pause();
-  }
-
-  toggleSpeed() {
-    const { video } = this.current;
-    video.playbackRate = video.playbackRate === 1 ? 0.5 : 1;
+    this.seg?.style.setProperty('--i', this.views.indexOf(view));
+    this.fit();
     this.sync();
   }
 
   sync() {
-    const { video } = this.current;
-    this.play.hidden = this.speed.hidden = !video;
-    if (!video) return;
-    this.play.textContent = video.paused ? 'Play' : 'Pause';
-    this.speed.textContent = `${video.playbackRate}x`;
-    this.speed.setAttribute('aria-label', `Playback speed ${video.playbackRate}x`);
+    if (!this.play) return;
+    const moving = this.current.player || this.current.video;
+    this.play.parentNode.hidden = !moving;
+    this.play.innerHTML = this.wanted ? ICON.pause : ICON.play;
+    this.play.setAttribute('aria-label', this.wanted ? 'Pause' : 'Play');
+    this.speed.textContent = `${this.rate}x`;
+    this.speed.setAttribute('aria-label', `Speed ${this.rate}x`);
+    for (const v of this.views) {
+      const on = v === this.current && this.seen && this.wanted;
+      if (v.player) { v.player.rate = this.rate; on ? v.player.start() : v.player.stop(); }
+      if (v.video) { v.video.playbackRate = this.rate; on ? v.video.play().catch(() => {}) : v.video.pause(); }
+    }
   }
 }
 customElements.define('device-view', DeviceView);
 
 // The side list comes from the feature headings.
 const list = document.querySelector('nav ul');
+const links = new Map();
 for (const feature of document.querySelectorAll('.feature')) {
   const name = feature.querySelector('h2').textContent;
   feature.id ||= name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  list?.append(el('li', {}, el('a', { href: `#${feature.id}`, textContent: name })));
+  const li = node('<li><a></a></li>');
+  li.firstChild.href = `#${feature.id}`;
+  li.firstChild.textContent = name;
+  list?.append(li);
+  links.set(feature, li.firstChild);
 }
+const spy = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) links.forEach((a, f) => a.toggleAttribute('aria-current', f === e.target));
+}, { rootMargin: '-45% 0px -50%' });
+links.forEach((a, f) => spy.observe(f));
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

@@ -1,26 +1,45 @@
 # Case studies
 
-One HTML file per company. `case.css` and `case.js` are shared, so a page is only text and file names.
+One HTML file per company. `case.css` and `case.js` are shared.
 
 ## Add a feature
 
-Put the screenshots in `work/media/`, then copy this block into the page:
-
 ```html
 <section class="feature">
-  <h2>Ticketing</h2>
+  <h2>Investment account</h2>
   <p>One or two short sentences.</p>
-  <device-view desktop="/work/media/signal-ticketing-desktop.png" mobile="/work/media/signal-ticketing-mobile.png">Short caption</device-view>
+  <device-view desktop="signal/account" mobile="/work/media/account.png">Optional caption</device-view>
 </section>
 ```
 
-- Views: `desktop`, `mobile`, `ios`, `android`. Use one or several. With two or more, a switch appears.
-- `desktop=""` shows a placeholder. Leaving `desktop` out removes that view.
-- Images (`.png`, `.jpg`, `.webp`) and silent screen recordings (`.mp4`, `.webm`) both work. Recordings get pause and half speed buttons.
-- Long screenshots scroll inside the device.
-- Export at 2x: about 1400px wide for desktop and 800px for phones.
+- `desktop` shows a laptop and `mobile` shows a phone. Use one or both. With both, a switch appears.
+- A value is one of two things:
+  - A **file**: `.png`, `.jpg`, `.webp`, `.mp4` or `.webm`. Best sizes are 2048 x 1280 for desktop and 1179 x 2556 for mobile. Taller screenshots scroll.
+  - A **scene**: `signal/account` means the `account` export in `scenes/signal.js`, styled by `scenes/signal.css`.
+- Everything that moves gets pause and half speed buttons, stops when it is off screen, and does not autoplay for people who prefer reduced motion.
 - The side list is built from the headings.
+
+## Make a scene
+
+A scene is real HTML drawn at device size (1024 x 640 or 393 x 852) plus a script that acts it out:
+
+```js
+export const account = {
+  mobile: {
+    html: `<div class="sg">…</div>`,
+    run: async (t) => {
+      await t.stagger('.row');
+      await t.tap('.save');
+      await t.scroll('.page', 300);
+    },
+  },
+};
+```
+
+Helpers: `tap`, `move`, `type`, `scroll`, `stagger`, `tween`, `wait`. They live in `Player` in `case.js`. Shared icons, status bar and keyboard are in `scenes/kit.js`.
 
 ## Add a company
 
 Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `resume.md`.
+
+Fonts are Figtree, Nunito Sans and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).
