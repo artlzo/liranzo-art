@@ -54,6 +54,6 @@ The Indigo map is a real Sentinel-2 image (tile 21KYB, 19 May 2019, from the ope
 
 GSAP 3.15 is in `vendor/`, under its standard no charge license (gsap.com/standard-license).
 
-Fonts are Figtree, Nunito Sans, Lato, Hanken Grotesk, Roboto Condensed and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).
+Fonts are Figtree, Nunito Sans, Lato, Hanken Grotesk, Roboto Condensed, IBM Plex Sans and Inter, under the SIL Open Font License (see `fonts/`).
 
 List the page's scene files in its `<head>`, like the other pages do, so the device is complete before the page appears.
