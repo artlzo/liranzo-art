@@ -38,6 +38,8 @@ Designing lead capture, client onboarding, and financial assessments.
 
 Sole designer, from research to implementation.
 
+Case study: https://liranzo-art.pages.dev/work/acclivity
+
 ### Senior Product Designer, Signal Advisors
 
 - Company: Signal Advisors
