@@ -7,6 +7,7 @@
 <meta name="description" content="Arturo Liranzo's product design work at DEPT.">
 <link rel="stylesheet" href="/work/case.css">
 <link rel="stylesheet" href="/work/covers.css">
+<link rel="stylesheet" data-scene="pieces" href="/work/pieces.css">
 <script src="/work/vendor/gsap.min.js"></script>
 <script type="module" src="/work/covers.js" blocking="render"></script>
 <link rel="stylesheet" data-scene="indigo" href="/work/scenes/indigo.css">
@@ -26,8 +27,24 @@
     <article>
       <work-cover name="dept"></work-cover>
       <h1>DEPT</h1>
-      <p class="meta">Senior Product Designer, 2019–2022. <a href="https://www.deptagency.com/">deptagency.com</a></p>
-      <p class="intro">I designed enterprise and consumer products at the agency, formerly Rocket Insights. My clients included Indigo Ag, PathCheck, and ezCater.</p>
+      <p class="meta"><a href="https://www.deptagency.com/">deptagency.com</a></p>
+      <p class="intro">I was a Senior Product Designer at the agency, formerly Rocket Insights, from 2019 to 2022. My clients included Indigo Ag, PathCheck, and ezCater.</p>
+      <div class="facts table">
+        <table>
+          <thead><tr><th>Client</th><th>Role</th><th>Timeline</th><th>Collaborators</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Indigo Ag</th><td data-l="Role">Lead designer, research</td><td data-l="Timeline">Oct 2019 – Jun 2020</td><td data-l="Collaborators">Indigo’s product director and loan teams</td></tr>
+            <tr><th scope="row">PathCheck</th><td data-l="Role">Product design, design system, illustration</td><td data-l="Timeline">Jun – Sep 2020</td><td data-l="Collaborators">Emma Heizer, Cristian Ottonello, Dan Matiaudes, Ali Raizin</td></tr>
+            <tr><th scope="row">ezCater</th><td data-l="Role">Product design</td><td data-l="Timeline">Sep 2021 – Feb 2022</td><td data-l="Collaborators">Chris Petersen, Dan Matiaudes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="feature">
+        <h2>Indigo Ag: building blocks</h2>
+        <p>Color scales, map layers, and status flags shared by the grower report and the loan tool.</p>
+        <ui-pieces name="indigo"></ui-pieces>
+      </section>
 
       <section class="feature">
         <h2>Indigo Ag: field monitoring</h2>
@@ -54,6 +71,12 @@
       </section>
 
       <section class="feature">
+        <h2>PathCheck: building blocks</h2>
+        <p>Large, clear controls that health departments could reuse under their own name.</p>
+        <ui-pieces name="pathcheck"></ui-pieces>
+      </section>
+
+      <section class="feature">
         <h2>PathCheck: daily check-in</h2>
         <p>A contact tracing app that asks how you feel and tells you what to do next. It launched in five places, including Minnesota and Puerto Rico.</p>
         <device-view mobile="pathcheck/checkin"></device-view>
@@ -69,6 +92,12 @@
         <h2>PathCheck: find a test</h2>
         <p>Look up nearby test centers, then call or get directions.</p>
         <device-view mobile="pathcheck/tests"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>ezCater: building blocks</h2>
+        <p>One badge tells you where an item is used. The rest of the editor builds on it.</p>
+        <ui-pieces name="ezcater"></ui-pieces>
       </section>
 
       <section class="feature">

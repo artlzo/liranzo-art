@@ -1,6 +1,8 @@
 // <device-view desktop="signal/account" mobile="shot.png">Caption</device-view>
 // A value is either a scene ("file/name" in /work/scenes) or an image or video file.
 // See README.md.
+import './pieces.js';
+
 const VIEWS = {
   desktop: { label: 'Desktop', device: 'laptop', size: [1024, 640] },
   mobile: { label: 'Mobile', device: 'phone', size: [393, 852] },

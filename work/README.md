@@ -60,6 +60,14 @@ Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `re
 
 To add one: draw the cover in `covers.js`, put `<work-cover>` first in the page's `<article>`, and add a tile to `index.html`.
 
+## Summary card
+
+Role, timeline and collaborators sit under the intro: `<dl class="facts">` with one `<div><dt>…</dt><dd>…</dd></div>` per fact. When a page covers several clients, use `<div class="facts table">` around a table instead, and give each cell a `data-l` label, which phones show (see `dept.html`).
+
+## Component tiles
+
+`<ui-pieces name="signal"></ui-pieces>` shows single components from a project, each looping in its own tile, some on color and some on gray. They live in `pieces.js` and `pieces.css`. The first tile of a set is a `strip(…)` of parts that drifts by; the rest are one component each: `{ look, html, loop({ all, one, at, tl }) }`. `look` is the project's font class plus a background, `at(seconds, fn)` changes a class, and CSS transitions do the rest. End a loop in the state it started in. Selectors start with `.piece` or the `.p-` class, so they never touch the devices or covers. Only tiles on screen run, one button pauses the set, and it starts paused for people who prefer reduced motion.
+
 The Indigo map is a real Sentinel-2 image (tile 21KYB, 19 May 2019, from the open `sentinel-cogs` bucket on AWS). CHI, NDVI and NDWI come from its B05, B08, B04 and B11 bands, stretched across the five fields and colored with the scales from the original design. Keep the credit line under the map: "contains modified Copernicus Sentinel data, 2019".
 
 GSAP 3.15 is in `vendor/`, under its standard no charge license (gsap.com/standard-license).
