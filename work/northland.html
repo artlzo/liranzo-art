@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Northland Church — Arturo Liranzo</title>
 <meta name="description" content="Arturo Liranzo's website and iOS app design for Northland Church.">
 <link rel="stylesheet" href="/work/case.css">
@@ -16,9 +17,8 @@
 </head>
 <body>
   <main>
-    <nav aria-label="Contents">
+    <nav>
       <a href="/cv">Back to CV</a>
-      <ul></ul>
     </nav>
     <article>
       <work-cover name="northland"></work-cover>
@@ -34,31 +34,35 @@
       <section class="feature">
         <h2>Building blocks</h2>
         <p>Labels, dates, and cards that work the same on the website and in the app.</p>
-        <ui-pieces name="northland"></ui-pieces>
+        <ui-pieces name="northland" n="0"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Home</h2>
         <p>The latest message comes first, with news and the daily liturgy close by.</p>
         <device-view desktop="northland/home"></device-view>
+        <ui-pieces name="northland" n="2"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Events</h2>
         <p>Pick a day, find something to join, and register.</p>
         <device-view desktop="northland/events"></device-view>
+        <ui-pieces name="northland" n="1"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Prayer</h2>
         <p>Share a request so that others can pray for you.</p>
         <device-view desktop="northland/prayer"></device-view>
+        <ui-pieces name="northland" n="3"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>iOS app</h2>
         <p>Services, studies, and a liturgy card for each day.</p>
         <device-view mobile="northland/app"></device-view>
+        <ui-pieces name="northland" n="4"></ui-pieces>
       </section>
     </article>
   </main>

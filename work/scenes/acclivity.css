@@ -1,5 +1,4 @@
 @import url("kit.css");
-@font-face { font-family: Inter; src: url("/work/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 .ah { position: absolute; inset: 0; overflow: hidden; background: #fafafa; color: #111827; font: 400 14px/1.45 Inter, sans-serif; }
 .ah h1, .ah h2, .ah h3 { margin: 0; color: inherit; letter-spacing: 0; }
 .ah ul { margin: 0; padding: 0; list-style: none; }

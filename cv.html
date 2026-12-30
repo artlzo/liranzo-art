@@ -3,30 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>CV — Arturo Liranzo</title>
 <meta name="description" content="Work experience of Arturo Liranzo, product designer.">
 <link rel="alternate" type="text/markdown" href="/resume.md" title="Resume in Markdown">
 <script type="speculationrules">{ "prerender": [{ "where": { "href_matches": "/work/*" }, "eagerness": "moderate" }] }</script>
 <style>
+  @font-face { font-family: Inter; src: url("/work/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root { --ink: #1a1a1a; --soft: #666; --mark: 3.25rem; --gutter: 1.25rem; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 0.875rem;
+    font-family: Inter, -apple-system, sans-serif;
+    font-size: 0.9375rem;
     line-height: 1.6;
     background: #ffffff;
     color: var(--ink);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
-  main {
-    display: grid;
-    grid-template-columns: 17.5rem minmax(0, 36rem);
-    gap: clamp(3rem, 8vw, 8rem);
-    padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem);
-  }
-  header { position: sticky; top: clamp(4rem, 8vw, 6rem); align-self: start; }
+  main { max-width: 48rem; margin: 0 auto; padding: clamp(3rem, 7vw, 5rem) 2rem clamp(5rem, 10vw, 8rem); }
+  header { margin-bottom: 5rem; }
 
   /* Links: dotted at rest, solid on hover. */
   a {
@@ -40,12 +37,13 @@
   .site a { color: inherit; text-decoration-color: transparent; }
   .site a:hover { color: var(--ink); text-decoration-color: currentColor; }
 
-  h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.022em; line-height: 1.2; }
-  .intro { color: var(--soft); margin-top: 0.5rem; }
+  h1 { font-size: inherit; font-weight: 700; letter-spacing: -0.011em; }
+  .intro { color: var(--soft); }
   .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.125rem; margin-top: 1.5rem; }
 
   h2 { font-size: inherit; font-weight: 400; color: var(--soft); margin-bottom: 1.75rem; }
-  h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.011em; line-height: 1.375; }
+  h3 { font-size: inherit; font-weight: 600; letter-spacing: -0.011em; }
+  .role { font-weight: 500; }
   .jobs { list-style: none; }
   .jobs > li {
     display: grid;
@@ -89,23 +87,19 @@
   .stack ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; }
   .stack.side ul { flex-direction: column; gap: 1.75rem; }
 
-  @media (max-width: 60rem) {
-    main { grid-template-columns: minmax(0, 36rem); gap: 3.5rem; }
-    header { position: static; }
-  }
   @media (max-width: 40rem) {
     :root { --mark: 2.75rem; --gutter: 1rem; }
-    body { font-size: 0.8125rem; }
-    h1 { font-size: 1.375rem; }
-    h3 { font-size: 0.9375rem; }
+    main { padding-inline: 1.25rem; }
+    header { margin-bottom: 4rem; }
+    body { font-size: 0.875rem; }
     .jobs > li + li { margin-top: 3.25rem; }
   }
   @media print {
     :root { --mark: 2.75rem; }
     html { font-size: 8.75pt; }
     body { font-size: 1rem; line-height: 1.45; }
-    main { display: block; padding: 0; }
-    header { position: static; margin-bottom: 1.5rem; }
+    main { max-width: none; padding: 0; }
+    header { margin-bottom: 1.5rem; }
     a { text-decoration: none; }
     .intro, .links { margin-top: 0.25rem; }
     .site { margin-top: 0; }

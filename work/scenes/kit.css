@@ -1,7 +1,7 @@
 .ui { font-size: 15px; line-height: 1.35; letter-spacing: 0; }
 .ui p { max-width: none; margin: 0; color: inherit; }
 .ic { width: 1.5em; height: 1.5em; flex: none; display: block; }
-.status { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 54px; padding: 6px 30px 0 46px; font: 600 16px/1 -apple-system, "Inter", sans-serif; }
+.status { position: absolute; z-index: 20; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; height: 54px; padding: 6px 30px 0 46px; font: 600 16px/1 -apple-system, Inter, sans-serif; }
 .status b { font-weight: 600; }
 .status span { display: flex; gap: 6px; align-items: center; }
 .status svg { fill: currentColor; }
@@ -10,7 +10,7 @@
 .page { will-change: translate; }
 .rise { transition: opacity 0.5s, translate 0.7s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .pre { opacity: 0; translate: 0 18px; }
-.kb { position: absolute; z-index: 15; inset: auto 0 0; padding: 8px 4px 70px; background: #d3d5db; transition: translate 0.38s cubic-bezier(0.2, 0.9, 0.3, 1); font: 400 22px/42px -apple-system, "Inter", sans-serif; color: #000; }
+.kb { position: absolute; z-index: 15; inset: auto 0 0; padding: 8px 4px 70px; background: #d3d5db; transition: translate 0.38s cubic-bezier(0.2, 0.9, 0.3, 1); font: 400 22px/42px -apple-system, Inter, sans-serif; color: #000; }
 .kb.away { translate: 0 100%; }
 .kb div { display: flex; justify-content: center; gap: 6px; margin-bottom: 11px; }
 .kb .r2 { padding: 0 18px; }

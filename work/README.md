@@ -1,6 +1,6 @@
 # Case studies
 
-One HTML file per company. `case.css` and `case.js` are shared.
+One HTML file per company. `case.css` and `case.js` are shared. Every page is one centered column, set in Inter at one size. Weight and gray carry the hierarchy, so don't add new sizes.
 
 ## Add a feature
 
@@ -17,7 +17,6 @@ One HTML file per company. `case.css` and `case.js` are shared.
   - A **file**: `.png`, `.jpg`, `.webp`, `.mp4` or `.webm`. Best sizes are 2048 x 1280 for desktop and 1179 x 2556 for mobile. Taller screenshots scroll.
   - A **scene**: `signal/account` means the `account` export in `scenes/signal.js`, styled by `scenes/signal.css`.
 - Everything that moves gets pause and half speed icons, stops when it is off screen, and does not autoplay for people who prefer reduced motion.
-- The side list is built from the headings.
 
 ## Show before and after
 
@@ -66,7 +65,7 @@ Role, timeline and collaborators sit under the intro: `<dl class="facts">` with 
 
 ## Component tiles
 
-`<ui-pieces name="signal"></ui-pieces>` shows single components from a project, each looping in its own tile, some on color and some on gray. They live in `pieces.js` and `pieces.css`. The first tile of a set is a `strip(…)` of parts that drifts by; the rest are one component each: `{ look, html, loop({ all, one, at, tl, anim }) }`. `look` is the project's font class plus a background, `at(seconds, fn)` changes a class, and CSS transitions do the rest. End a loop in the state it started in (`walk` steps there and back). Animate only `transform` and `opacity`, never sizes, shadows or whole backgrounds, and copy parts from the real designs. Selectors start with `.piece` or the `.p-` class, so they never touch the devices or covers. Only tiles on screen run, one button pauses the set, and it starts paused for people who prefer reduced motion.
+`<ui-pieces name="signal" n="2"></ui-pieces>` shows one component from a project (`n` counts from 0), looping in its own tile, some on color and some on gray. Tile 0 opens the page under "Building blocks". The others sit under the device they belong to. They live in `pieces.js` and `pieces.css`. The first tile of a set is a `strip(…)` of parts that drifts by; the rest are one component each: `{ look, html, loop({ all, one, at, tl, anim }) }`. `look` is the project's font class plus a background, `at(seconds, fn)` changes a class, and CSS transitions do the rest. End a loop in the state it started in (`walk` steps there and back). Animate only `transform` and `opacity`, never sizes, shadows or whole backgrounds, and copy parts from the real designs. Selectors start with `.piece` or the `.p-` class, so they never touch the devices or covers. Only tiles on screen run, each tile's button pauses the whole set, and it starts paused for people who prefer reduced motion.
 
 Device stages use `content-visibility: auto`, so the browser skips them off screen. Without it, the big scenes slow every other animation on the page.
 
@@ -74,6 +73,6 @@ The Indigo map is a real Sentinel-2 image (tile 21KYB, 19 May 2019, from the ope
 
 GSAP 3.15 is in `vendor/`, under its standard no charge license (gsap.com/standard-license).
 
-Fonts are Figtree, Nunito Sans, Lato, Hanken Grotesk, Roboto Condensed, IBM Plex Sans and Inter, under the SIL Open Font License (see `fonts/`).
+The font is Inter, under the SIL Open Font License (see `fonts/`), also inside the devices and tiles. Only logos, older "before" screens and photos keep their own type.
 
 List the page's scene files in its `<head>`, like the other pages do, so the device is complete before the page appears.

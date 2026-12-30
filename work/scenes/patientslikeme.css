@@ -1,6 +1,5 @@
 @import url("kit.css");
-@font-face { font-family: "Nunito Sans"; src: url("/work/fonts/nunito-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
-.plm { position: absolute; inset: 0; overflow: hidden; background: #f3f0eb; color: #161616; font: 400 15.5px/1.42 "Nunito Sans", sans-serif; }
+.plm { position: absolute; inset: 0; overflow: hidden; background: #f3f0eb; color: #161616; font: 400 15.5px/1.42 Inter, sans-serif; }
 .plm .view { position: absolute; inset: 148px 0 0; overflow: hidden; }
 .plm .view.me { inset: 0; }
 .plm .bar { position: relative; display: flex; align-items: center; justify-content: center; height: 104px; padding-top: 54px; background: #fff; }
@@ -17,7 +16,7 @@
 .plm .share em { flex: 1; font-size: 16px; }
 .plm .share .ic { color: #333; }
 .plm .post { display: grid; grid-template-columns: 42px 1fr 24px; gap: 0 11px; padding: 14px 16px 0; margin-bottom: 9px; background: #fff; }
-.plm .av { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; font: 700 21px "Nunito Sans"; }
+.plm .av { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; font: 700 21px Inter; }
 .plm .av.l { width: 54px; height: 54px; font-size: 26px; } .plm .av.xl { width: 92px; height: 92px; font-size: 50px; margin-bottom: 9px; } .plm .av.s { width: 27px; height: 27px; font-size: 10px; }
 .plm .by p { color: #5d5d5d; } .plm .by b { color: #161616; font-weight: 800; }
 .plm .face { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; }
@@ -37,7 +36,7 @@
 .plm .tabs { position: absolute; z-index: 10; inset: auto 0 0; display: flex; justify-content: space-around; height: 80px; padding-top: 8px; background: #fff; border-top: 1px solid #dedede; font-size: 11px; color: #707070; }
 .plm .tabs span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 90px; }
 .plm .tabs .ic { width: 27px; height: 27px; } .plm .tabs .on { color: #333; font-weight: 800; }
-.plm .tabs em { position: absolute; left: 50px; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: #e4474c; color: #fff; font: 700 11px/18px "Nunito Sans"; text-align: center; transition: scale 0.3s; } .plm .tabs .gone { scale: 0; }
+.plm .tabs em { position: absolute; left: 50px; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: #e4474c; color: #fff; font: 700 11px/18px Inter; text-align: center; transition: scale 0.3s; } .plm .tabs .gone { scale: 0; }
 .plm .homebar { color: #161616; }
 
 .plm .hero { position: relative; display: flex; flex-direction: column; align-items: center; padding: 66px 0 20px; background: #fff; }
@@ -76,7 +75,7 @@
 .plm .write { position: absolute; z-index: 16; inset: auto 0 290px; display: flex; align-items: center; height: 56px; padding: 0 16px; border-top: 1px solid #e2e2e2; background: #fff; font-size: 16px; }
 .plm .typed { flex: 1; } .plm .send { margin-left: auto; color: #b5b5b5; font-weight: 700; transition: color 0.2s; } .plm .send.ready { color: #2272d9; }
 .plm .nudge { display: flex; flex-direction: column; align-items: center; margin-bottom: 9px; padding: 24px 26px; background: #fff; text-align: center; }
-.plm .big { position: relative; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: #f0923a; color: #fff; font: 800 44px "Nunito Sans"; } .plm .big .trees { position: absolute; inset: 0; opacity: 0; scale: 1.4; transition: opacity 0.4s, scale 0.8s cubic-bezier(0.2, 0.9, 0.3, 1); } .plm .big.set .trees { opacity: 1; scale: 1; } .plm .big.set { animation: plm-pop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.plm .big { position: relative; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; overflow: hidden; background: #f0923a; color: #fff; font: 800 44px Inter; } .plm .big .trees { position: absolute; inset: 0; opacity: 0; scale: 1.4; transition: opacity 0.4s, scale 0.8s cubic-bezier(0.2, 0.9, 0.3, 1); } .plm .big.set .trees { opacity: 1; scale: 1; } .plm .big.set { animation: plm-pop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1); }
 .plm h3 { margin: 14px 0 4px; font-size: 19px; font-weight: 800; } .plm .ask-btn { min-width: 160px; margin-top: 16px; padding: 11px 18px; border: 1.5px solid #6c6c6c; border-radius: 4px; color: #444; font-size: 15px; }
 .plm .dim2 { position: absolute; z-index: 17; inset: 0; background: rgb(0 0 0 / 0.42); opacity: 0; transition: opacity 0.3s; } .plm .dim2.on { opacity: 1; }
 .plm .menu2 { position: absolute; z-index: 18; inset: auto 10px 30px; color: #2272d9; text-align: center; font-size: 19px; transition: translate 0.45s cubic-bezier(0.2, 0.9, 0.3, 1); } .plm .menu2.away { translate: 0 130%; } .plm .menu2 > * { border-radius: 14px; background: #fff; overflow: hidden; } .plm .menu2 > p { margin-top: 8px; } .plm .menu2 p { line-height: 57px; } .plm .menu2 small { line-height: 44px; } .plm .menu2 div p { border-top: 1px solid #ddd; }

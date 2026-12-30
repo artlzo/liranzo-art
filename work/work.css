@@ -1,17 +1,16 @@
-/* The Work page: covers in a grid. Case studies open on top of it, see work.js. */
+/* The Work page: one cover per row. Case studies open on top of it, see work.js. */
 html { scrollbar-gutter: stable; }
-main.index { display: block; max-width: 88rem; margin: 0 auto; }
 .index header { margin-bottom: clamp(3rem, 6vw, 5rem); }
-.index header p { margin-top: 0.75rem; color: var(--soft); }
+.index header p { margin-top: 0.25rem; color: var(--soft); }
 .index .links { display: flex; gap: 1.25rem; margin-top: 1.5rem; }
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); list-style: none; }
-/* The cover is 4:3 and as wide as its tile, so its bottom edge is at 75% of the width. */
+.tiles { display: grid; gap: clamp(4rem, 8vw, 6rem); list-style: none; }
+/* The cover is 16:9 (4:3 on phones) and as wide as its tile, so its bottom edge is at 56.25% of the width. */
 .tiles li { position: relative; container-type: inline-size; }
-.tiles .cover-play { bottom: auto; top: calc(75cqw - 2.625rem); }
+.tiles .cover-play { bottom: auto; top: calc(56.25cqw - 2.625rem); }
 .tiles a { display: block; border-radius: 1rem; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .tiles a:focus-visible { outline-offset: 0.5rem; }
 .tiles a > h2 { margin-top: 1.25rem; }
-.tiles a > p { margin-top: 0.375rem; color: var(--soft); }
+.tiles a > p { color: var(--soft); }
 .tiles work-cover { transition: scale 0.4s cubic-bezier(0.2, 0.9, 0.3, 1); }
 .tiles a:active work-cover { scale: 0.985; }
 @media (hover: hover) { .tiles a:hover h2 { text-decoration: underline 1px; text-underline-offset: 0.25em; } }
@@ -23,5 +22,5 @@ main.index { display: block; max-width: 88rem; margin: 0 auto; }
 .view h1:focus { outline: none; }
 
 @media (max-width: 40rem) {
-  .tiles { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .tiles .cover-play { top: calc(75cqw - 2.625rem); }
 }

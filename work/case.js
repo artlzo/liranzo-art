@@ -392,21 +392,9 @@ customElements.define('before-after', BeforeAfter);
 // The side list comes from the feature headings. The Work page calls this too,
 // when it opens a case study in place.
 export function contents(page) {
-  const list = page.querySelector('nav ul');
-  const links = new Map();
   for (const feature of page.querySelectorAll('.feature')) {
-    const name = feature.querySelector('h2').textContent;
-    feature.id ||= name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const li = node('<li><a></a></li>');
-    li.firstChild.href = `#${feature.id}`;
-    li.firstChild.textContent = name;
-    list?.append(li);
-    links.set(feature, li.firstChild);
+    feature.id ||= feature.querySelector('h2').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
-  const spy = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) links.forEach((a, f) => a.toggleAttribute('aria-current', f === e.target));
-  }, { rootMargin: '-45% 0px -50%' });
-  links.forEach((a, f) => spy.observe(f));
 }
 
 // A case study opened at its own address.

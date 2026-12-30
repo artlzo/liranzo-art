@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Filutowski Eye Institute — Arturo Liranzo</title>
 <meta name="description" content="Arturo Liranzo's website design for Filutowski Eye Institute.">
 <link rel="stylesheet" href="/work/case.css">
@@ -16,9 +17,8 @@
 </head>
 <body>
   <main>
-    <nav aria-label="Contents">
+    <nav>
       <a href="/cv">Back to CV</a>
-      <ul></ul>
     </nav>
     <article>
       <work-cover name="filutowski"></work-cover>
@@ -33,19 +33,21 @@
       <section class="feature">
         <h2>Building blocks</h2>
         <p>A quiet set of parts: light type, thin frames, and one blue.</p>
-        <ui-pieces name="filutowski"></ui-pieces>
+        <ui-pieces name="filutowski" n="0"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Home</h2>
         <p>Articles lead the page and answer the questions people have before surgery.</p>
         <device-view desktop="filutowski/home" mobile="filutowski/home"></device-view>
+        <ui-pieces name="filutowski" n="1"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Procedure page</h2>
         <p>What it is, how it works, the benefits, and the risks, all in one place.</p>
         <device-view desktop="filutowski/smile"></device-view>
+        <ui-pieces name="filutowski" n="2"></ui-pieces>
       </section>
     </article>
   </main>

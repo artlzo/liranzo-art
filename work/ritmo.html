@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>Ritmo — Arturo Liranzo</title>
 <meta name="description" content="Ritmo, the fastest way to write drum notation, by Arturo Liranzo.">
 <link rel="stylesheet" href="/work/case.css">
@@ -16,9 +17,8 @@
 </head>
 <body>
   <main>
-    <nav aria-label="Contents">
+    <nav>
       <a href="/cv">Back to CV</a>
-      <ul></ul>
     </nav>
     <article>
       <work-cover name="ritmo"></work-cover>
@@ -34,7 +34,7 @@
       <section class="feature">
         <h2>Building blocks</h2>
         <p>Every control answers right away, so writing a groove feels close to playing it.</p>
-        <ui-pieces name="ritmo"></ui-pieces>
+        <ui-pieces name="ritmo" n="0"></ui-pieces>
       </section>
 
       <section class="feature">
@@ -53,24 +53,28 @@
         <h2>Play it in</h2>
         <p>Record on the pads or the keyboard. Every hit lands on the staff.</p>
         <device-view desktop="ritmo/take" mobile="ritmo/take"></device-view>
+        <ui-pieces name="ritmo" n="1"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Stickings</h2>
         <p>Show which hand plays each note. Fill a whole row at once.</p>
         <device-view desktop="ritmo/stickings" mobile="ritmo/stickings"></device-view>
+        <ui-pieces name="ritmo" n="2"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Mixer</h2>
         <p>Set the level of each drum and change the sound of the kit while it plays.</p>
         <device-view desktop="ritmo/levels" mobile="ritmo/levels"></device-view>
+        <ui-pieces name="ritmo" n="3"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Practice</h2>
         <p>Just the notes and the tempo, big enough to read from behind the kit.</p>
         <device-view desktop="ritmo/practice"></device-view>
+        <ui-pieces name="ritmo" n="4"></ui-pieces>
       </section>
     </article>
   </main>

@@ -73,12 +73,12 @@ const box = (on) => `<i class="cbox${on ? ' on' : ''}">${icon('check')}</i>`;
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13a1 1 0 0 0 1.500.9l11-6.500a1 1 0 0 0 0-1.800l-11-6.500a1 1 0 0 0-1.500.900z"/></svg>';
 const PADS = [['Crash', 'I'], ['Hi-hat', 'J'], ['Ride', 'L'], ['Rim', 'W'], ['Snare', 'D'], ['Kick', 'F']];
 const BEAT = [[1, 5], [1], [1, 4], [1], [1, 5], [1, 5], [1, 4], [1]];
-// Half a bar on the staff, drawn the way the app draws it. X is the hi-hat, the ovals are snare and kick.
+// Half a bar: hi-hat, snare and kick.
 const HITS = { H: [0, 1, 2, 3, 4, 5, 6, 7], S: [4], K: [0, 3, 6] };
-const sx = (i) => 96 + Math.floor(i / 4) * 217 + (i % 4) * 53;
-const FOUR = 'M13 0C11 7 6 13 0 17v2h9v3H6v2h14v-2h-4v-3h4v-2h-4V8l-6 6v3H4C10 12 14 7 15 0z';
 const EIGHT = [0, 1, 2, 3, 4, 5, 6, 7];
-const staff = `<svg viewBox="0 -4 506 104">${map([47, 59, 71, 83, 95], (y) => `<path class="staff" d="M0 ${y}H506"/>`)}<path d="M15 59h7v24h-7zM26 59h7v24h-7z"/><path d="${FOUR}" transform="translate(50 47)"/><path d="${FOUR}" transform="translate(50 71)"/>${map(EIGHT, (i) => { const x = sx(i), low = HITS.K.includes(i) ? 89 : HITS.S.includes(i) ? 65 : 41; return `<path class="stem" d="M${x + 7} 1V${low}"/><path class="hat" d="m${x - 5.5} 35.500 11 11m0-11-11 11"/>${low > 41 ? `<ellipse cx="${x}" cy="${low}" rx="8" ry="5.400" transform="rotate(-18 ${x} ${low})"/>` : ''}`; })}${map([0, 4], (i) => `<path d="M${sx(i) + 6} 0h161v6h-161zM${sx(i) + 6} 10h161v6h-161z"/>`)}</svg>`;
+const bars = (k, s) => `<span class="part bars">${map(EIGHT, (i) => `<i class="${k.includes(i) ? 'K hit' : s.includes(i) ? 'S hit' : 'H'}"></i>`)}</span>`;
+const hands = (l) => `<span class="part bars">${map([...l], (c) => `<i class="SK">${c}</i>`)}</span>`;
+const sheet = (name, bpm) => `<span class="part groove"><b>${name}</b>4/4 · 16ths · ${bpm} BPM</span>`;
 // One marker that glides to each beat, then fades out and in again to start over.
 const playhead = (at) => ({ one, anim }) => anim(one('.beatbar'), EIGHT.flatMap((i) => {
   const transform = `translate3d(${at(i)}, 0, 0)`;
@@ -337,11 +337,11 @@ const SETS = {
   ],
 
   ritmo: [
-    {
-      look: 'strip p-rt paper',
-      html: `<div class="page"><div><u class="beatbar"></u>${staff}</div></div>`,
-      loop: playhead((i) => `${((sx(i) - sx(0)) / 30) * 100}%`),
-    },
+    strip('p-rt paper', [
+      `<span class="part go"><span class="play">${PLAY}</span><span class="rec"><i></i></span>${icon('minus')}<b>110</b><small>BPM</small>${icon('plus')}</span>`, bars([0, 6], [4]), hands('RLRL'), '<span class="part seg2"><b>Grid</b><span>Pads</span></span>', bars([0, 3], [4, 7]),
+    ], [
+      ...['Snare D', 'Kick F', 'Hi-hat J'].map((n) => `<span class="part key">${n.slice(0, -2)}<small>${n.slice(-1)}</small></span>`), sheet('8th Note Rock', 100), '<span class="part seg2"><b>4/4</b><b>1/16</b></span>', sheet('Basic Funk', 95), hands('RLRR'),
+    ]),
     {
       look: 'p-rt',
       html: `<div class="pads">${map(PADS, ([p, k]) => `<span>${p}<small>${k}</small><i>${p}<small>${k}</small></i></span>`)}</div>`,
@@ -482,19 +482,19 @@ const SETS = {
 
 class UiPieces extends HTMLElement {
   connectedCallback() {
-    const name = this.getAttribute('name');
+    const name = this.getAttribute('name'), set = [SETS[name][this.getAttribute('n')]];
     if (!this.tiles) {
-      this.innerHTML = map(SETS[name], (p) => `<div class="piece ${p.look}" aria-hidden="true"><div class="board">${p.html}</div></div>`);
+      this.innerHTML = map(set, (p) => `<div class="piece ${p.look}" aria-hidden="true"><div class="board">${p.html}</div></div>`);
       this.tiles = [...this.children].map((el, i) => {
         const tl = gsap.timeline({ repeat: -1, paused: true });
         const all = (s) => [...el.querySelectorAll(s)];
         const anims = [];
         const anim = (node, frames, s) => { const a = node.animate(frames, { duration: s * 1000, iterations: Infinity }); a.pause(); anims.push(a); return a; };
-        SETS[name][i].loop({ all, one: (s) => el.querySelector(s), at: (t, fn) => tl.call(fn, null, t), tl, anim });
+        set[i].loop({ all, one: (s) => el.querySelector(s), at: (t, fn) => tl.call(fn, null, t), tl, anim });
         return { el, tl, anims };
       });
       this.button = Object.assign(document.createElement('button'), { type: 'button', className: 'cover-play' });
-      this.button.addEventListener('click', () => { this.wanted = !this.on; save(`pieces:${name}`, this.on ? 'play' : 'pause'); });
+      this.button.addEventListener('click', () => { const on = !this.on; save(`pieces:${name}`, on ? 'play' : 'pause'); document.querySelectorAll(`ui-pieces[name="${name}"]`).forEach((p) => { p.wanted = on; }); });
       this.append(this.button);
     }
     const kept = saved(`pieces:${name}`);
