@@ -42,6 +42,16 @@ Helpers: `tap`, `move`, `type`, `scroll`, `stagger`, `tween`, `wait`. They live 
 
 Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `resume.md`.
 
+## Covers and the Work page
+
+`/work/` shows one cover per project. The same cover sits at the top of the case study, as `<work-cover name="ritmo">`. Covers are drawn in `covers.js` and `covers.css` from pieces of the real UI, on a 40 x 30 em board that scales to any size. Each has a short GSAP loop.
+
+`work.js` opens a case study in place. It loads the page early, lays its cover over the tile, and GSAP moves it to its spot, then brings in the text and the devices. Going back does the reverse. Every case study still works at its own address.
+
+To add one: draw the cover in `covers.js`, put `<work-cover>` first in the page's `<article>`, and add a tile to `index.html`.
+
+GSAP 3.15 is in `vendor/`, under its standard no charge license (gsap.com/standard-license).
+
 Fonts are Figtree, Nunito Sans, Lato, Hanken Grotesk, Roboto Condensed and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).
 
 List the page's scene files in its `<head>`, like the other pages do, so the device is complete before the page appears.

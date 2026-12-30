@@ -286,30 +286,42 @@ class DeviceView extends HTMLElement {
 }
 customElements.define('device-view', DeviceView);
 
-// The side list comes from the feature headings.
-const list = document.querySelector('nav ul');
-const links = new Map();
-for (const feature of document.querySelectorAll('.feature')) {
-  const name = feature.querySelector('h2').textContent;
-  feature.id ||= name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const li = node('<li><a></a></li>');
-  li.firstChild.href = `#${feature.id}`;
-  li.firstChild.textContent = name;
-  list?.append(li);
-  links.set(feature, li.firstChild);
+// The side list comes from the feature headings. The Work page calls this too,
+// when it opens a case study in place.
+export function contents(page) {
+  const list = page.querySelector('nav ul');
+  const links = new Map();
+  for (const feature of page.querySelectorAll('.feature')) {
+    const name = feature.querySelector('h2').textContent;
+    feature.id ||= name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const li = node('<li><a></a></li>');
+    li.firstChild.href = `#${feature.id}`;
+    li.firstChild.textContent = name;
+    list?.append(li);
+    links.set(feature, li.firstChild);
+  }
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) links.forEach((a, f) => a.toggleAttribute('aria-current', f === e.target));
+  }, { rootMargin: '-45% 0px -50%' });
+  links.forEach((a, f) => spy.observe(f));
 }
-const spy = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) links.forEach((a, f) => a.toggleAttribute('aria-current', f === e.target));
-}, { rootMargin: '-45% 0px -50%' });
-links.forEach((a, f) => spy.observe(f));
-const target = location.hash && document.getElementById(location.hash.slice(1));
-target && target.scrollIntoView();
 
-// Go back in history when the CV is where you came from, so it keeps its scroll position.
-const arrived = location.href;
-document.querySelector('nav a[href="/cv"]')?.addEventListener('click', (e) => {
-  if (e.metaKey || e.ctrlKey || e.shiftKey || location.href !== arrived) return;
-  if (!/^\/cv(\.html)?$/.test(document.referrer && new URL(document.referrer).pathname)) return;
-  e.preventDefault();
-  history.back();
-});
+// A case study opened at its own address.
+if (!document.querySelector('.index')) {
+  contents(document);
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  target && target.scrollIntoView();
+
+  const back = document.querySelector('nav a[href="/cv"]'), here = location.pathname, arrived = location.href;
+  const fromWork = !!history.state?.work;
+  if (fromWork) Object.assign(back, { href: '/work/', textContent: 'Back to Work' });
+  // Go back in history when that is where you came from, so the page keeps its scroll position.
+  back?.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || location.href !== arrived) return;
+    if (!fromWork && !/^\/cv(\.html)?$/.test(document.referrer && new URL(document.referrer).pathname)) return;
+    e.preventDefault();
+    history.back();
+  });
+  // Opened from the Work page, then reloaded: going back needs a real page load.
+  addEventListener('popstate', () => { if (location.pathname !== here) location.reload(); });
+}
