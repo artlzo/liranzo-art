@@ -5,6 +5,9 @@ main.index { display: block; max-width: 88rem; margin: 0 auto; }
 .index header p { margin-top: 0.75rem; color: var(--soft); }
 .index .links { display: flex; gap: 1.25rem; margin-top: 1.5rem; }
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3rem, 5vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem); list-style: none; }
+/* The cover is 4:3 and as wide as its tile, so its bottom edge is at 75% of the width. */
+.tiles li { position: relative; container-type: inline-size; }
+.tiles .cover-play { bottom: auto; top: calc(75cqw - 2.625rem); }
 .tiles a { display: block; border-radius: 1rem; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .tiles a:focus-visible { outline-offset: 0.5rem; }
 .tiles a > h2 { margin-top: 1.25rem; }

@@ -92,23 +92,49 @@ const COVERS = {
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const ICON = {
+  play: '<svg viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg>',
+  pause: '<svg viewBox="0 0 16 16"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+};
+// Paused or playing is kept per project, so a tile and its case study always agree.
+const saved = (name) => { try { return sessionStorage.getItem(`cover:${name}`); } catch { return null; } };
+const save = (name, state) => { try { sessionStorage.setItem(`cover:${name}`, state); } catch {} };
+
 class WorkCover extends HTMLElement {
   connectedCallback() {
+    const name = this.getAttribute('name');
     if (!this.art) {
-      const cover = COVERS[this.getAttribute('name')];
-      this.innerHTML = `<div class="art">${cover.html}</div>`;
-      this.setAttribute('aria-hidden', 'true');
+      const cover = COVERS[name];
+      this.innerHTML = `<div class="art" aria-hidden="true">${cover.html}</div>`;
       this.art = this.firstElementChild;
       // Dots and rings loop quietly while the cover is on screen.
       this.tl = gsap.timeline({ repeat: -1, paused: true, defaults: { ease: 'power2.inOut' } });
       cover.loop((s) => [...this.art.querySelectorAll(s)], this.tl);
+      this.button = Object.assign(document.createElement('button'), { type: 'button', className: 'cover-play' });
+      this.button.addEventListener('click', () => {
+        const on = !this.wanted;
+        save(name, on ? 'play' : 'pause');
+        document.querySelectorAll(`work-cover[name="${name}"]`).forEach((c) => { c.wanted = on; });
+      });
+      // A button can't live inside a link, so on the Work page it sits next to it.
+      const link = this.closest('a');
+      link ? link.after(this.button) : this.append(this.button);
     }
+    this.wanted = saved(name) ? saved(name) === 'play' : !calm;
     this.eye = new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; this.sync(); }, { threshold: 0.3 });
     this.eye.observe(this);
   }
   disconnectedCallback() { this.eye.disconnect(); this.tl.pause(); }
+  get wanted() { return this.on; }
+  set wanted(on) {
+    this.on = on;
+    this.button.innerHTML = on ? ICON.pause : ICON.play;
+    this.button.title = on ? 'Pause' : 'Play';
+    this.button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} cover animation`);
+    this.sync();
+  }
   // Held still while it moves between pages.
-  set held(v) { this.still = v; this.sync(); }
-  sync() { this.tl.paused(calm || this.still || !this.seen); }
+  set held(v) { this.still = v; this.toggleAttribute('data-held', v); this.sync(); }
+  sync() { this.tl.paused(!this.on || this.still || !this.seen); }
 }
 customElements.define('work-cover', WorkCover);

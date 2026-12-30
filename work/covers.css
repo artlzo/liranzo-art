@@ -12,6 +12,14 @@ work-cover[name="ritmo"] { background: #e8e7e3; }
 work-cover[name="northland"] { background: #31543c; }
 work-cover[name="filutowski"] { background: #b9bcbb; }
 
+/* Pause and play, in the corner of the cover. The tap area is bigger than the circle. */
+.cover-play { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 1; display: grid; place-items: center; width: 1.875rem; height: 1.875rem; padding: 0; border: 0; border-radius: 50%; background: rgb(20 20 20 / 0.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; cursor: pointer; transition: opacity 0.25s, background 0.2s; -webkit-tap-highlight-color: transparent; }
+.cover-play::after { content: ""; position: absolute; inset: -0.75rem; }
+.cover-play:hover { background: rgb(20 20 20 / 0.62); }
+.cover-play:focus-visible { outline: 2px solid #fff; box-shadow: 0 0 0 4px #1a1a1a; }
+.cover-play svg { display: block; width: 0.8125rem; height: 0.8125rem; }
+[data-held] > .cover-play { opacity: 0; }
+
 .art { position: absolute; left: 50%; top: 50%; width: 40em; height: 30em; margin: -15em 0 0 -20em; font-size: min(2.5cqw, 3.3333cqh); line-height: 1.2; }
 .art svg { display: block; overflow: visible; }
 .art p, .art b, .art small, .art em { margin: 0; font-style: normal; }

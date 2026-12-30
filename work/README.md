@@ -44,7 +44,7 @@ Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `re
 
 ## Covers and the Work page
 
-`/work/` shows one cover per project. The same cover sits at the top of the case study, as `<work-cover name="ritmo">`. Covers are drawn in `covers.js` and `covers.css` from pieces of the real UI, on a 40 x 30 em board that scales to any size. Each has a short GSAP loop.
+`/work/` shows one cover per project. The same cover sits at the top of the case study, as `<work-cover name="ritmo">`. Covers are drawn in `covers.js` and `covers.css` from pieces of the real UI, on a 40 x 30 em board that scales to any size. Each has a short GSAP loop, with a pause button. Pausing is remembered per project for the visit, and starts paused for people who prefer reduced motion.
 
 `work.js` opens a case study in place. It loads the page early, lays its cover over the tile, and GSAP moves it to its spot, then brings in the text and the devices. Going back does the reverse. Every case study still works at its own address.
 
