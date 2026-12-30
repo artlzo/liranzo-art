@@ -8,25 +8,24 @@ const { gsap } = window;
 const map = (list, fn) => list.map(fn).join('');
 const own = (d, w = 1.8) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 
-// A strip: rows of parts, drifting in turn left and right. Each row is drawn twice so it never ends.
+// Movement is transform and opacity only, so the browser can hand it to the graphics chip.
+// A strip: rows of parts that drift by. Each row is drawn twice so it never ends. The motion is in pieces.css.
 const strip = (look, ...rows) => ({
   look: `strip ${look}`,
   html: map(rows, (r) => `<div class="drift"><div>${r.join('')}</div><div>${r.join('')}</div></div>`),
-  loop({ all, tl }) {
-    all('.drift').forEach((row, i) => tl.fromTo(row, { xPercent: i % 2 ? -50 : 0 }, { xPercent: i % 2 ? 0 : -50, duration: 46, ease: 'none' }, 0));
-  },
+  loop() {},
 });
-// Light up one thing at a time: [first, second, …], one every `gap` seconds.
-const cycle = ({ at }, els, gap, extra = () => {}, start = 0) => {
-  els.forEach((_, k) => at(k * gap + gap, () => {
-    const n = (k + 1 + start) % els.length;
-    els.forEach((e, i) => e.classList.toggle('on', i === n));
-    extra(n);
-  }));
+// Step through n places, down and back up, so nothing ever has to jump from last to first.
+const walk = ({ at, tl }, n, gap, go) => {
+  const order = [...Array(n).keys(), ...Array.from({ length: Math.max(0, n - 2) }, (_, i) => n - 2 - i)];
+  order.forEach((_, i) => at((i + 1) * gap, () => go(order[(i + 1) % order.length])));
+  tl.to({}, { duration: 0.01 });
 };
+const only = (els, n) => els.forEach((e, i) => e.classList.toggle('on', i === n));
+const move = (el, x, y = 0) => { el.style.transform = `translate3d(${x}, ${y}, 0)`; };
 const count = (el, from, to, tl, t, show, duration = 0.7) => {
   const v = { n: from };
-  tl.fromTo(v, { n: from }, { n: to, duration, ease: 'power2.inOut', immediateRender: false, onUpdate: () => { el.textContent = show(v.n); } }, t);
+  tl.fromTo(v, { n: from }, { n: to, duration, ease: 'power2.inOut', immediateRender: false, onUpdate: () => { const s = String(show(v.n)); if (el.textContent !== s) el.textContent = s; } }, t);
 };
 
 /* ---------- Signal Advisors ---------- */
@@ -37,6 +36,8 @@ const GLYPH = {
 };
 const glyph = (g) => `<i class="glyph ${g}">${GLYPH[g]}</i>`;
 const SLEEVES = [['Core Equity', 40, '#4054ad'], ['Fixed Income', 20, '#4a63d8'], ['Global Growth', 18, '#5b75ff'], ['Structured Notes', 12, '#97a6ff'], ['Cash', 10, '#b9c4ff']];
+let turned = 0;
+const RING = map(SLEEVES, ([, w, c], i) => { const at = turned; turned += w; return `<circle${i ? '' : ' class="on"'} cx="100" cy="100" r="84" stroke="${c}" stroke-dasharray="${w * 5.278 - 4} 528" transform="rotate(${at * 3.6 - 90} 100 100)"/>`; });
 const HOLD = [['VTSAX', 'Total Stock Market', 24], ['VBTLX', 'Total Bond Market', 20], ['VEMAX', 'Emerging Markets', 18], ['VENAX', 'Energy Index', 12]];
 const SPAN = [[0.72, 0.7, 0.76, 0.74, 0.8, 0.77, 0.83, 0.86, 0.84, 0.9], [0.5, 0.58, 0.52, 0.64, 0.6, 0.7, 0.66, 0.78, 0.82, 0.9], [0.14, 0.2, 0.32, 0.28, 0.44, 0.52, 0.48, 0.66, 0.74, 0.9]];
 const wave = (a) => smooth(a.map((v, i) => [(i / 9) * 260, 92 - v * 88]));
@@ -70,11 +71,20 @@ const box = (on) => `<i class="cbox${on ? ' on' : ''}">${icon('check')}</i>`;
 
 /* ---------- Ritmo ---------- */
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13a1 1 0 0 0 1.500.9l11-6.500a1 1 0 0 0 0-1.800l-11-6.500a1 1 0 0 0-1.500.900z"/></svg>';
-const PADS = ['Crash', 'Hi-hat', 'Ride', 'Rim', 'Snare', 'Kick'];
-const BEAT = [[1, 5], [1], [1, 4], [1], [1, 5], [1, 5], [1, 4], [2]];
-// Two bars of sixteenths, written on a staff. X is a hi-hat, the ovals are snare and kick.
-const NOTES = Array.from({ length: 32 }, (_, i) => ({ s: [4, 12, 20, 28, 31].includes(i), k: [0, 3, 8, 10, 16, 19, 24, 26].includes(i) }));
-const bars = `<svg class="bars" viewBox="0 0 1280 150">${map([57, 73, 89, 105, 121], (y) => `<path class="staff" d="M0 ${y}H1280"/>`)}${map([0, 640], (x) => `<path class="barline" d="M${x + 1} 57V121"/>`)}${map(NOTES, (n, i) => { const x = 38 + i * 39 + Math.floor(i / 16) * 16; return `<g><path class="stem" d="M${x + 9} 12V${n.k ? 113 : n.s ? 81 : 49}"/><path class="hat" d="m${x - 6} 43 12 12m0-12-12 12"/>${n.s ? `<ellipse cx="${x}" cy="81" rx="10" ry="7"/>` : ''}${n.k ? `<ellipse cx="${x}" cy="113" rx="10" ry="7"/>` : ''}${i % 4 ? '' : `<path class="beam" d="M${x + 8} 11h119v7h-119zM${x + 8} 22h119v7h-119z"/>`}</g>`; })}</svg>`;
+const PADS = [['Crash', 'I'], ['Hi-hat', 'J'], ['Ride', 'L'], ['Rim', 'W'], ['Snare', 'D'], ['Kick', 'F']];
+const BEAT = [[1, 5], [1], [1, 4], [1], [1, 5], [1, 5], [1, 4], [1]];
+// Half a bar on the staff, drawn the way the app draws it. X is the hi-hat, the ovals are snare and kick.
+const HITS = { H: [0, 1, 2, 3, 4, 5, 6, 7], S: [4], K: [0, 3, 6] };
+const sx = (i) => 96 + Math.floor(i / 4) * 217 + (i % 4) * 53;
+const FOUR = 'M13 0C11 7 6 13 0 17v2h9v3H6v2h14v-2h-4v-3h4v-2h-4V8l-6 6v3H4C10 12 14 7 15 0z';
+const EIGHT = [0, 1, 2, 3, 4, 5, 6, 7];
+const staff = `<svg viewBox="0 -4 506 104">${map([47, 59, 71, 83, 95], (y) => `<path class="staff" d="M0 ${y}H506"/>`)}<path d="M15 59h7v24h-7zM26 59h7v24h-7z"/><path d="${FOUR}" transform="translate(50 47)"/><path d="${FOUR}" transform="translate(50 71)"/>${map(EIGHT, (i) => { const x = sx(i), low = HITS.K.includes(i) ? 89 : HITS.S.includes(i) ? 65 : 41; return `<path class="stem" d="M${x + 7} 1V${low}"/><path class="hat" d="m${x - 5.5} 35.500 11 11m0-11-11 11"/>${low > 41 ? `<ellipse cx="${x}" cy="${low}" rx="8" ry="5.400" transform="rotate(-18 ${x} ${low})"/>` : ''}`; })}${map([0, 4], (i) => `<path d="M${sx(i) + 6} 0h161v6h-161zM${sx(i) + 6} 10h161v6h-161z"/>`)}</svg>`;
+// One marker that glides to each beat, then fades out and in again to start over.
+const playhead = (at) => ({ one, anim }) => anim(one('.beatbar'), EIGHT.flatMap((i) => {
+  const transform = `translate3d(${at(i)}, 0, 0)`;
+  return [{ offset: i / 8 + (i ? 0.045 : 0.02), transform, opacity: 1 }, { offset: (i + 1) / 8 - (i < 7 ? 0 : 0.03), transform, opacity: 1, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }];
+}).concat({ offset: 1, transform: `translate3d(${at(7)}, 0, 0)`, opacity: 0 }).toSpliced(0, 0, { offset: 0, transform: `translate3d(${at(0)}, 0, 0)`, opacity: 0 }), 2.56);
+const cells = (r) => map(EIGHT, (i) => (r === 'SK' ? `<i class="SK">${i % 2 ? 'L' : 'R'}</i>` : `<i class="${r}${HITS[r].includes(i) ? ' hit' : ''}"></i>`));
 const CHANS = [['Hi-hat', 80], ['Snare', 80], ['Kick', 80], ['Toms', 56]];
 
 /* ---------- Northland ---------- */
@@ -96,7 +106,7 @@ const SETS = {
       '<span class="part stat"><b>$8,208.00</b>Year to Date Returns</span>', ...SLEEVES.slice(0, 3).map(([n, w, c]) => `<span class="part chip"><i style="background:${c}"></i>${n}<b>${w}%</b></span>`),
       `<span class="part link">${icon('arrowL')}Back to contacts</span>`, '<span class="part who">SA</span>',
     ], [
-      '<span class="part tabs"><span class="on">Overview</span><span>Sleeves</span><span>Holdings</span><span>Activity</span></span>',
+      '<span class="part tabs"><span>Marketing</span><span>Case Design</span><span>New Business</span><span class="on">Inforce</span></span>',
       '<span class="part stat"><b>$11,552.15</b>Unrealized G/L</span>', '<span class="part head"><span>Security</span><span class="on">Weight</span><span>Shares</span><span>Value</span></span>',
       `<span class="part round">${icon('bell')}</span><span class="part round">${icon('book')}</span>`, '<span class="part tip">$164,820</span>', ...SLEEVES.slice(3).map(([n, w, c]) => `<span class="part chip"><i style="background:${c}"></i>${n}<b>${w}%</b></span>`),
     ]),
@@ -105,27 +115,24 @@ const SETS = {
       html: `<div class="card value"><small>ACCOUNT VALUE</small><b>$180,000.00</b><svg viewBox="0 0 260 96"><path class="fill" d="${wave(SPAN[0])}L260 96L0 96Z"/><path class="stroke" d="${wave(SPAN[0])}"/></svg><div class="ranges"><u></u>${map(['1M', 'YTD', '1Y'], (r, i) => `<span${i ? '' : ' class="on"'}>${r}</span>`)}</div></div>`,
       loop(k) {
         const { all, one, tl } = k, u = one('u'), stroke = one('.stroke'), fill = one('.fill');
-        cycle(k, all('.ranges span'), 1.9, (n) => { u.style.translate = `${n * 100}% 0`; });
-        [0, 1, 2].forEach((a) => {
-          const to = SPAN[(a + 1) % 3], v = { e: 0 };
-          tl.fromTo(v, { e: 0 }, { e: 1, duration: 0.8, ease: 'power3.inOut', immediateRender: false, onUpdate() { const d = wave(SPAN[a].map((y, i) => lerp(y, to[i], v.e))); stroke.setAttribute('d', d); fill.setAttribute('d', `${d}L260 96L0 96Z`); } }, a * 1.9 + 1.9);
+        const tabs = all('.ranges span');
+        walk(k, 3, 2.6, (n) => { only(tabs, n); move(u, `${n * 100}%`); });
+        [[0, 1], [1, 2], [2, 1], [1, 0]].forEach(([a, b], i) => {
+          const to = SPAN[b], v = { e: 0 };
+          tl.fromTo(v, { e: 0 }, { e: 1, duration: 0.9, ease: 'power3.inOut', immediateRender: false, onUpdate() { const d = wave(SPAN[a].map((y, i) => lerp(y, to[i], v.e))); stroke.setAttribute('d', d); fill.setAttribute('d', `${d}L260 96L0 96Z`); } }, (i + 1) * 2.6);
         });
-        tl.to({}, { duration: 1 });
+        tl.to({}, { duration: 0.4 });
       },
     },
     {
       look: 'p-sg',
-      html: `<div class="card split"><div class="bar">${map(SLEEVES, ([, w, c], i) => `<i${i ? '' : ' class="on"'} style="flex-grow:${w};background:${c}"></i>`)}</div>${map(SLEEVES, ([n, w, c], i) => `<div class="row${i ? '' : ' on'}"><i style="background:${c}"></i>${n}<b>${w}%</b></div>`)}</div>`,
-      loop(k) { const bar = k.all('.bar i'); cycle(k, k.all('.row'), 1.1, (n) => bar.forEach((b, i) => b.classList.toggle('on', i === n))); k.tl.to({}, { duration: 1.1 }); },
+      html: `<div class="card split"><svg viewBox="0 0 200 200">${RING}</svg><div class="list"><u class="hl"></u>${map(SLEEVES, ([n, w, c]) => `<div class="row"><i style="background:${c}"></i>${n}<b>${w}%</b></div>`)}</div></div>`,
+      loop(k) { const arcs = k.all('circle'), hl = k.one('.hl'); walk(k, 5, 1.3, (n) => { only(arcs, n); move(hl, 0, `${n * 100}%`); }); },
     },
     {
       look: 'p-sg',
-      html: `<div class="deck">${map(ASSETS, ([g, id, by, label, v], i) => `<div class="card asset p${i}">${glyph(g)}<div><small>${id}</small>${by}</div><div class="r"><small>${label}</small>${v}</div></div>`)}</div>`,
-      loop({ all, at, tl }) {
-        const cards = all('.asset');
-        [1, 2, 3].forEach((n) => at(n * 1.8, () => cards.forEach((c, i) => { c.className = `card asset p${(i - n + 3) % 3}`; })));
-        tl.to({}, { duration: 0.1 });
-      },
+      html: `<div class="lift">${map(ASSETS, ([g, id, by, label, v], i) => `<div class="card asset${i ? '' : ' on'}">${glyph(g)}<div><small>${id}</small>${by}</div><div class="r"><small>${label}</small>${v}</div></div>`)}</div>`,
+      loop(k) { const cards = k.all('.asset'); walk(k, 3, 1.6, (n) => only(cards, n)); },
     },
     {
       look: 'p-sg navy',
@@ -149,7 +156,7 @@ const SETS = {
     ]),
     {
       look: 'p-plm teal',
-      html: `<div class="card reacts">${map([['heart', 23, 'Support'], ['thumb', 11, 'Helpful'], ['chat', 6, 'Reply']], ([i, n, t]) => `<div><i>${icon(i)}${map([0, 1, 2, 3, 4, 5, 6, 7], (a) => `<u style="--a:${a * 45}deg"></u>`)}</i><b>${n}</b><small>${t}</small></div>`)}</div>`,
+      html: `<div class="card reacts">${map([['heart', 23, 'Support'], ['thumb', 11, 'Helpful'], ['chat', 6, 'Comments']], ([i, n, t]) => `<div><i>${icon(i)}${map([0, 1, 2, 3, 4, 5, 6, 7], (a) => `<u style="--a:${a * 45}deg"></u>`)}</i><b>${n}</b><small>${t}</small></div>`)}</div>`,
       loop({ all, at, tl }) {
         const [a, b] = all('.reacts > div');
         const hit = (el, t, n) => { at(t, () => { el.classList.add('on'); el.querySelector('b').textContent = n + 1; }); at(5.2, () => { el.classList.remove('on'); el.querySelector('b').textContent = n; }); };
@@ -158,33 +165,33 @@ const SETS = {
       },
     },
     {
-      look: 'p-plm',
-      html: `<div class="rows2">${map([['Push notification', 0], ['E-mail', 1], ['Weekly summary', 0]], ([n, on]) => `<div class="card">${n}${toggle(on)}</div>`)}</div>`,
+      look: 'p-plm yellow',
+      html: `<div class="rows2">${map([['Push notification', 0], ['E-mail', 1]], ([n, on]) => `<div>${n}${toggle(on)}</div>`)}<div class="blue"><span>${icon('plus')}</span>Add a condition${icon('chev')}</div></div>`,
       loop({ all, at, tl }) {
         const t = all('.toggle');
-        [[1, 0], [2.1, 2], [3.4, 1], [4.5, 0], [5.3, 1], [6.1, 2]].forEach(([s, i]) => at(s, () => t[i].classList.toggle('on')));
-        tl.to({}, { duration: 0.9 });
+        [[1.2, 0], [2.6, 1], [4.4, 1], [5.8, 0]].forEach(([s, i]) => at(s, () => t[i].classList.toggle('on')));
+        tl.to({}, { duration: 0.6 });
       },
     },
     {
       look: 'p-plm',
-      html: `<div class="rows2 tasks">${todo('Today I’m feeling…', `<span class="stack">${map([0, 1, 2, 3, 4], faces)}</span>`)}${todo('MonthlyMe check-in', '')}${todo('Add a photo', '')}</div>`,
+      html: `<div class="rows2 tasks">${todo('Today I’m feeling…', `<span class="stack">${map([0, 1, 2, 3, 4], faces)}</span>`)}${todo('MonthlyMe check-in', '')}</div>`,
       loop({ all, at, tl }) {
         const t = all('.todo');
-        t.forEach((el, i) => at(1 + i * 1.1, () => el.classList.add('on')));
-        at(5, () => t.forEach((el) => el.classList.remove('on')));
+        t.forEach((el, i) => at(1.2 + i * 1.4, () => el.classList.add('on')));
+        at(5.2, () => t.forEach((el) => el.classList.remove('on')));
         tl.to({}, { duration: 0.7 });
       },
     },
     {
-      look: 'p-plm yellow',
+      look: 'p-plm',
       html: `<div class="chat"><div class="b them">Which one do you like better?</div><div class="b you">The second one!</div><div class="b them dots"><i></i><i></i><i></i></div><div class="b them last">Great, thank you!</div></div>`,
       loop({ all, one, at, tl }) {
         const [, you, dots, last] = all('.b'), show = (el, on) => el.classList.toggle('off', !on);
         [you, dots, last].forEach((e) => show(e, 0)); show(you, 1);
         at(0.02, () => { show(you, 0); show(dots, 0); show(last, 0); });
         at(1, () => show(you, 1)); at(2.1, () => show(dots, 1)); at(3.9, () => { show(dots, 0); show(last, 1); });
-        tl.fromTo(all('.dots i'), { y: 0 }, { y: -5, duration: 0.22, yoyo: true, repeat: 5, stagger: 0.12, ease: 'sine.inOut' }, 2.3).to({}, { duration: 2.6 });
+        tl.to({}, { duration: 2.6 });
       },
     },
   ],
@@ -193,13 +200,13 @@ const SETS = {
     strip('p-ig sky', [
       ...RAMPS.map((r) => `<span class="part key">${scale(r)}</span>`),
     ], [
-      ...LAYER.map(([i, n], k) => `<span class="part layer${k ? '' : ' on'}">${icon(i)}${n}</span>`), `<span class="part pill">${flag('#06c052', 'Clear')}</span>`, `<span class="part pill">${flag('#f0a92e', 'In review')}</span>`, `<span class="part pill">${flag('#d9372b', 'Flagged')}</span>`,
+      ...LAYER.map(([i, n], k) => `<span class="part layer${k ? '' : ' on'}">${icon(i)}${n}</span>`), `<span class="part pill">${flag('#06c052', 'Green')}</span>`, `<span class="part pill">${flag('#f0a92e', 'Yellow')}</span>`, `<span class="part pill">${flag('#d9372b', 'Red')}</span>`,
       `<span class="part file">${icon('copy')}<span>Serasa<small>08/20/20</small></span></span>`, `<span class="part pick">${icon('cal')}10/03/2019</span>`, `<span class="part pick">2018/2019${icon('down')}</span>`, '<span class="part zoom"><b>+</b><b>−</b></span>',
     ]),
     {
       look: 'p-ig photo',
       html: `<div class="scan"><img src="/work/media/indigo-map.webp" alt="" draggable="false">${map(['chi', 'ndvi', 'ndwi'], (n, i) => `<img class="heat${i ? '' : ' on'}" src="/work/media/indigo-${n}.webp" alt="" draggable="false">`)}</div><div class="layers3">${map(LAYER, ([i, n], k) => `<span class="layer${k ? '' : ' on'}">${icon(i)}${n}</span>`)}</div><div class="keys">${map(RAMPS, (r, i) => `<div class="key${i ? '' : ' on'}">${scale(r)}</div>`)}</div>`,
-      loop(k) { const h = k.all('.heat'), s = k.all('.keys .key'), on = (l, n) => l.forEach((e, i) => e.classList.toggle('on', i === n)); cycle(k, k.all('.layer'), 2.2, (n) => { on(h, n); on(s, n); }); k.tl.to({}, { duration: 0.1 }); },
+      loop(k) { const h = k.all('.heat'), s = k.all('.keys .key'), t = k.all('.layer'); walk(k, 3, 2.4, (n) => { only(t, n); only(h, n); only(s, n); }); },
     },
     {
       look: 'p-ig',
@@ -215,17 +222,21 @@ const SETS = {
     },
     {
       look: 'p-ig',
-      html: `<div class="card claims">${map([['R$ 1.000,00', '#d9372b', 'Red', 'TJMT', '10/01/2020'], ['R$ 1.000,00', '#06c052', 'Green', 'TJBA', '22/02/2020'], ['R$ 1.000,00', '#f0a92e', 'Yellow', 'TJMT', '04/03/2020']], ([v, c, f, t, d], i) => `<div class="claim${i ? '' : ' on'}"><div class="top">${v}${flag(c, f)}${icon('down')}</div><div class="fold"><div><p>Tribunal<span>${t}</span></p><p>Data<span>${d}</span></p></div></div></div>`)}</div>`,
-      loop(k) { cycle(k, k.all('.claim'), 1.9); k.tl.to({}, { duration: 0.1 }); },
+      html: `<div class="card claims">${map([['#d9372b', 'Red', 'TJMT', '10/01/2020'], ['#06c052', 'Green', 'TJBA', '22/02/2020'], ['#f0a92e', 'Yellow', 'TJMT', '04/03/2020']], ([c, f, t, d], i) => `<div class="claim${i ? '' : ' on'}" style="top:${i * 47}px"><div class="top">R$ 1.000,00${flag(c, f)}${icon('down')}</div><div><p>Tribunal<span>${t}</span></p><p>Data<span>${d}</span></p></div></div>`)}</div>`,
+      // Each row slides over the one above it, so the card never has to change its layout.
+      loop(k) { const c = k.all('.claim'); const open = (n) => { only(c, n); c.forEach((e, i) => move(e, 0, i > n ? '66px' : 0)); }; open(0); walk(k, 3, 2.2, open); },
     },
     {
       look: 'p-ig green',
-      html: `<div class="card health"><b>Crop Health Score</b><svg viewBox="0 -4 260 112"><path class="band" d="${smooth(crop(AVG, 6))}L${crop(AVG, -8).reverse().map((p) => p.join(' ')).join('L')}Z"/><path class="avg" d="${smooth(crop(AVG))}"/><path class="now" pathLength="1" d="${smooth(crop(NOW))}"/><g class="dot"><path d="M0 0V104"/><circle r="5"/></g></svg><div class="legend"><span><u></u>2019/2020</span><b class="score">81</b></div></div>`,
-      loop({ one, tl }) {
-        const dot = one('.dot'), c = dot.lastElementChild, s = one('.score'), line = one('.now'), v = { x: 0 }, total = 1;
-        const show = () => { const i = Math.min(Math.floor(v.x), 9), y = lerp(crop(NOW)[i][1], crop(NOW)[i + 1][1], v.x - i); dot.setAttribute('transform', `translate(${v.x * 26} 0)`); c.setAttribute('cy', y); s.textContent = Math.round(lerp(NOW[i], NOW[i + 1], v.x - i)); };
-        show();
-        tl.fromTo(v, { x: 0 }, { x: 10, duration: 3.4, ease: 'sine.inOut', onUpdate: show }, 0.8).to(v, { x: 0, duration: 2, ease: 'sine.inOut', onUpdate: show }, 5).to({}, { duration: 0.4 });
+      html: `<div class="card health"><b>Crop Health Score</b><svg viewBox="0 -4 260 112"><path class="band" d="${smooth(crop(AVG, 6))}L${crop(AVG, -8).reverse().map((p) => p.join(' ')).join('L')}Z"/><path class="avg" d="${smooth(crop(AVG))}"/><path class="now" pathLength="1" d="${smooth(crop(NOW))}"/></svg><i class="cross"></i><i class="dot"></i><div class="legend"><span><u></u>2019/2020</span><b class="score">81</b></div></div>`,
+      loop({ one, at, tl, anim }) {
+        const s = one('.score'), pts = crop(NOW).slice(0, 11), path = [...Array(41).keys()].map((i) => { const x = i / 4, n = Math.min(Math.floor(x), 9), f = x - n, e = f * f * (3 - 2 * f); return [x * 26, lerp(pts[n][1], pts[n + 1][1], e)]; });
+        const there = path.concat([...path].reverse().slice(1)), t = 8;
+        const run = anim(one('.dot'), there.map(([x, y]) => ({ transform: `translate3d(${x}px, ${y}px, 0)` })), t);
+        anim(one('.cross'), [0, 260, 0].map((x) => ({ transform: `translate3d(${x}px, 0, 0)` })), t);
+        const show = () => { const p = run.effect.getComputedTiming().progress || 0, x = (p < 0.5 ? p * 2 : 2 - p * 2) * 10, n = Math.min(Math.floor(x), 9); s.textContent = Math.round(lerp(NOW[n], NOW[n + 1], x - n)); };
+        for (let i = 1; i < 40; i++) at(i * 0.2, show);
+        tl.to({}, { duration: 0.2 });
       },
     },
   ],
@@ -249,14 +260,14 @@ const SETS = {
     {
       look: 'p-pc',
       html: `<div class="card how"><small>Check-in</small><b>How are you feeling today?</b><div>${map([['🙂', 'Good'], ['🤒', 'Not well']], ([e, n], i) => `<span${i ? '' : ' class="on"'}><em>${e}</em>${n}</span>`)}</div></div>`,
-      loop(k) { cycle(k, k.all('.how span'), 1.7); k.tl.to({}, { duration: 0.1 }); },
+      loop(k) { const s = k.all('.how span'); walk(k, 2, 1.9, (n) => only(s, n)); },
     },
     {
       look: 'p-pc',
       html: `<div class="opts">${map(['Fever or chills', 'Cough', 'Loss of taste or smell'], (s) => `<div><i>${icon('check')}</i>${s}</div>`)}</div>`,
       loop({ all, at, tl }) {
         const o = all('.opts > div'), flip = (i) => () => o[i].classList.toggle('on');
-        at(0.8, flip(1)); at(1.7, flip(2)); at(3.2, flip(0)); at(4.1, flip(1)); at(5, flip(2)); at(5.5, flip(0));
+        at(1, flip(1)); at(2.1, flip(2)); at(4.4, flip(1)); at(5.3, flip(2));
         tl.to({}, { duration: 0.6 });
       },
     },
@@ -290,7 +301,7 @@ const SETS = {
     },
     {
       look: 'p-ez',
-      html: `<div class="card prices"><div class="th"><span>Name</span><span>Price</span></div>${map([['Buffet w/ Fruit', '9.50'], ['French Toast', '8.95'], ['Breakfast Burrito', '9.25']], ([n, v]) => `<div class="r" data-v="${v}">${n}<i class="input">8.75</i></div>`)}<span class="push">Update 3 items</span></div>`,
+      html: `<div class="card prices"><div class="th"><span>Name</span><span>Price</span></div>${map([['Buffet w/ Fruit', '9.50'], ['French Toast', '8.95'], ['Breakfast Burrito', '9.25']], ([n, v]) => `<div class="r" data-v="${v}">${n}<i class="input">8.75</i></div>`)}<span class="push">Save</span></div>`,
       loop({ all, one, at, tl }) {
         const f = all('.r'), b = one('.push');
         f.forEach((r, i) => {
@@ -299,8 +310,8 @@ const SETS = {
           [...v].forEach((_, n) => at(t + 0.18 + n * 0.1, () => { el.textContent = v.slice(0, n + 1); }));
           at(t + 0.8, () => el.classList.remove('focus'));
         });
-        at(3.9, () => { b.classList.add('done'); b.textContent = 'Saved'; });
-        at(5.6, () => { b.classList.remove('done'); b.textContent = 'Update 3 items'; f.forEach((r) => { r.lastElementChild.textContent = '8.75'; }); });
+        at(3.9, () => b.classList.add('on')); at(4.1, () => b.classList.remove('on'));
+        at(5.6, () => { f.forEach((r) => { r.lastElementChild.textContent = '8.75'; }); });
         tl.to({}, { duration: 0.5 });
       },
     },
@@ -327,45 +338,47 @@ const SETS = {
 
   ritmo: [
     {
-      look: 'strip p-rt coal staffs',
-      html: `<div class="drift">${bars}${bars}</div><u class="now"></u>`,
-      loop({ one, tl }) { tl.fromTo(one('.drift'), { xPercent: 0 }, { xPercent: -50, duration: 11, ease: 'none' }, 0); },
+      look: 'strip p-rt paper',
+      html: `<div class="page"><div><u class="beatbar"></u>${staff}</div></div>`,
+      loop: playhead((i) => `${((sx(i) - sx(0)) / 30) * 100}%`),
     },
     {
       look: 'p-rt',
-      html: `<div class="pads">${map(PADS, (p) => `<span>${p}</span>`)}</div>`,
+      html: `<div class="pads">${map(PADS, ([p, k]) => `<span>${p}<small>${k}</small><i>${p}<small>${k}</small></i></span>`)}</div>`,
       loop({ all, at, tl }) {
         const p = all('.pads span');
-        for (let bar = 0; bar < 2; bar++) BEAT.forEach((hits, i) => { const t = 0.3 + (bar * 8 + i) * 0.3; at(t, () => hits.forEach((h) => p[h].classList.add('on'))); at(t + 0.14, () => hits.forEach((h) => p[h].classList.remove('on'))); });
-        tl.to({}, { duration: 0.15 });
+        BEAT.forEach((hits, i) => { at(0.02 + i * 0.3, () => hits.forEach((h) => p[h].classList.add('on'))); at(0.12 + i * 0.3, () => hits.forEach((h) => p[h].classList.remove('on'))); });
+        tl.to({}, { duration: 0.18 });
       },
     },
     {
       look: 'p-rt cobalt',
-      html: `<div class="hands">${map([...'RLRRLRLL'], (h, i) => `<span class="${h}${i ? '' : ' on'}">${h}</span>`)}</div>`,
-      loop(k) { cycle(k, k.all('.hands span'), 0.32); k.tl.to({}, { duration: 0.01 }); },
+      html: `<div class="card grid"><u class="beatbar"></u>${map([['SK', 'SK'], ['HH', 'H'], ['SN', 'S'], ['KK', 'K']], ([n, r]) => `<div><b>${n}</b>${cells(r)}</div>`)}</div>`,
+      loop: playhead((i) => `${i * 30 + (i > 3 ? 6 : 0)}px`),
     },
     {
       look: 'p-rt',
-      html: `<div class="card mixer">${map(CHANS, ([n, v]) => `<div style="--v:${v}"><b>${v}</b><div class="fader"><i></i><u></u></div><small>${n}</small></div>`)}</div>`,
-      loop({ all, tl }) {
+      html: `<div class="card mixer">${map(CHANS, ([n, v]) => `<div><b>${v}</b><div class="fader"><i style="transform:scaleY(${v / 100})"></i><u style="transform:translate3d(0, ${-v * 1.28}px, 0)"></u></div><small>${n}</small></div>`)}</div>`,
+      loop({ all, at, tl }) {
         const c = all('.mixer > div');
-        const move = (i, from, to, t) => { const v = { n: from }, b = c[i].firstElementChild; tl.fromTo(v, { n: from }, { n: to, duration: 0.9, ease: 'power2.inOut', immediateRender: false, onUpdate() { c[i].style.setProperty('--v', v.n); b.textContent = Math.round(v.n); } }, t); };
-        move(0, 80, 46, 0.6); move(2, 80, 96, 1.2); move(3, 56, 72, 1.9); move(1, 80, 64, 2.3);
-        move(0, 46, 80, 4.1); move(2, 96, 80, 4.3); move(3, 72, 56, 4.5); move(1, 64, 80, 4.7);
-        tl.to({}, { duration: 0.5 });
+        const slide = (i, from, to, t) => {
+          at(t, () => { const [bar, knob] = c[i].querySelector('.fader').children; bar.style.transform = `scaleY(${to / 100})`; knob.style.transform = `translate3d(0, ${-to * 1.28}px, 0)`; });
+          count(c[i].firstElementChild, from, to, tl, t, (v) => Math.round(v), 0.9);
+        };
+        slide(0, 80, 46, 0.8); slide(2, 80, 96, 2); slide(3, 56, 72, 3.2);
+        slide(0, 46, 80, 5); slide(2, 96, 80, 5.6); slide(3, 72, 56, 6.2);
+        tl.to({}, { duration: 0.3 });
       },
     },
     {
       look: 'p-rt brick',
-      html: `<div class="card tempo"><div class="beats"><i class="on"></i><i></i><i></i><i></i></div><div class="bpm"><span>${icon('minus')}</span><b>110</b><small>BPM</small><span class="up">${icon('plus')}</span></div></div>`,
-      loop({ all, one, at, tl }) {
-        const b = all('.beats i'), n = one('.bpm b'), up = one('.up'), down = one('.bpm span');
-        const press = (el, t, v) => { at(t, () => { el.classList.add('on'); n.textContent = v; }); at(t + 0.12, () => el.classList.remove('on')); };
-        for (let i = 1; i <= 16; i++) at(i * 0.5, () => b.forEach((e, k) => e.classList.toggle('on', k === i % 4)));
-        [115, 120, 125, 130].forEach((v, i) => press(up, 1.7 + i * 0.28, v));
-        [125, 120, 115, 110].forEach((v, i) => press(down, 5.7 + i * 0.28, v));
-        tl.to({}, { duration: 0.01 });
+      html: `<div class="card transport"><span class="play">${PLAY}</span><span class="rec"><i></i></span><span class="down">${icon('minus')}</span><b>110</b><small>BPM</small><span class="up">${icon('plus')}</span></div>`,
+      loop({ one, at, tl }) {
+        const n = one('b'), up = one('.up'), down = one('.down');
+        const press = (el, t, v) => { at(t, () => { el.classList.add('on'); n.textContent = v; }); at(t + 0.14, () => el.classList.remove('on')); };
+        [111, 112, 113, 114, 115].forEach((v, i) => press(up, 0.9 + i * 0.34, v));
+        [114, 113, 112, 111, 110].forEach((v, i) => press(down, 4 + i * 0.34, v));
+        tl.to({}, { duration: 1 });
       },
     },
   ],
@@ -379,30 +392,26 @@ const SETS = {
     {
       look: 'p-nl',
       html: `<div class="cal"><div class="mon"><span>&lt;</span>November<span>&gt;</span></div><div class="days">${map([...'SMTWTFS'], (d) => `<b>${d}</b>`)}${map([30, 31, ...Array.from({ length: 19 }, (_, i) => i + 1)], (d, i) => `<span class="${i < 2 ? 'out' : ''}${[4, 9, 18].includes(d) ? ' has' : ''}${i > 1 && d === 4 ? ' on' : ''}">${d}</span>`)}</div></div>`,
-      loop(k) { cycle(k, k.all('.has'), 1.4); k.tl.to({}, { duration: 0.1 }); },
+      loop(k) { const d = k.all('.has'); walk(k, 3, 1.6, (n) => only(d, n)); },
     },
     {
       look: 'p-nl forest',
-      html: '<div class="card lit"><i>' + icon('check') + '</i><small>OCT 27</small><b>Morning Rising</b><em>Psalm 106:1–8</em><div class="fold"><div><p>Give thanks to the Lord, for he is good; his love endures forever.</p><span class="caps sky"><span>Mark as read</span><span>Read</span></span></div></div></div>',
+      html: `<div class="card lit"><i>${icon('check')}</i><small>OCT 27</small><b>Morning Rising</b><em>Psalm 106:1–8</em><p>Give thanks to the Lord, for he is good; his love endures forever.</p><span class="caps sky"><span>Mark as read</span><span>Read</span></span></div>`,
       loop({ one, at, tl }) {
         const c = one('.lit');
-        at(0.9, () => c.classList.add('open')); at(2.8, () => c.classList.add('read')); at(4.4, () => c.classList.remove('open')); at(5.8, () => c.classList.remove('read'));
-        tl.to({}, { duration: 0.6 });
+        at(1.6, () => c.classList.add('read')); at(4.6, () => c.classList.remove('read'));
+        tl.to({}, { duration: 0.8 });
       },
     },
     {
       look: 'p-nl sky',
-      html: `<div class="deck pray">${map(PRAY, ([n, d, p], i) => `<div class="card ask p${i}"><i>${d}</i><b>${n}</b><p>${p}</p></div>`)}</div>`,
-      loop({ all, at, tl }) {
-        const cards = all('.ask');
-        [1, 2, 3].forEach((n) => at(n * 2.2, () => cards.forEach((c, i) => { c.className = `card ask p${(i - n + 3) % 3}`; })));
-        tl.to({}, { duration: 0.1 });
-      },
+      html: `<div class="asks">${map(PRAY, ([n, d, p]) => `<div class="card ask"><i>${d}</i><b>${n}</b><p>${p}</p></div>`)}</div>`,
+      loop(k) { const row = k.one('.asks'); walk(k, 3, 2.6, (n) => move(row, `${n * -316}px`)); },
     },
     {
       look: 'p-nl',
       html: `<div class="card bar5"><u></u>${map([['home', 'Home'], ['screen', 'Services'], ['book', 'Study'], ['leaf', 'Liturgy'], ['dots', 'More']], ([i, n], k) => `<span${k ? '' : ' class="on"'}>${icon(i)}${n}</span>`)}</div>`,
-      loop(k) { const u = k.one('u'); cycle(k, k.all('.bar5 span'), 1.1, (n) => { u.style.translate = `${n * 100}% 0`; }); k.tl.to({}, { duration: 0.1 }); },
+      loop(k) { const u = k.one('u'), s = k.all('.bar5 span'); walk(k, 5, 1.3, (n) => { only(s, n); move(u, `${n * 100}%`); }); },
     },
   ],
 
@@ -415,7 +424,7 @@ const SETS = {
     {
       look: 'p-fe iris',
       html: `<div class="feat"><small>Featured article</small><div class="heads">${map(['Imagine Life Without Corrective Lenses', 'See the Beauty in Life Again', 'The Newest Generation of Laser Vision'], (h, i) => `<b${i ? '' : ' class="on"'}>${h}</b>`)}</div><span class="outline">Read</span><div class="dots5"><i class="on"></i><i></i><i></i></div></div>`,
-      loop(k) { const h = k.all('.heads b'); cycle(k, k.all('.dots5 i'), 2.4, (n) => h.forEach((e, i) => e.classList.toggle('on', i === n))); k.tl.to({}, { duration: 0.1 }); },
+      loop(k) { const h = k.all('.heads b'), d = k.all('.dots5 i'); walk(k, 3, 2.8, (n) => { only(h, n); only(d, n); }); },
     },
     {
       look: 'p-fe',
@@ -436,12 +445,12 @@ const SETS = {
       '<span class="part keyl"><i></i>Rising Risk Population</span>', `<span class="part logo">${mark}</span>`, '<span class="part white">SAMPLE-1001<span class="cell">$1,284.50</span></span>', '<span class="part keyl teal"><i></i>Unplanned IP Hospitalizations</span>', drop('Payors', 'All Payors'), `<span class="part white">${icon('arrowL')}Back to Overview</span>`,
     ]),
     {
-      look: 'p-ah teal',
+      look: 'p-ah navy',
       html: `<div class="dock"><div class="badge">${mark}<span>Patient matched</span></div></div>`,
-      loop({ one, tl }) {
+      loop({ one, at, tl }) {
         const b = one('.badge');
-        tl.fromTo(b, { x: 0 }, { x: 170, duration: 0.45, ease: 'power3.in', immediateRender: false }, 0.9).to(b, { x: 0, duration: 0.8, ease: 'back.out(1.3)' }, 1.7)
-          .to(b, { scale: 1.05, duration: 0.22, yoyo: true, repeat: 1, transformOrigin: '100% 50%' }, 2.9).to({}, { duration: 1.4 });
+        at(2.4, () => b.classList.add('away')); at(2.95, () => b.classList.remove('away'));
+        tl.to({}, { duration: 1.2 });
       },
     },
     {
@@ -456,18 +465,16 @@ const SETS = {
     },
     {
       look: 'p-ah',
-      html: `<div class="card visits"><b>ED Visits</b>${map(VISITS, ([n, w, d], i) => `<div class="r${i ? '' : ' on'}"><span>${n}<small>${w}</small></span><small>${d}</small></div>`)}</div>`,
-      loop(k) { cycle(k, k.all('.r'), 1.2); k.tl.to({}, { duration: 0.1 }); },
+      html: `<div class="card visits"><b>ED Visits</b><u class="hl"></u>${map(VISITS, ([n, w, d]) => `<div class="r"><span>${n}<small>${w}</small></span><small>${d}</small></div>`)}</div>`,
+      loop(k) { const hl = k.one('.hl'); walk(k, 3, 1.4, (n) => move(hl, 0, `${n * 100}%`)); },
     },
     {
-      look: 'p-ah deep',
-      html: `<div class="card risk"><b>Rising Risk Population</b><svg viewBox="0 0 278 120">${map([12, 44, 76, 108], (y) => `<path class="grid" d="M0 ${y}H278"/>`)}<path class="cross" d="M0 0V108"/><path class="ln" d="${line(RISK.map((v, i) => [RX(i), RY(v)]))}"/>${map(RISK, (v, i) => `<circle cx="${RX(i)}" cy="${RY(v)}" r="4"/>`)}</svg><div class="tip"><i></i><span></span><b></b></div></div>`,
-      loop({ all, one, at, tl }) {
-        const c = all('circle'), x = one('.cross'), [m, v] = [one('.tip span'), one('.tip b')];
-        const show = (i) => { c.forEach((e, k) => e.classList.toggle('on', k === i)); x.style.translate = `${RX(i)}px 0`; m.textContent = i < 3 ? `2022-${10 + i}` : `2023-0${i - 2}`; v.textContent = RISK[i].toLocaleString('en-US'); };
-        const path = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 9, 7, 5, 3, 1, 0];
-        show(0); path.forEach((i, k) => at(0.6 + k * 0.34, () => show(i)));
-        tl.to({}, { duration: 0.8 });
+      look: 'p-ah teal',
+      html: `<div class="card risk"><b>Rising Risk Population</b><svg viewBox="0 0 278 120">${map([12, 44, 76, 108], (y) => `<path class="grid" d="M0 ${y}H278"/>`)}<path class="ln" d="${line(RISK.map((v, i) => [RX(i), RY(v)]))}"/>${map(RISK, (v, i) => `<circle cx="${RX(i)}" cy="${RY(v)}" r="4"/>`)}</svg><i class="cross"></i><i class="dot"></i><div class="tip"><i></i><span></span><b></b></div></div>`,
+      loop(k) {
+        const x = k.one('.cross'), d = k.one('.dot'), [m, v] = [k.one('.tip span'), k.one('.tip b')];
+        const show = (i) => { move(x, `${RX(i)}px`); move(d, `${RX(i)}px`, `${RY(RISK[i])}px`); m.textContent = i < 3 ? `2022-${10 + i}` : `2023-0${i - 2}`; v.textContent = RISK[i].toLocaleString('en-US'); };
+        show(0); walk(k, 12, 0.6, show);
       },
     },
   ],
@@ -481,8 +488,10 @@ class UiPieces extends HTMLElement {
       this.tiles = [...this.children].map((el, i) => {
         const tl = gsap.timeline({ repeat: -1, paused: true });
         const all = (s) => [...el.querySelectorAll(s)];
-        SETS[name][i].loop({ all, one: (s) => el.querySelector(s), at: (t, fn) => tl.call(fn, null, t), tl });
-        return { el, tl };
+        const anims = [];
+        const anim = (node, frames, s) => { const a = node.animate(frames, { duration: s * 1000, iterations: Infinity }); a.pause(); anims.push(a); return a; };
+        SETS[name][i].loop({ all, one: (s) => el.querySelector(s), at: (t, fn) => tl.call(fn, null, t), tl, anim });
+        return { el, tl, anims };
       });
       this.button = Object.assign(document.createElement('button'), { type: 'button', className: 'cover-play' });
       this.button.addEventListener('click', () => { this.wanted = !this.on; save(`pieces:${name}`, this.on ? 'play' : 'pause'); });
@@ -491,16 +500,22 @@ class UiPieces extends HTMLElement {
     const kept = saved(`pieces:${name}`);
     this.wanted = kept ? kept === 'play' : !calm;
     // Only what is on screen moves.
-    this.eye = new IntersectionObserver((list) => list.forEach((e) => { const t = this.tiles.find((x) => x.el === e.target); t.seen = e.isIntersecting; t.tl.paused(!this.on || !t.seen); }), { threshold: 0.2 });
+    this.eye = new IntersectionObserver((list) => list.forEach((e) => { const t = this.tiles.find((x) => x.el === e.target); t.seen = e.isIntersecting; this.sync(t); }), { threshold: 0.35 });
     this.tiles.forEach((t) => this.eye.observe(t.el));
   }
-  disconnectedCallback() { this.eye.disconnect(); this.tiles.forEach((t) => t.tl.pause()); }
+  disconnectedCallback() { this.eye.disconnect(); this.tiles.forEach((t) => { t.seen = false; this.sync(t); }); }
   set wanted(on) {
     this.on = on;
     this.button.innerHTML = on ? ICON.pause : ICON.play;
     this.button.title = on ? 'Pause' : 'Play';
     this.button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} component animations`);
-    this.tiles.forEach((t) => t.tl.paused(!on || !t.seen));
+    this.tiles.forEach((t) => this.sync(t));
+  }
+  sync(t) {
+    const go = !!(this.on && t.seen);
+    t.tl.paused(!go);
+    t.anims.forEach((a) => (go ? a.play() : a.pause()));
+    t.el.classList.toggle('playing', go);
   }
   get wanted() { return this.on; }
 }

@@ -59,6 +59,7 @@ dl.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 /* Device view: devices are drawn at real size, then scaled to the stage by case.js. */
 device-view { display: block; margin-top: 2rem; color: var(--soft); font-size: 0.8125rem; }
 .stage {
+  content-visibility: auto;
   position: relative;
   overflow: hidden;
   border-radius: 1rem;

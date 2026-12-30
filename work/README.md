@@ -66,7 +66,9 @@ Role, timeline and collaborators sit under the intro: `<dl class="facts">` with 
 
 ## Component tiles
 
-`<ui-pieces name="signal"></ui-pieces>` shows single components from a project, each looping in its own tile, some on color and some on gray. They live in `pieces.js` and `pieces.css`. The first tile of a set is a `strip(…)` of parts that drifts by; the rest are one component each: `{ look, html, loop({ all, one, at, tl }) }`. `look` is the project's font class plus a background, `at(seconds, fn)` changes a class, and CSS transitions do the rest. End a loop in the state it started in. Selectors start with `.piece` or the `.p-` class, so they never touch the devices or covers. Only tiles on screen run, one button pauses the set, and it starts paused for people who prefer reduced motion.
+`<ui-pieces name="signal"></ui-pieces>` shows single components from a project, each looping in its own tile, some on color and some on gray. They live in `pieces.js` and `pieces.css`. The first tile of a set is a `strip(…)` of parts that drifts by; the rest are one component each: `{ look, html, loop({ all, one, at, tl, anim }) }`. `look` is the project's font class plus a background, `at(seconds, fn)` changes a class, and CSS transitions do the rest. End a loop in the state it started in (`walk` steps there and back). Animate only `transform` and `opacity`, never sizes, shadows or whole backgrounds, and copy parts from the real designs. Selectors start with `.piece` or the `.p-` class, so they never touch the devices or covers. Only tiles on screen run, one button pauses the set, and it starts paused for people who prefer reduced motion.
+
+Device stages use `content-visibility: auto`, so the browser skips them off screen. Without it, the big scenes slow every other animation on the page.
 
 The Indigo map is a real Sentinel-2 image (tile 21KYB, 19 May 2019, from the open `sentinel-cogs` bucket on AWS). CHI, NDVI and NDWI come from its B05, B08, B04 and B11 bands, stretched across the five fields and colored with the scales from the original design. Keep the credit line under the map: "contains modified Copernicus Sentinel data, 2019".
 
