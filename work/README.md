@@ -1,6 +1,6 @@
 # Case studies
 
-One HTML file per company. `case.css` and `case.js` are shared. Every page is one centered column, set in Inter at one size. Weight and gray carry the hierarchy, so don't add new sizes.
+One HTML file per company. `case.css` and `case.js` are shared. Every page is one centered column (40rem of content plus 2rem side padding), set in Inter at one size. Weight and gray carry the hierarchy, so don't add new sizes.
 
 ## Add a feature
 
