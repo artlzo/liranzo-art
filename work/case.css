@@ -1,33 +1,4 @@
-/* Shared by every page in /work. Matches cv.html: one centered column, one font, one size. Weight sets the hierarchy. */
-@font-face { font-family: Inter; src: url("/work/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root { --ink: #1a1a1a; --soft: #666; --body: #4d4d4d; --stage: #f6f6f5; --line: rgb(0 0 0 / 0.08); }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  font-family: Inter, -apple-system, sans-serif;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  background: #fff;
-  color: var(--ink);
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-}
-main { max-width: 44rem; margin: 0 auto; padding: clamp(3rem, 7vw, 5rem) 2rem clamp(5rem, 10vw, 8rem); }
-
-/* Links: dotted at rest, solid on hover. */
-a {
-  color: var(--ink);
-  text-decoration: underline dotted #8a8a8a 1px;
-  text-underline-offset: 0.25em;
-  border-radius: 0.125rem;
-}
-a:hover { text-decoration: underline solid var(--ink) 1px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 0.1875rem; }
-
-main > nav { margin-bottom: 2rem; }
-
-h1 { font-size: inherit; font-weight: 700; letter-spacing: -0.011em; }
-h2 { font-size: inherit; font-weight: 600; letter-spacing: -0.011em; }
+/* Case studies. The base is in /site.css. */
 /* Screens inside the devices keep their own sizes. */
 :where(.screen, .window) h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.022em; line-height: 1.2; }
 :where(.screen, .window) h2 { font-size: 1rem; line-height: 1.375; }
@@ -165,16 +136,9 @@ before-after { display: block; margin-top: 1.25rem; color: var(--soft); font-siz
 .divider:focus-visible i { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* A soft fade between the CV and a case study. The two pages never overlap. */
-@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
-::view-transition-old(root) { animation: vt-out 0.12s linear both; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: vt-in 0.3s ease-out 0.1s both; mix-blend-mode: normal; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; } }
 device-view:not(:defined) { aspect-ratio: 3 / 2; border-radius: 1rem; background: var(--stage); }
 
 @media (max-width: 40rem) {
-  main { padding-inline: 1.25rem; }
-  body { font-size: 0.875rem; }
   .feature { margin-top: 6rem; }
   .facts { padding: 0.375rem 1rem; border-radius: 0.75rem; }
   dl.facts { grid-template-columns: 1fr; gap: 0; }

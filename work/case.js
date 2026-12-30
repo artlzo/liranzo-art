@@ -389,7 +389,7 @@ class BeforeAfter extends HTMLElement {
 }
 customElements.define('before-after', BeforeAfter);
 
-// The side list comes from the feature headings. The Work page calls this too,
+// Each feature can be linked to by its heading. The Work page calls this too,
 // when it opens a case study in place.
 export function contents(page) {
   for (const feature of page.querySelectorAll('.feature')) {
@@ -403,13 +403,13 @@ if (!document.querySelector('.index')) {
   const target = location.hash && document.getElementById(location.hash.slice(1));
   target && target.scrollIntoView();
 
-  const back = document.querySelector('nav a[href="/cv"]'), here = location.pathname, arrived = location.href;
-  const fromWork = !!history.state?.work;
-  if (fromWork) Object.assign(back, { href: '/work/', textContent: 'Back to Work' });
-  // Go back in history when that is where you came from, so the page keeps its scroll position.
-  back?.addEventListener('click', (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || location.href !== arrived) return;
-    if (!fromWork && !/^\/cv(\.html)?$/.test(document.referrer && new URL(document.referrer).pathname)) return;
+  // A top link to the page you came from goes back in history, so that page keeps its scroll position.
+  const here = location.pathname, arrived = location.href, clean = (path) => path.replace(/\.html$/, '');
+  const from = history.state?.from ?? (document.referrer.startsWith(location.origin) ? new URL(document.referrer).pathname : null);
+  document.querySelector('.sitebar').addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || location.href !== arrived || link.protocol !== location.protocol) return;
+    if (from === null || clean(link.pathname) !== clean(from)) return;
     e.preventDefault();
     history.back();
   });

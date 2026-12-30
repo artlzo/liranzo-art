@@ -1,6 +1,6 @@
 # Case studies
 
-One HTML file per company. `case.css` and `case.js` are shared. Every page is one centered column (40rem of content plus 2rem side padding), set in Inter at one size. Weight and gray carry the hierarchy, so don't add new sizes.
+One HTML file per company. `/site.css` holds the base for the whole site: column, type, links and the `.sitebar` top row that every page starts with. `case.css` and `case.js` add the case study parts. Every page is one centered column (40rem of content plus 2rem side padding), set in Inter at one size. Weight and gray carry the hierarchy, so don't add new sizes.
 
 ## Add a feature
 
@@ -57,7 +57,7 @@ Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `re
 
 `work.js` opens a case study in place. It loads the page early, lays its cover over the tile, and GSAP moves it to its spot, then brings in the text and the devices. Going back does the reverse. Every case study still works at its own address.
 
-To add one: draw the cover in `covers.js`, put `<work-cover>` first in the page's `<article>`, and add a tile to `index.html`.
+To add one: draw the cover in `covers.js`, put `<work-cover>` first in the page's `<article>`, and add a tile to `index.html`. The home page shows three of the same tiles.
 
 ## Summary card
 

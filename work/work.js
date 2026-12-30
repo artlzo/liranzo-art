@@ -6,7 +6,7 @@ CustomEase.create('travel', '0.5, 0, 0.1, 1');
 
 const index = document.querySelector('.index');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const home = { title: document.title, path: '/work/' };
+const home = { title: document.title, path: location.pathname };
 // Keyboard users get focus back on the tile they opened; nobody else needs the outline.
 let keys = false;
 addEventListener('keydown', () => { keys = true; });
@@ -71,8 +71,6 @@ async function open(link, push) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const page = document.adoptNode(doc.querySelector('main'));
   const styles = [...doc.querySelectorAll('link[data-scene]')].map((l) => l.getAttribute('href'));
-  const back = page.querySelector('nav a');
-  Object.assign(back, { href: home.path, textContent: 'Back to Work' });
   page.classList.add('view');
   contents(page);
   const features = [...page.querySelectorAll('.feature')];
@@ -85,7 +83,7 @@ async function open(link, push) {
   const rect = spot.getBoundingClientRect();
   pin(index, resting);
   document.body.append(page);
-  if (push) history.pushState({ work: true }, '', link.pathname);
+  if (push) history.pushState({ from: home.path }, '', link.pathname);
   document.title = doc.title;
   scrollTo(0, 0);
   // Pick up the cover's loop exactly where the tile was.
