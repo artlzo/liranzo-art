@@ -18,7 +18,7 @@
 </head>
 <body>
   <main>
-    <nav class="sitebar"><a href="/">Arturo Liranzo</a><a href="/work/" aria-current="true">Work</a><a href="/cv">CV</a><a href="mailto:arturolzo@gmail.com">Email</a></nav>
+    <nav class="back-row"><a class="back" href="/work/">Back</a></nav>
     <article>
       <work-cover name="acclivity"></work-cover>
       <h1>Acclivity Health</h1>
@@ -33,14 +33,13 @@
       <section class="feature">
         <h2>Building blocks</h2>
         <p>The same small parts carry the extension and the dashboard, so a number reads the same in both.</p>
-        <ui-pieces name="acclivity" n="0"></ui-pieces>
+        <ui-pieces name="acclivity"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Patient matched</h2>
         <p>Open a chart, and the extension finds the same patient in Acclivity. One click opens their history.</p>
         <device-view desktop="acclivity/match"></device-view>
-        <ui-pieces name="acclivity" n="1"></ui-pieces>
       </section>
 
       <section class="feature">
@@ -48,7 +47,6 @@
         <p>Emergency and inpatient visits in one short list. Avoidable visits and readmissions are named, so the care team knows what to ask about.</p>
         <device-view desktop="acclivity/visits"></device-view>
         <before-after before="acclivity/historyBefore" after="acclivity/historyAfter">The older appointment report, and the new side panel.</before-after>
-        <ui-pieces name="acclivity" n="3"></ui-pieces>
       </section>
 
       <section class="feature">
@@ -56,14 +54,12 @@
         <p>How the at-risk population and its hospital use change month by month.</p>
         <device-view desktop="acclivity/risk"></device-view>
         <before-after before="acclivity/reportBefore" after="acclivity/risk">The older platform’s reports, and the new dashboard.</before-after>
-        <ui-pieces name="acclivity" n="4"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Drilldown</h2>
         <p>From a number to the people behind it, with dates and costs.</p>
         <device-view desktop="acclivity/drilldown"></device-view>
-        <ui-pieces name="acclivity" n="2"></ui-pieces>
       </section>
     </article>
   </main>

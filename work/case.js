@@ -403,13 +403,13 @@ if (!document.querySelector('.index')) {
   const target = location.hash && document.getElementById(location.hash.slice(1));
   target && target.scrollIntoView();
 
-  // A top link to the page you came from goes back in history, so that page keeps its scroll position.
+  // The link back goes to the page you came from, the CV or Work. It goes back in history, so that page keeps its scroll position.
   const here = location.pathname, arrived = location.href, clean = (path) => path.replace(/\.html$/, '');
   const from = history.state?.from ?? (document.referrer.startsWith(location.origin) ? new URL(document.referrer).pathname : null);
-  document.querySelector('.sitebar').addEventListener('click', (e) => {
+  document.querySelector('.back').addEventListener('click', (e) => {
     const link = e.target.closest('a');
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || location.href !== arrived || link.protocol !== location.protocol) return;
-    if (from === null || clean(link.pathname) !== clean(from)) return;
+    if (from === null || !['/cv', '/work/', '/work/index'].includes(clean(from))) return;
     e.preventDefault();
     history.back();
   });

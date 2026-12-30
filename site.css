@@ -1,4 +1,4 @@
-/* Shared by every page: one centered column (40rem of content), one font, one size. Weight and gray set the hierarchy. */
+/* Shared by every page: one centered column (40rem of content), one font. Titles are larger and heavier, the rest is weight and gray. */
 @font-face { font-family: Inter; src: url("/work/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root { --ink: #1a1a1a; --soft: #666; --body: #4d4d4d; --stage: #f6f6f5; --line: rgb(0 0 0 / 0.08); }
@@ -12,7 +12,7 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
-main { max-width: 44rem; margin: 0 auto; padding: 3rem 2rem 8rem; }
+main { max-width: 44rem; margin: 0 auto; padding: 6rem 2rem 8rem; }
 
 /* Links: dotted at rest, solid on hover. */
 a {
@@ -24,31 +24,25 @@ a {
 a:hover { text-decoration: underline solid var(--ink) 1px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 0.1875rem; }
 
-/* The same top row on every page. */
-.sitebar { display: flex; gap: 1.25rem; margin-bottom: 4rem; view-transition-name: sitebar; }
-.sitebar a { color: var(--soft); text-decoration: none; }
-.sitebar a:first-child { margin-right: auto; font-weight: 600; letter-spacing: -0.011em; }
-.sitebar a:first-child, .sitebar a[aria-current], .sitebar a:hover { color: var(--ink); }
-.sitebar a[aria-current] { font-weight: 500; }
-
-/* A page opens with its title and one gray line. */
+/* A page opens with its title, one gray line and a row of links. */
 .lede { margin-bottom: 4rem; }
-.lede p { max-width: 36rem; color: var(--soft); text-wrap: pretty; }
+.lede p { max-width: 28rem; margin-top: 0.5rem; color: var(--soft); text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
 
-h1 { font-size: inherit; font-weight: 700; letter-spacing: -0.011em; }
-h2 { font-size: inherit; font-weight: 600; letter-spacing: -0.011em; }
+h1 { font-size: 1.75rem; font-weight: 650; letter-spacing: -0.022em; line-height: 1.2; }
+h2, h3 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.014em; line-height: 1.375; }
 
-/* A soft fade between pages. The top row stays put. */
+/* A soft fade between pages. */
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 ::view-transition-old(root) { animation: vt-out 0.12s linear both; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: vt-in 0.3s ease-out 0.1s both; mix-blend-mode: normal; }
-::view-transition-group(sitebar), ::view-transition-old(sitebar), ::view-transition-new(sitebar) { animation: none; }
-::view-transition-old(sitebar) { display: none; }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 
 @media (max-width: 40rem) {
-  main { padding: 2rem 1.25rem 6rem; }
+  main { padding: 4rem 1.25rem 6rem; }
   body { font-size: 0.875rem; }
-  .sitebar, .lede { margin-bottom: 3rem; }
+  h1 { font-size: 1.5rem; }
+  h2, h3 { font-size: 1rem; }
+  .lede { margin-bottom: 3.5rem; }
 }

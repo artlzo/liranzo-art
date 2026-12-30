@@ -1,18 +1,18 @@
 /* Component tiles. Drawn at real size in px, like the devices. */
 
-ui-pieces { --out: cubic-bezier(0.22, 1, 0.36, 1); --pop: cubic-bezier(0.34, 1.4, 0.64, 1); position: relative; display: block; margin-top: 2rem; user-select: none; -webkit-user-select: none; }
-device-view ~ ui-pieces { margin-top: 3rem; }
-ui-pieces:not(:defined) { min-height: 26rem; }
-.piece { position: relative; display: grid; place-items: center; height: 26rem; overflow: hidden; border-radius: 1rem; background: #f1f1ef; color: #1a1a1a; font: 400 14px/1.35 Inter, -apple-system, sans-serif; }
-.piece.strip { height: 16rem; }
+ui-pieces { --out: cubic-bezier(0.22, 1, 0.36, 1); --pop: cubic-bezier(0.34, 1.4, 0.64, 1); position: relative; display: grid; gap: 1.5rem; margin-top: 2rem; user-select: none; -webkit-user-select: none; }
+ui-pieces:not(:defined) { min-height: 60rem; }
+.piece { position: relative; display: grid; place-items: center; height: 21rem; overflow: hidden; border-radius: 1rem; background: #f1f1ef; color: #1a1a1a; font: 400 14px/1.35 Inter, -apple-system, sans-serif; }
+.piece.strip { height: 15rem; }
 .piece .board { display: grid; place-items: center; }
-.piece:not(.strip):not(.photo) .board { zoom: 1.3; }
+.piece:not(.strip):not(.photo) .board { zoom: 1.15; }
 .piece i, .piece em { font-style: normal; } .piece u { text-decoration: none; }
 .piece b { font-weight: 600; } .piece small { font-size: 12px; }
 .piece p { max-width: none; margin: 0; color: inherit; }
 .piece svg { display: block; overflow: visible; } .piece .ic { width: 20px; height: 20px; flex: none; }
 .piece .card { width: 300px; background: #fff; border-radius: 8px; box-shadow: 0 1px 2px rgb(20 20 30 / 0.06), 0 12px 28px -14px rgb(20 20 30 / 0.22); }
-ui-pieces:has(.photo) > .cover-play { top: 0.75rem; bottom: auto; }
+/* One button for the whole set, in the corner of the first tile. */
+ui-pieces > .cover-play { top: 12.25rem; bottom: auto; }
 
 .piece.strip .board { place-items: start; align-content: center; gap: 18px; width: 100%; height: 100%; overflow: hidden; }
 .piece .drift { display: flex; width: max-content; will-change: transform; }
@@ -192,7 +192,9 @@ ui-pieces:has(.photo) > .cover-play { top: 0.75rem; bottom: auto; }
 
 @media (max-width: 40rem) {
   .piece:not(.strip):not(.photo) .board { zoom: 1; }
-  .piece { height: 19rem; border-radius: 0.75rem; }
+  ui-pieces { gap: 1.25rem; }
+  ui-pieces > .cover-play { top: 10.25rem; }
+  .piece { height: 17rem; border-radius: 0.75rem; }
   .piece.strip { height: 13rem; }
 }
 @media (max-width: 21.5rem) { .piece:not(.strip):not(.photo) .board { zoom: 0.86; } }

@@ -22,7 +22,7 @@
 </head>
 <body>
   <main>
-    <nav class="sitebar"><a href="/">Arturo Liranzo</a><a href="/work/" aria-current="true">Work</a><a href="/cv">CV</a><a href="mailto:arturolzo@gmail.com">Email</a></nav>
+    <nav class="back-row"><a class="back" href="/work/">Back</a></nav>
     <article>
       <work-cover name="dept"></work-cover>
       <h1>DEPT</h1>
@@ -42,69 +42,61 @@
       <section class="feature">
         <h2>Indigo Ag: building blocks</h2>
         <p>Color scales, map layers, and status flags shared by the grower report and the loan tool.</p>
-        <ui-pieces name="indigo" n="0"></ui-pieces>
+        <ui-pieces name="indigo"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Indigo Ag: field monitoring</h2>
         <p>Farmers in Brazil see each field, how much water it holds, and how healthy it is.</p>
         <device-view desktop="indigo/fields">Map: contains modified Copernicus Sentinel data, 2019.</device-view>
-        <ui-pieces name="indigo" n="1"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Indigo Ag: growth stage</h2>
         <p>Where the season stands on the farm, next to the state and other growers.</p>
         <device-view desktop="indigo/growthStage"></device-view>
-        <ui-pieces name="indigo" n="2"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Indigo Ag: Crop Health Score</h2>
         <p>This season’s crop compared with the 10 year trend.</p>
         <device-view desktop="indigo/health"></device-view>
-        <ui-pieces name="indigo" n="4"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Indigo Ag: loan review</h2>
         <p>One place for the finance, credit, and legal teams to move a loan forward. It replaced spreadsheets and reached 90% adoption at launch.</p>
         <device-view desktop="indigo/loans"></device-view>
-        <ui-pieces name="indigo" n="3"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>PathCheck: building blocks</h2>
         <p>Large, clear controls that health departments could reuse under their own name.</p>
-        <ui-pieces name="pathcheck" n="0"></ui-pieces>
+        <ui-pieces name="pathcheck"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>PathCheck: daily check-in</h2>
         <p>A contact tracing app that asks how you feel and tells you what to do next. It launched in five places, including Minnesota and Puerto Rico.</p>
         <device-view mobile="pathcheck/checkin"></device-view>
-        <ui-pieces name="pathcheck" n="2"></ui-pieces>
-        <ui-pieces name="pathcheck" n="3"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>PathCheck: places</h2>
         <p>Subscribe to updates from your school, employer, or health department.</p>
         <device-view mobile="pathcheck/places"></device-view>
-        <ui-pieces name="pathcheck" n="4"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>PathCheck: find a test</h2>
         <p>Look up nearby test centers, then call or get directions.</p>
         <device-view mobile="pathcheck/tests"></device-view>
-        <ui-pieces name="pathcheck" n="1"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>ezCater: building blocks</h2>
         <p>One badge tells you where an item is used. The rest of the editor builds on it.</p>
-        <ui-pieces name="ezcater" n="0"></ui-pieces>
+        <ui-pieces name="ezcater"></ui-pieces>
       </section>
 
       <section class="feature">
@@ -112,22 +104,18 @@
         <p>One source of truth for every item a caterer sells. Filter by location to see where each item is used.</p>
         <device-view desktop="ezcater/catalog"></device-view>
         <before-after before="ezcater/storeBefore" after="ezcater/catalog">The older store admin, and the new catalog.</before-after>
-        <ui-pieces name="ezcater" n="1"></ui-pieces>
-        <ui-pieces name="ezcater" n="3"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>ezCater: compare menus</h2>
         <p>Put a location’s menu next to the main catalog and fix what doesn’t match.</p>
         <device-view desktop="ezcater/compare"></device-view>
-        <ui-pieces name="ezcater" n="4"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>ezCater: bulk edit</h2>
         <p>Change prices, sizes, and servings for a whole category at once.</p>
         <device-view desktop="ezcater/prices"></device-view>
-        <ui-pieces name="ezcater" n="2"></ui-pieces>
       </section>
     </article>
   </main>

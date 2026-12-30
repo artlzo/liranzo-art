@@ -10,137 +10,177 @@
 <script type="speculationrules">{ "prerender": [{ "where": { "href_matches": "/work/*" }, "eagerness": "moderate" }] }</script>
 <link rel="stylesheet" href="/site.css">
 <style>
-  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1rem; }
-  .paper { display: none; }
+  :root { --mark: 3rem; --gutter: 1.25rem; }
+  .site a { color: inherit; text-decoration-color: transparent; }
+  .site a:hover { color: var(--ink); text-decoration-color: currentColor; }
   section + section { margin-top: 5rem; }
-  h2 { font-weight: 400; color: var(--soft); margin-bottom: 1.75rem; }
-  h3 { font-size: inherit; font-weight: 600; letter-spacing: -0.011em; }
-  h3 a { text-decoration-color: transparent; }
-  h3 span { font-weight: 400; letter-spacing: 0; color: var(--soft); }
+  h2 { font-size: inherit; font-weight: 400; letter-spacing: 0; color: var(--soft); margin-bottom: 1.75rem; }
   ol, ul { list-style: none; }
-  .jobs > li { position: relative; padding-right: 4.5rem; break-inside: avoid; }
-  .jobs > li + li { margin-top: 3rem; }
-  .role { color: var(--soft); font-variant-numeric: tabular-nums; }
-  .did { color: var(--body); text-wrap: pretty; }
-  .role + .did { margin-top: 0.75rem; }
-  .did + .did { margin-top: 0.25rem; }
-  .case { margin-top: 0.75rem; }
-  .mark { position: absolute; right: 0; top: 0.125rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 23%; background: var(--stage); box-shadow: 0 0 0 1px var(--line); color: var(--soft); font-weight: 600; }
-  .stack { display: flex; gap: 1.25rem; }
+  .jobs > li {
+    display: grid;
+    grid-template-columns: var(--mark) 1fr auto;
+    column-gap: var(--gutter);
+    align-items: baseline;
+    break-inside: avoid;
+  }
+  .jobs > li + li { margin-top: 3.5rem; }
+  .jobs > li > * { grid-column: 2 / -1; }
+  .jobs h3 { grid-column: 2; }
+  .jobs .dates { grid-column: 3; color: var(--soft); font-variant-numeric: tabular-nums; }
+  .jobs .mark {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: var(--mark);
+    height: var(--mark);
+    margin-top: 0.1875rem;
+    border-radius: 23%;
+    background: var(--stage);
+    box-shadow: 0 0 0 1px var(--line);
+    color: var(--soft);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .site { color: var(--soft); margin-top: 0.125rem; }
+  .did { color: var(--body); margin-top: 0.625rem; text-wrap: pretty; }
+  .role + .did, .site + .did { margin-top: 1rem; }
+  .stack ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .stack.side ul { flex-direction: column; gap: 1.75rem; }
+
+  @media (max-width: 40rem) {
+    :root { --mark: 2.75rem; --gutter: 1rem; }
+    h2 { font-size: inherit; }
+    .jobs > li + li { margin-top: 3rem; }
+  }
   @media print {
+    :root { --mark: 2.75rem; }
     html { font-size: 8.75pt; }
     body { font-size: 1rem; line-height: 1.45; }
     main { max-width: none; padding: 0; }
     a { text-decoration: none; }
-    .sitebar, .lede, h2 { margin-bottom: 0.75rem; }
-    .sitebar a:not(:first-child), .web, .case, .lede h1 { display: none; }
-    .sitebar a:first-child { font-size: 1.5rem; }
-    .paper { display: inline; }
-    .links { margin-top: 0.25rem; }
-    section + section { margin-top: 1.5rem; }
-    .jobs > li + li { margin-top: 1.25rem; }
-    .role + .did, .did + .did { margin-top: 0.125rem; }
-    .mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .lede { margin-bottom: 1.5rem; }
+    .lede p, .links { margin-top: 0.25rem; }
+    .site { margin-top: 0; }
+    .links .web { display: none; }
+    .links a { font-size: 0; }
+    .links a::after { content: attr(data-print); font-size: 1rem; }
+    h2 { margin-bottom: 0.75rem; }
+    h3 { font-size: 1.125rem; }
+    .jobs > li + li { margin-top: 1rem; }
+    .stack.side ul { flex-flow: row wrap; gap: 0.75rem 3rem; }
+    .jobs .mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .did { margin-top: 0.125rem; }
+    .role + .did, .site + .did { margin-top: 0.25rem; }
+    .case { display: none; }
+    section + section { margin-top: 1.25rem; }
   }
 </style>
 </head>
 <body>
   <main>
-    <nav class="sitebar"><a href="/">Arturo Liranzo</a><a href="/work/">Work</a><a href="/cv" aria-current="page">CV</a><a href="mailto:arturolzo@gmail.com">Email</a></nav>
     <header class="lede">
-      <h1>CV</h1>
+      <h1>Arturo Liranzo</h1>
       <p>Product designer in finance and health.</p>
       <div class="links">
-        <a class="paper" href="mailto:arturolzo@gmail.com">arturolzo@gmail.com</a>
-        <a class="web" href="https://www.linkedin.com/in/arturo-liranzo-08b07868/">LinkedIn</a>
-        <a class="paper" href="https://www.linkedin.com/in/arturo-liranzo-08b07868/">linkedin.com/in/arturo-liranzo-08b07868</a>
+        <a class="web" href="/">Home</a>
+        <a class="web" href="/work/">Work</a>
+        <a href="mailto:arturolzo@gmail.com" data-print="arturolzo@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/arturo-liranzo-08b07868/" data-print="linkedin.com/in/arturo-liranzo-08b07868">LinkedIn</a>
         <a class="web" href="/resume.md">resume.md</a>
       </div>
     </header>
-    <section>
-      <h2>Work experience</h2>
-      <ol class="jobs">
-        <li>
-          <img class="mark" src="/logos/emoney.png" alt="" width="44" height="44">
-          <h3><a href="https://emoneyadvisor.com/">eMoney</a></h3>
-          <p class="role">Advisory Product Designer, now</p>
-          <p class="did">Designing lead capture, client onboarding, and financial assessments.</p>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">A</span>
-          <h3><a href="https://www.acclivityhealth.com/">Acclivity Health</a></h3>
-          <p class="role">UX Designer, 2023–2024</p>
-          <p class="did">Sole designer, from research to implementation.</p>
-          <p class="case"><a href="/work/acclivity" aria-label="Acclivity Health case study">Case study</a></p>
-        </li>
-        <li>
-          <img class="mark" src="/logos/signal-advisors.png" alt="" width="44" height="44">
-          <h3><a href="https://www.signaladvisors.com/">Signal Advisors</a></h3>
-          <p class="role">Senior Product Designer, 2022–2023</p>
-          <p class="did">Led design of all wealth products, from idea to market.</p>
-          <p class="case"><a href="/work/signal-advisors" aria-label="Signal Advisors case study">Case study</a></p>
-        </li>
-        <li>
-          <img class="mark" src="/logos/dept.png" alt="" width="44" height="44">
-          <h3><a href="https://www.deptagency.com/">DEPT</a><span>, formerly Rocket Insights</span></h3>
-          <p class="role">Senior Product Designer, 2019–2022</p>
-          <p class="did">Led product design for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</p>
-          <p class="did">Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</p>
-          <p class="case"><a href="/work/dept" aria-label="DEPT case study">Case study</a></p>
-        </li>
-        <li>
-          <img class="mark" src="/logos/patientslikeme.png" alt="" width="44" height="44">
-          <h3><a href="https://www.patientslikeme.com/">PatientsLikeMe</a></h3>
-          <p class="role">Senior Interface Designer, 2017–2019</p>
-          <p class="did">Designed the iOS and Android apps and their design systems.</p>
-          <p class="did">Ran design workshops and helped move the team to Figma.</p>
-          <p class="case"><a href="/work/patientslikeme" aria-label="PatientsLikeMe case study">Case study</a></p>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">B</span>
-          <h3>Blossom Creative</h3>
-          <p class="role">Lead Digital Designer, 2016–2017</p>
-          <p class="did">Led design of interfaces, e-commerce sites, and branding. Mentored interns.</p>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">C</span>
-          <h3>CV Family Corporation</h3>
-          <p class="role">Graphic/UI Designer, 2014–2016</p>
-          <p class="did">Helped design identities, packaging, and campaigns for automotive brands. Prototyped the first version of a mobile app.</p>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">S</span>
-          <h3>Shift Digital Media</h3>
-          <p class="role">Digital Designer, 2013–2014</p>
-          <p class="did">Designed websites and visual identities.</p>
-        </li>
-      </ol>
-    </section>
-    <section>
-      <h2>More work</h2>
-      <ul class="jobs">
-        <li>
-          <h3><a href="https://artlzo.github.io/ritmo/">Ritmo</a></h3>
-          <p class="role">Side project</p>
-          <p class="did">The fastest way to write drum notation.</p>
-          <p class="case"><a href="/work/ritmo" aria-label="Ritmo case study">Case study</a></p>
-        </li>
-        <li>
-          <h3>Northland Church</h3>
-          <p class="role">Website and iOS app</p>
-          <p class="case"><a href="/work/northland" aria-label="Northland Church case study">Case study</a></p>
-        </li>
-        <li>
-          <h3>Filutowski Eye Institute</h3>
-          <p class="role">Website</p>
-          <p class="case"><a href="/work/filutowski" aria-label="Filutowski Eye Institute case study">Case study</a></p>
-        </li>
-      </ul>
-    </section>
-    <section>
-      <h2>Stack</h2>
-      <p class="stack"><a href="https://claude.com/product/claude-code">Claude Code</a><a href="https://paper.design/">Paper</a><a href="https://www.figma.com/">Figma</a></p>
-    </section>
+    <div>
+      <section>
+        <h2>Work experience</h2>
+        <ol class="jobs">
+          <li>
+            <img class="mark" src="/logos/emoney.png" alt="" width="52" height="52">
+            <h3>eMoney</h3>
+            <p class="dates">Now</p>
+            <p class="role">Advisory Product Designer</p>
+            <p class="site"><a href="https://emoneyadvisor.com/">emoneyadvisor.com</a></p>
+            <p class="did">Designing lead capture, client onboarding, and financial assessments.</p>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true">A</span>
+            <h3>Acclivity Health</h3>
+            <p class="dates">2023–2024</p>
+            <p class="role">UX Designer</p>
+            <p class="site"><a href="https://www.acclivityhealth.com/">acclivityhealth.com</a></p>
+            <p class="did">Sole designer, from research to implementation.</p>
+            <p class="did case"><a href="/work/acclivity" aria-label="Acclivity Health case study">Case study</a></p>
+          </li>
+          <li>
+            <img class="mark" src="/logos/signal-advisors.png" alt="" width="52" height="52">
+            <h3>Signal Advisors</h3>
+            <p class="dates">2022–2023</p>
+            <p class="role">Senior Product Designer</p>
+            <p class="site"><a href="https://www.signaladvisors.com/">signaladvisors.com</a></p>
+            <p class="did">Led design of all wealth products, from idea to market.</p>
+            <p class="did case"><a href="/work/signal-advisors" aria-label="Signal Advisors case study">Case study</a></p>
+          </li>
+          <li>
+            <img class="mark" src="/logos/dept.png" alt="" width="52" height="52">
+            <h3>DEPT</h3>
+            <p class="dates">2019–2022</p>
+            <p class="role">Senior Product Designer</p>
+            <p class="site"><a href="https://www.deptagency.com/">deptagency.com</a>, formerly Rocket Insights</p>
+            <p class="did">Led product design for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</p>
+            <p class="did">Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</p>
+            <p class="did case"><a href="/work/dept" aria-label="DEPT case study">Case study</a></p>
+          </li>
+          <li>
+            <img class="mark" src="/logos/patientslikeme.png" alt="" width="52" height="52">
+            <h3>PatientsLikeMe</h3>
+            <p class="dates">2017–2019</p>
+            <p class="role">Senior Interface Designer</p>
+            <p class="site"><a href="https://www.patientslikeme.com/">patientslikeme.com</a></p>
+            <p class="did">Designed the iOS and Android apps and their design systems.</p>
+            <p class="did">Ran design workshops and helped move the team to Figma.</p>
+            <p class="did case"><a href="/work/patientslikeme" aria-label="PatientsLikeMe case study">Case study</a></p>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true">B</span>
+            <h3>Blossom Creative</h3>
+            <p class="dates">2016–2017</p>
+            <p class="role">Lead Digital Designer</p>
+            <p class="did">Led design of interfaces, e-commerce sites, and branding. Mentored interns.</p>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true">C</span>
+            <h3>CV Family Corporation</h3>
+            <p class="dates">2014–2016</p>
+            <p class="role">Graphic/UI Designer</p>
+            <p class="did">Helped design identities, packaging, and campaigns for automotive brands. Prototyped the first version of a mobile app.</p>
+          </li>
+          <li>
+            <span class="mark" aria-hidden="true">S</span>
+            <h3>Shift Digital Media</h3>
+            <p class="dates">2013–2014</p>
+            <p class="role">Digital Designer</p>
+            <p class="did">Designed websites and visual identities.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="stack side">
+        <h2>More work</h2>
+        <ul>
+          <li><h3>Ritmo</h3><p class="did">A <a href="https://artlzo.github.io/ritmo/">side project</a>. The fastest way to write drum notation.</p><p class="did case"><a href="/work/ritmo" aria-label="Ritmo case study">Case study</a></p></li>
+          <li><h3>Northland Church</h3><p class="did">Website and iOS app.</p><p class="did case"><a href="/work/northland" aria-label="Northland Church case study">Case study</a></p></li>
+          <li><h3>Filutowski Eye Institute</h3><p class="did">Website.</p><p class="did case"><a href="/work/filutowski" aria-label="Filutowski Eye Institute case study">Case study</a></p></li>
+        </ul>
+      </section>
+      <section class="stack">
+        <h2>Stack</h2>
+        <ul>
+          <li><a href="https://claude.com/product/claude-code">Claude Code</a></li>
+          <li><a href="https://paper.design/">Paper</a></li>
+          <li><a href="https://www.figma.com/">Figma</a></li>
+        </ul>
+      </section>
+    </div>
   </main>
 </body>
 </html>

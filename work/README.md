@@ -1,6 +1,6 @@
 # Case studies
 
-One HTML file per company. `/site.css` holds the base for the whole site: column, type, links and the `.sitebar` top row that every page starts with. `case.css` and `case.js` add the case study parts. Every page is one centered column (40rem of content plus 2rem side padding), set in Inter at one size. Weight and gray carry the hierarchy, so don't add new sizes.
+One HTML file per company. `/site.css` holds the base for the whole site: column, type, links and titles. `case.css` and `case.js` add the case study parts. Every page is one centered column (40rem of content plus 2rem side padding), set in Inter. There are three sizes: page title, section title and text. Weight and gray do the rest, so don't add new sizes.
 
 ## Add a feature
 
@@ -57,7 +57,7 @@ Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `re
 
 `work.js` opens a case study in place. It loads the page early, lays its cover over the tile, and GSAP moves it to its spot, then brings in the text and the devices. Going back does the reverse. Every case study still works at its own address.
 
-To add one: draw the cover in `covers.js`, put `<work-cover>` first in the page's `<article>`, and add a tile to `index.html`. The home page shows three of the same tiles.
+To add one: draw the cover in `covers.js`, put `<work-cover>` first in the page's `<article>`, and add a tile to `index.html`.
 
 ## Summary card
 
@@ -65,7 +65,7 @@ Role, timeline and collaborators sit under the intro: `<dl class="facts">` with 
 
 ## Component tiles
 
-`<ui-pieces name="signal" n="2"></ui-pieces>` shows one component from a project (`n` counts from 0), looping in its own tile, some on color and some on gray. Tile 0 opens the page under "Building blocks". The others sit under the device they belong to. They live in `pieces.js` and `pieces.css`. The first tile of a set is a `strip(…)` of parts that drifts by; the rest are one component each: `{ look, html, loop({ all, one, at, tl, anim }) }`. `look` is the project's font class plus a background, `at(seconds, fn)` changes a class, and CSS transitions do the rest. End a loop in the state it started in (`walk` steps there and back). Animate only `transform` and `opacity`, never sizes, shadows or whole backgrounds, and copy parts from the real designs. Selectors start with `.piece` or the `.p-` class, so they never touch the devices or covers. Only tiles on screen run, each tile's button pauses the whole set, and it starts paused for people who prefer reduced motion.
+`<ui-pieces name="signal"></ui-pieces>` shows the single components a project is made of, one per row, each looping in its own tile, some on color and some on gray. They sit together near the top of the page under "Building blocks", with one pause button. They live in `pieces.js` and `pieces.css`. The first tile of a set is a `strip(…)` of parts that drifts by; the rest are one component each: `{ look, html, loop({ all, one, at, tl, anim }) }`. `look` is the project's font class plus a background, `at(seconds, fn)` changes a class, and CSS transitions do the rest. End a loop in the state it started in (`walk` steps there and back). Animate only `transform` and `opacity`, never sizes, shadows or whole backgrounds, and copy parts from the real designs. Selectors start with `.piece` or the `.p-` class, so they never touch the devices or covers. Only tiles on screen run, each tile's button pauses the whole set, and it starts paused for people who prefer reduced motion.
 
 Device stages use `content-visibility: auto`, so the browser skips them off screen. Without it, the big scenes slow every other animation on the page.
 

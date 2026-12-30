@@ -18,7 +18,7 @@
 </head>
 <body>
   <main>
-    <nav class="sitebar"><a href="/">Arturo Liranzo</a><a href="/work/" aria-current="true">Work</a><a href="/cv">CV</a><a href="mailto:arturolzo@gmail.com">Email</a></nav>
+    <nav class="back-row"><a class="back" href="/work/">Back</a></nav>
     <article>
       <work-cover name="patientslikeme"></work-cover>
       <h1>PatientsLikeMe</h1>
@@ -33,35 +33,31 @@
       <section class="feature">
         <h2>Design system</h2>
         <p>One set of parts for iOS and Android: tabs, toggles, check-ins, reactions, and messages.</p>
-        <ui-pieces name="patientslikeme" n="0"></ui-pieces>
+        <ui-pieces name="patientslikeme"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Community</h2>
         <p>A feed where people share how they are doing and support each other.</p>
         <device-view mobile="patientslikeme/community"></device-view>
-        <ui-pieces name="patientslikeme" n="1"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>DailyMe</h2>
         <p>A simple way to track how you feel each day. Your answer shows up in the feed, so others can react.</p>
         <device-view mobile="patientslikeme/dailyme"></device-view>
-        <ui-pieces name="patientslikeme" n="2"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Messages</h2>
         <p>One of the most requested features. Conversations carry over between web and mobile.</p>
         <device-view mobile="patientslikeme/messages"></device-view>
-        <ui-pieces name="patientslikeme" n="4"></ui-pieces>
       </section>
 
       <section class="feature">
         <h2>Onboarding</h2>
         <p>Small tasks in the feed teach the app one step at a time. Task completion went up 50%.</p>
         <device-view mobile="patientslikeme/onboarding"></device-view>
-        <ui-pieces name="patientslikeme" n="3"></ui-pieces>
       </section>
     </article>
   </main>

@@ -482,7 +482,7 @@ const SETS = {
 
 class UiPieces extends HTMLElement {
   connectedCallback() {
-    const name = this.getAttribute('name'), set = [SETS[name][this.getAttribute('n')]];
+    const name = this.getAttribute('name'), set = SETS[name];
     if (!this.tiles) {
       this.innerHTML = map(set, (p) => `<div class="piece ${p.look}" aria-hidden="true"><div class="board">${p.html}</div></div>`);
       this.tiles = [...this.children].map((el, i) => {
@@ -494,7 +494,7 @@ class UiPieces extends HTMLElement {
         return { el, tl, anims };
       });
       this.button = Object.assign(document.createElement('button'), { type: 'button', className: 'cover-play' });
-      this.button.addEventListener('click', () => { const on = !this.on; save(`pieces:${name}`, on ? 'play' : 'pause'); document.querySelectorAll(`ui-pieces[name="${name}"]`).forEach((p) => { p.wanted = on; }); });
+      this.button.addEventListener('click', () => { this.wanted = !this.on; save(`pieces:${name}`, this.on ? 'play' : 'pause'); });
       this.append(this.button);
     }
     const kept = saved(`pieces:${name}`);
