@@ -50,6 +50,8 @@ Copy `signal-advisors.html`, change the text, and link it from `cv.html` and `re
 
 To add one: draw the cover in `covers.js`, put `<work-cover>` first in the page's `<article>`, and add a tile to `index.html`.
 
+The Indigo map is a real Sentinel-2 image (tile 21KYB, 19 May 2019, from the open `sentinel-cogs` bucket on AWS). CHI, NDVI and NDWI come from its B05, B08, B04 and B11 bands, stretched across the five fields and colored with the scales from the original design. Keep the credit line under the map: "contains modified Copernicus Sentinel data, 2019".
+
 GSAP 3.15 is in `vendor/`, under its standard no charge license (gsap.com/standard-license).
 
 Fonts are Figtree, Nunito Sans, Lato, Hanken Grotesk, Roboto Condensed and IBM Plex Sans, under the SIL Open Font License (see `fonts/`).

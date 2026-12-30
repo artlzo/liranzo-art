@@ -19,10 +19,10 @@ const ring = SLEEVES.map(([, , pc, color]) => {
 const MOOD = [['#2fb996', 'M7 13.5a5 4.5 0 0 0 10 0z', 1], ['#86dccb', 'M7.5 14a5 4 0 0 0 9 0'], ['#fbd22f', 'M8 15.5h8'], ['#f39a9a', 'M8 16.5a5 4 0 0 1 8 0'], ['#e4474c', 'M7 17.5a5 4.5 0 0 1 10 0z', 1]];
 const face = ([color, mouth, full]) => svg('24 24', `<circle cx="12" cy="12" r="11" fill="${color}" stroke="#222" stroke-width="1.1"/><path d="${mouth}" fill="${full ? '#222' : 'none'}" stroke="#222" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 8.5V10M15.5 8.5V10" stroke="#222" stroke-width="1.7" stroke-linecap="round"/>`);
 
-// DEPT: Indigo Ag's field map.
-const FIELDS = ['M236 244 372 292 338 384 200 332z', 'M414 150c22-10 40-4 58 14 18 12 40 6 62 8l-14-24 14-30 68 26-32 104-164-62z', 'M420 268c18-8 34-12 58-14l74 26-24 74-106-42c-2-20-8-30-2-44z'];
+// DEPT: Indigo Ag's field map, on the same satellite image as the case study.
+const FIELDS = ['M245 182 256 183 276 192 291 199 294.5 206 293 218 278 255 273 281 270 288 254 276 241 269 233 263 226 260.5 219 260 197 259 196 247 209 231 222 212 235 194z', 'M301 210 312 211 317 218 322 225 330 226 336 228 339 234 338.5 248 336.5 259 330 274 319 266 305 259 286 257 288 250 296 229 298 214z', 'M418 52 463 46.5 471 63 482 145 464 147 454 157 445 165 427 169 406 170z', 'M286 88 291 92 293 98 291.5 128 295 136 303 143 268 173 255 159 242 154 245 143 255 124 269 108 283 97z', 'M374 55.5 416 52 404.5 164 343.5 113z'];
 const LAYERS = [['Satellite', '<path d="m9.5 9.5 5 5M8 4l4 4-4 4-4-4zM16 12l4 4-4 4-4-4z"/>'], ['CHI', '<path d="M5 19C4 9 10 4 20 4c0 10-5 16-13 14M5 21c1-5 4-8 9-11"/>'], ['NDVI', '<path d="M2 13h4l3-8 4 14 3-9 2 3h4"/>']];
-const pic = (n) => `<image href="/work/media/indigo-${n}.webp" width="800" height="430" preserveAspectRatio="none"/>`;
+const pic = (n, cls = '') => `<img class="${cls}" src="/work/media/indigo-${n}.webp" alt="" draggable="false">`;
 
 // Ritmo: one bar on the grid.
 const HITS = { HH: [0, 1, 2, 3, 4, 5, 6, 7], SN: [4], KK: [0, 3, 6] };
@@ -42,13 +42,19 @@ const COVERS = {
     },
   },
   dept: {
-    html: `<div class="land">${svg('800 430', `<defs><clipPath id="cover-fields">${FIELDS.map((d) => `<path d="${d}"/>`).join('')}</clipPath></defs>${pic('land')}<g clip-path="url(#cover-fields)"><g class="heat">${pic('heat1')}</g></g>${FIELDS.map((d) => `<path class="field" d="${d}"/>`).join('')}`)}</div><div class="layers">${LAYERS.map(([name, d], i) => `<span${i ? '' : ' class="on"'}>${svg('24 24', d, 'line')}${name}</span>`).join('')}</div>`,
+    html: `<div class="land">${pic('map')}${pic('chi', 'heat')}${pic('ndvi', 'heat')}${svg('620 334', FIELDS.map((d) => `<path class="field" d="${d}"/>`).join(''))}</div><div class="layers">${LAYERS.map(([name, d], i) => `<span${i ? '' : ' class="on"'}>${svg('24 24', d, 'line')}${name}</span>`).join('')}</div>`,
     loop(q, tl) {
-      const [sat, chi] = q('.layers span');
+      const tabs = q('.layers span'), [chi, ndvi] = q('.heat');
       const on = { backgroundColor: '#0d82bd', color: '#fff', duration: 0.25 }, off = { backgroundColor: '#fff', color: '#0e7fb8', duration: 0.25 };
-      gsap.set(q('.heat'), { opacity: 0 });
-      tl.to(sat, off, 1.2).to(chi, on, 1.2).to(q('.heat'), { opacity: 1, duration: 0.7 }, 1.25)
-        .to(chi, off, 4.2).to(sat, on, 4.2).to(q('.heat'), { opacity: 0, duration: 0.7 }, 4.25).to({}, { duration: 0.6 });
+      const pick = (a, b, at) => tl.to(tabs[a], off, at).to(tabs[b], on, at);
+      const wipe = (el, at) => tl.fromTo(el, { clipPath: 'inset(0% 72% 0% 28%)' }, { clipPath: 'inset(0% 20% 0% 28%)', duration: 1.1, immediateRender: false }, at).set(el, { opacity: 1 }, at);
+      gsap.set([chi, ndvi], { opacity: 0 });
+      pick(0, 1, 1.2);
+      wipe(chi, 1.25);
+      pick(1, 2, 4.2);
+      wipe(ndvi, 4.25);
+      pick(2, 0, 7.2);
+      tl.set(chi, { opacity: 0 }, 7.2).to(ndvi, { opacity: 0, duration: 0.6 }, 7.25).to({}, { duration: 0.8 });
     },
   },
   patientslikeme: {

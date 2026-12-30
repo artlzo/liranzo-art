@@ -3,53 +3,131 @@ import { icon, smooth, lerp } from './kit.js';
 
 const wrap = (title, html) => `<div class="ig"><header><strong>indigo</strong><span>Brazil Grower</span><nav><b>Monitoring</b><b>Loan Information</b><b>Insights</b><b class="u">${icon('user')}User</b></nav></header><h1>${title}</h1><div class="card">${html}</div></div>`;
 
-/* Drawn stand-ins for satellite imagery, saved as images so phones don't redraw them. */
-const FW = 800, FH = 430;
-const pic = (n) => `<image href="/work/media/indigo-${n}.webp" width="${FW}" height="${FH}" preserveAspectRatio="none"/>`;
-const FIELDS = [['#448', 'M236 244 372 292 338 384 200 332z', [62, 58, 71], 'Flowering'], ['#450', 'M414 150c22-10 40-4 58 14 18 12 40 6 62 8l-14-24 14-30 68 26-32 104-164-62z', [90, 88, 74], 'Full Vegetation'], ['#451', 'M420 268c18-8 34-12 58-14l74 26-24 74-106-42c-2-20-8-30-2-44z', [78, 81, 66], 'Full Vegetation']];
-const map = `<h2>${icon('sat')}Fields</h2><div class="map"><svg viewBox="0 0 ${FW} ${FH}" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="igc">${FIELDS.map((f) => `<path d="${f[1]}"/>`).join('')}</clipPath><clipPath id="igs"><rect class="sweep" width="0" height="${FH}"/></clipPath></defs>
-${pic('land')}
-<g clip-path="url(#igs)"><g clip-path="url(#igc)" class="heat">${[1, 2, 3].map((l) => pic(`heat${l}`)).join('')}</g></g>${FIELDS.map((f, i) => `<path class="field" data-f="${i}" d="${f[1]}"/>`).join('')}</svg>
-<div class="layers">${[['sat', 'Satellite'], ['leaf', 'CHI'], ['wave', 'NDVI'], ['drop', 'NDWI']].map(([i, n], k) => `<span data-l="${k}"${k ? '' : ' class="on"'}>${icon(i)}${n}</span>`).join('')}</div>
-<p class="stamp">Image last updated 12/06/2019</p><div class="zoom"><b>+</b><b>−</b></div><div class="key"><span>Low</span><i></i><span>High</span></div>
-<div class="tip"><b></b><p>Growth Stage: <span class="s"></span></p><p>Planted Area: <span>300 HAS</span></p><p><span class="l">Crop Health Score</span>: <span class="v"></span></p></div></div>`;
-const RAMP = [null, ['#d9372b', '#f3a63b', '#f4e04d', '#58b54a', '#1d8a3c'], ['#a5522a', '#e3c06a', '#b7d968', '#4aa84a', '#0f5f33'], ['#e9d7a8', '#9fd6d2', '#4aa9d8', '#2470c0', '#123f8f']];
-const NAMES = [null, 'Crop Health Score', 'NDVI', 'NDWI'];
+/* A real Sentinel-2 satellite image of farmland south of Rondonópolis, Brazil, from 19 May 2019.
+   The three layers are calculated from its infrared bands. How they were made: work/README.md. */
+const FIELDS = [
+  ['#448', 'M245 182 256 183 276 192 291 199 294.5 206 293 218 278 255 273 281 270 288 254 276 241 269 233 263 226 260.5 219 260 197 259 196 247 209 231 222 212 235 194z', 240, [52, 59, 58], 'Flowering'],
+  ['#449', 'M301 210 312 211 317 218 322 225 330 226 336 228 339 234 338.5 248 336.5 259 330 274 319 266 305 259 286 257 288 250 296 229 298 214z', 83, [41, 47, 54], 'Flowering'],
+  ['#450', 'M418 52 463 46.5 471 63 482 145 464 147 454 157 445 165 427 169 406 170z', 283, [20, 23, 29], 'Harvested'],
+  ['#451', 'M286 88 291 92 293 98 291.5 128 295 136 303 143 268 173 255 159 242 154 245 143 255 124 269 108 283 97z', 103, [70, 72, 60], 'Full Vegetation'],
+  ['#452', 'M374 55.5 416 52 404.5 164 343.5 113z', 196, [32, 35, 23], 'Harvested'],
+];
+const img = (n, cls = '') => `<img class="${cls}" src="/work/media/indigo-${n}.webp" alt="" draggable="false">`;
+const LAYERS = [
+  ['sat', 'Satellite'],
+  ['leaf', 'CHI', 'Crop Health Score', ['#74484f', '#ffa35f', '#ffffc0', '#6b9190', '#10681a'], ['#c8352e', 'Not planted or unhealthy'], ['#10681a', 'Healthy harvest']],
+  ['wave', 'NDVI', 'NDVI', ['#c8352e', '#f1ae72', '#fdfcc6', '#b1d67d', '#40743f'], ['#c8352e', 'Not planted or unhealthy'], ['#40743f', 'Crop canopy greenness']],
+  ['drop', 'NDWI', 'NDWI', ['#bb272d', '#eec1ab', '#f6f6f6', '#9fc6df', '#2f73b1'], ['#bb272d', 'Absence of water'], ['#2f73b1', 'Presence of water']],
+];
+const own = (d) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const map = `<h2>${own('<path d="M5 5h14l-4 7 4 7H5z"/><circle cx="5" cy="5" r="1.6" fill="#fff"/><circle cx="19" cy="5" r="1.6" fill="#fff"/><circle cx="19" cy="19" r="1.6" fill="#fff"/><circle cx="5" cy="19" r="1.6" fill="#fff"/>')}Fields</h2><div class="map"><div class="world">${img('map')}${['chi', 'ndvi', 'ndwi'].map((n) => img(n, 'heat')).join('')}<svg viewBox="0 0 620 334">${FIELDS.map((f, i) => `<path class="field" data-f="${i}" d="${f[1]}"/>`).join('')}</svg></div>
+<div class="layers">${LAYERS.map(([i, n], k) => `<span data-l="${k}"${k ? '' : ' class="on"'}>${icon(i)}${n}</span>`).join('')}</div>
+<p class="stamp">Image last updated 05/19/2019</p><div class="zoom"><b>+</b><b>−</b></div>
+<div class="key"><i></i><p>${['<0.00', '0.225', '0.45', '0.675', '>0.90'].map((n) => `<span>${n}</span>`).join('')}</p><p class="sw"><span></span><span></span></p></div>
+<div class="tip"><b></b><p>Growth Stage: <span class="s"></span></p><p>Planted Area: <span class="ha"></span></p><p><span class="l"></span>: <span class="v"></span></p></div></div>`;
+
+const FAR = 'translate(0px, 0px) scale(1)', NEAR = 'translate(-216px, -330px) scale(1.9)';
 
 async function runFields(t) {
-  const tip = t.$('.tip');
+  const tip = t.$('.tip'), m = t.$('.map'), world = t.$('.world'), key = t.$('.key'), heat = t.$$('.heat');
   let layer = 1;
-  await t.animate(t.$('.map svg'), { scale: ['1.2', '1'] }, 1700);
-  const point = async (i) => {
-    const f = await t.move(`[data-f="${i}"]`, { ms: 620 });
+  const point = async (i, opts) => {
+    const f = await t.move(`[data-f="${i}"]`, { ms: 640, ...opts });
     t.$$('.field').forEach((x) => x.classList.toggle('on', x === f));
-    const [name, , v, stage] = FIELDS[i];
+    const [name, , ha, v, stage] = FIELDS[i];
     tip.querySelector('b').textContent = `Matricula ${name}`;
     tip.querySelector('.s').textContent = stage;
-    tip.querySelector('.l').textContent = NAMES[layer];
+    tip.querySelector('.ha').textContent = `${ha} HAS`;
+    tip.querySelector('.l').textContent = LAYERS[layer][2];
     tip.querySelector('.v').textContent = layer === 1 ? v[0] : (v[layer - 1] / 100).toFixed(2);
-    const m = t.$('.map');
-    tip.style.left = `${t.at[0] - m.offsetLeft - m.offsetParent.offsetLeft + 24}px`;
-    tip.style.top = `${t.at[1] - m.offsetTop - m.offsetParent.offsetTop - 60}px`;
+    const x = t.at[0] - m.offsetLeft - m.offsetParent.offsetLeft, y = t.at[1] - m.offsetTop - m.offsetParent.offsetTop;
+    tip.style.left = `${Math.min(x + 26, m.clientWidth - 226)}px`;
+    tip.style.top = `${Math.max(12, Math.min(y - 62, m.clientHeight - 222))}px`;
     tip.classList.add('up');
-    await t.wait(1050);
+    await t.wait(1150);
+    tip.classList.remove('up');
   };
-  await point(1);
-  tip.classList.remove('up');
-  for (const [l, f] of [[1, 0], [2, 2], [3, 1]]) {
+  const show = async (l) => {
     layer = l;
-    const b = await t.tap(`[data-l="${l}"]`, { ms: 620 });
+    const b = await t.tap(`[data-l="${l}"]`, { ms: 640 });
     t.$('.layers .on').classList.remove('on');
     b.classList.add('on');
-    t.$$('.heat image').forEach((x, i) => { x.style.display = i === l - 1 ? '' : 'none'; });
-    t.$('.key').classList.add('up');
-    t.$('.key i').style.background = `linear-gradient(90deg, ${RAMP[l].join()})`;
-    await t.tween(850, (e) => t.$('.sweep').setAttribute('width', FW * e));
-    await point(f);
-    tip.classList.remove('up');
-  }
+    t.$$('.field').forEach((x) => x.classList.remove('on'));
+    if (!l) {
+      key.classList.remove('up');
+      await Promise.all(heat.map((x) => t.animate(x, { opacity: [x.style.opacity || '0', '0'] }, 450, 'ease')));
+      return;
+    }
+    const [, , , ramp, low, high] = LAYERS[l];
+    key.querySelector('i').style.background = `linear-gradient(90deg, ${ramp.join()})`;
+    [low, high].forEach(([c, n], i) => {
+      const s = key.querySelectorAll('.sw span')[i];
+      s.textContent = n;
+      s.style.setProperty('--c', c);
+    });
+    key.classList.add('up');
+    // The new layer wipes in over the last one, like a satellite pass.
+    const on = heat[l - 1];
+    heat.forEach((x) => { x.style.zIndex = x === on ? 2 : 1; });
+    on.style.opacity = 1;
+    await t.animate(on, { clipPath: ['inset(0 78% 0 22%)', 'inset(0 22% 0 22%)'] }, 1000, 'cubic-bezier(0.45, 0, 0.3, 1)');
+    on.style.clipPath = 'none';
+    heat.forEach((x) => { if (x !== on) x.style.opacity = 0; });
+  };
+  const zoom = async (n, from, to) => {
+    t.$$('.field').forEach((x) => x.classList.remove('on'));
+    await t.tap(`.zoom b:nth-child(${n})`, { ms: 640 });
+    m.classList.toggle('near', n === 1);
+    await t.animate(world, { transform: [from, to] }, 1300, 'cubic-bezier(0.5, 0, 0.1, 1)');
+  };
+  await t.wait(700);
+  await show(1);
+  await point(3);
+  await point(2);
+  await zoom(1, FAR, NEAR);
+  await point(0, { dx: 0.62, dy: 0.42 });
+  await show(2);
+  await point(1);
+  await show(3);
+  await point(0, { dx: 0.4, dy: 0.7 });
+  await zoom(2, NEAR, FAR);
+  await show(0);
   t.hide();
-  t.$$('.field').forEach((x) => x.classList.remove('on'));
+}
+
+// Growth stage: planting and harvest for the farm, next to the state and other growers.
+const STEPS = ['Planted', 'Emergence', 'Full Vegetation', 'Flowering', 'Maturity', 'Harvest'];
+const AREAS = [['Your area', 55, 'big'], ['State', 48, ''], ['Indigo Growers', 61, '']];
+const growth = `<h2>${own('<path d="M12 21v-9M12 12c0-4-3-6-8-6 0 5 3 7 8 6zM12 10c0-4 3-6 8-6 0 5-3 7-8 6z"/>')}Growth stage</h2><div class="areas">${AREAS.map(([n, , c]) => `<section class="${c}"><h3>${n}</h3><div class="line"><u></u>${STEPS.map(() => '<i></i>').join('')}<em>${own('<path d="m7 12.5 3.5 3.5L17 9"/>')}</em><small></small></div><div class="bars"><p><b>Planting</b><strong>0%</strong><span><u></u></span></p><p><b>Harvesting</b><strong>0%</strong><span></span></p></div></section>`).join('')}</div>`;
+
+async function runGrowth(t) {
+  const areas = t.$$('.areas section').map((el, i) => ({ el, to: AREAS[i][1], line: el.querySelector('.line'), dots: [...el.querySelectorAll('.line i')] }));
+  const stage = ({ line, dots }, x) => {
+    const at = Math.round(x);
+    line.style.setProperty('--x', x / 5);
+    dots.forEach((d, i) => d.classList.toggle('on', i <= x + 0.02));
+    line.querySelector('small').textContent = STEPS[at];
+  };
+  await t.tween(2600, (e) => areas.forEach((a) => {
+    stage(a, 2 * e);
+    a.el.querySelector('strong').textContent = `${Math.round(a.to * e)}%`;
+    a.el.querySelector('.bars u').style.scale = `${(a.to / 100) * e} 1`;
+  }));
+  await t.wait(700);
+  // Look ahead through the season, then come back to today.
+  const big = areas[0];
+  await t.move(big.dots[2], { ms: 700 });
+  for (const i of [3, 4, 5]) {
+    await t.move(big.dots[i], { ms: 520 });
+    big.dots.forEach((d, k) => d.classList.toggle('look', k === i));
+    big.line.querySelector('small').textContent = STEPS[i];
+    big.line.style.setProperty('--l', i / 5);
+    await t.wait(650);
+  }
+  big.dots.forEach((d) => d.classList.remove('look'));
+  big.line.style.removeProperty('--l');
+  stage(big, 2);
+  t.hide();
 }
 
 const X = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], CW = 760, CH = 288;
@@ -143,4 +221,5 @@ async function runLoans(t) {
 
 export const loans = { desktop: { html: loansHtml, run: runLoans } };
 export const fields = { desktop: { html: wrap('Report', map), run: runFields } };
+export const growthStage = { desktop: { html: wrap('Report', growth), run: runGrowth } };
 export const health = { desktop: { html: wrap('Crop Health Score', chart), run: runHealth } };
