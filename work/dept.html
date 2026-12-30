@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>DEPT — Arturo Liranzo</title>
+<meta name="description" content="Arturo Liranzo's product design work at DEPT.">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/work/case.css">
+<link rel="stylesheet" href="/work/covers.css">
+<link rel="stylesheet" data-scene="pieces" href="/work/pieces.css">
+<script src="/work/vendor/gsap.min.js"></script>
+<script type="module" src="/work/covers.js" blocking="render"></script>
+<link rel="stylesheet" data-scene="indigo" href="/work/scenes/indigo.css">
+<link rel="stylesheet" data-scene="pathcheck" href="/work/scenes/pathcheck.css">
+<link rel="stylesheet" data-scene="ezcater" href="/work/scenes/ezcater.css">
+<script type="module" src="/work/scenes/indigo.js" blocking="render"></script>
+<script type="module" src="/work/scenes/pathcheck.js" blocking="render"></script>
+<script type="module" src="/work/scenes/ezcater.js" blocking="render"></script>
+<script type="module" src="/work/case.js" blocking="render"></script>
+</head>
+<body>
+  <main>
+    <nav class="back-row"><a class="back" href="/work/">Back</a></nav>
+    <article>
+      <work-cover name="dept"></work-cover>
+      <h1>DEPT</h1>
+      <p class="meta"><a href="https://www.deptagency.com/">deptagency.com</a></p>
+      <p class="intro">I was a Senior Product Designer at the agency, formerly Rocket Insights, from 2019 to 2022. My clients included Indigo Ag, PathCheck, and ezCater.</p>
+      <div class="facts table">
+        <table>
+          <thead><tr><th>Client</th><th>Role</th><th>Timeline</th><th>Collaborators</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Indigo Ag</th><td data-l="Role">Lead designer, research</td><td data-l="Timeline">Oct 2019 – Jun 2020</td><td data-l="Collaborators">Indigo’s product director and loan teams</td></tr>
+            <tr><th scope="row">PathCheck</th><td data-l="Role">Product design, design system, illustration</td><td data-l="Timeline">Jun – Sep 2020</td><td data-l="Collaborators">Emma Heizer, Cristian Ottonello, Dan Matiaudes, Ali Raizin</td></tr>
+            <tr><th scope="row">ezCater</th><td data-l="Role">Product design</td><td data-l="Timeline">Sep 2021 – Feb 2022</td><td data-l="Collaborators">Chris Petersen, Dan Matiaudes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="feature">
+        <h2>Indigo Ag: building blocks</h2>
+        <p>Color scales, map layers, and status flags shared by the grower report and the loan tool.</p>
+        <ui-pieces name="indigo"></ui-pieces>
+      </section>
+
+      <section class="feature">
+        <h2>Indigo Ag: field monitoring</h2>
+        <p>Farmers in Brazil see each field, how much water it holds, and how healthy it is.</p>
+        <device-view desktop="indigo/fields">Map: contains modified Copernicus Sentinel data, 2019.</device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Indigo Ag: growth stage</h2>
+        <p>Where the season stands on the farm, next to the state and other growers.</p>
+        <device-view desktop="indigo/growthStage"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Indigo Ag: Crop Health Score</h2>
+        <p>This season’s crop compared with the 10 year trend.</p>
+        <device-view desktop="indigo/health"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Indigo Ag: loan review</h2>
+        <p>One place for the finance, credit, and legal teams to move a loan forward. It replaced spreadsheets and reached 90% adoption at launch.</p>
+        <device-view desktop="indigo/loans"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>PathCheck: building blocks</h2>
+        <p>Large, clear controls that health departments could reuse under their own name.</p>
+        <ui-pieces name="pathcheck"></ui-pieces>
+      </section>
+
+      <section class="feature">
+        <h2>PathCheck: daily check-in</h2>
+        <p>A contact tracing app that asks how you feel and tells you what to do next. It launched in five places, including Minnesota and Puerto Rico.</p>
+        <device-view mobile="pathcheck/checkin"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>PathCheck: places</h2>
+        <p>Subscribe to updates from your school, employer, or health department.</p>
+        <device-view mobile="pathcheck/places"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>PathCheck: find a test</h2>
+        <p>Look up nearby test centers, then call or get directions.</p>
+        <device-view mobile="pathcheck/tests"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>ezCater: building blocks</h2>
+        <p>One badge tells you where an item is used. The rest of the editor builds on it.</p>
+        <ui-pieces name="ezcater"></ui-pieces>
+      </section>
+
+      <section class="feature">
+        <h2>ezCater: menu catalog</h2>
+        <p>One source of truth for every item a caterer sells. Filter by location to see where each item is used.</p>
+        <device-view desktop="ezcater/catalog"></device-view>
+        <before-after before="ezcater/storeBefore" after="ezcater/catalog">The older store admin, and the new catalog.</before-after>
+      </section>
+
+      <section class="feature">
+        <h2>ezCater: compare menus</h2>
+        <p>Put a location’s menu next to the main catalog and fix what doesn’t match.</p>
+        <device-view desktop="ezcater/compare"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>ezCater: bulk edit</h2>
+        <p>Change prices, sizes, and servings for a whole category at once.</p>
+        <device-view desktop="ezcater/prices"></device-view>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

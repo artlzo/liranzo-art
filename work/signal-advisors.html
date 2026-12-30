@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Signal Advisors — Arturo Liranzo</title>
+<meta name="description" content="Arturo Liranzo's product design work at Signal Advisors.">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/work/case.css">
+<link rel="stylesheet" href="/work/covers.css">
+<link rel="stylesheet" data-scene="pieces" href="/work/pieces.css">
+<script src="/work/vendor/gsap.min.js"></script>
+<script type="module" src="/work/covers.js" blocking="render"></script>
+<link rel="stylesheet" data-scene="signal" href="/work/scenes/signal.css">
+<script type="module" src="/work/scenes/signal.js" blocking="render"></script>
+<script type="module" src="/work/case.js" blocking="render"></script>
+</head>
+<body>
+  <main>
+    <nav class="back-row"><a class="back" href="/work/">Back</a></nav>
+    <article>
+      <work-cover name="signal-advisors"></work-cover>
+      <h1>Signal Advisors</h1>
+      <p class="meta"><a href="https://www.signaladvisors.com/">signaladvisors.com</a></p>
+      <p class="intro">I led design of the wealth products advisors use to manage client money. My team shipped the Service Center, the investment accounts dashboard, and trading, which helped the product scale to about 7,000 accounts.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Senior Product Designer</dd></div>
+        <div><dt>Timeline</dt><dd>2022–2023</dd></div>
+        <div><dt>Collaborators</dt><dd>Signal’s wealth product team</dd></div>
+      </dl>
+
+      <section class="feature">
+        <h2>Building blocks</h2>
+        <p>The parts every wealth screen is made from. One card holds any kind of asset, and one table sorts any list.</p>
+        <ui-pieces name="signal"></ui-pieces>
+      </section>
+
+      <section class="feature">
+        <h2>Client assets</h2>
+        <p>Accounts, annuities, and life insurance for one client, in one list.</p>
+        <device-view desktop="signal/assets" mobile="signal/assets"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Investment account</h2>
+        <p>Every detail of an account on one page, with its value over time.</p>
+        <device-view desktop="signal/account" mobile="signal/account"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Sleeves</h2>
+        <p>The separate strategies inside an account, and how much each one holds.</p>
+        <device-view desktop="signal/sleeves" mobile="signal/sleeves"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Holdings</h2>
+        <p>Every security in the account, sorted by what the advisor needs to see.</p>
+        <device-view desktop="signal/holdings" mobile="signal/holdings"></device-view>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+/* Covers on the Work page, one per row. Case studies open on top of it, see work.js. */
+.tiles { display: grid; gap: 5rem; list-style: none; }
+/* The cover is 16:9 (4:3 on phones) and as wide as its tile, so its bottom edge is at 56.25% of the width. */
+.tiles li { position: relative; container-type: inline-size; }
+.tiles .cover-play { bottom: auto; top: calc(56.25cqw - 2.625rem); }
+.tiles a { display: block; border-radius: 1rem; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.tiles a:focus-visible { outline-offset: 0.5rem; }
+.tiles a > h2 { margin-top: 1.25rem; }
+.tiles a > p { margin-top: 0.25rem; color: var(--soft); }
+.tiles work-cover { transition: scale 0.4s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.tiles a:active work-cover { scale: 0.985; }
+@media (hover: hover) { .tiles a:hover h2 { text-decoration: underline 1px; text-underline-offset: 0.25em; } }
+
+/* While pages change, the one leaving is pinned where it was. */
+.pinned { position: fixed; left: 0; right: 0; pointer-events: none; }
+.view > nav, .view article > :not(work-cover) { will-change: opacity, transform; }
+.view work-cover { z-index: 2; }
+.view h1:focus { outline: none; }
+
+@media (max-width: 40rem) {
+  .tiles .cover-play { top: calc(75cqw - 2.625rem); }
+}

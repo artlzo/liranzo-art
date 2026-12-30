@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Northland Church — Arturo Liranzo</title>
+<meta name="description" content="Arturo Liranzo's website and iOS app design for Northland Church.">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/work/case.css">
+<link rel="stylesheet" href="/work/covers.css">
+<link rel="stylesheet" data-scene="pieces" href="/work/pieces.css">
+<script src="/work/vendor/gsap.min.js"></script>
+<script type="module" src="/work/covers.js" blocking="render"></script>
+<link rel="stylesheet" data-scene="northland" href="/work/scenes/northland.css">
+<script type="module" src="/work/scenes/northland.js" blocking="render"></script>
+<script type="module" src="/work/case.js" blocking="render"></script>
+</head>
+<body>
+  <main>
+    <nav class="back-row"><a class="back" href="/work/">Back</a></nav>
+    <article>
+      <work-cover name="northland"></work-cover>
+      <h1>Northland Church</h1>
+      <p class="meta">Website and iOS app</p>
+      <p class="intro">A new website and content platform that opened up sermons, study guides, and live services to people nearby and around the world. I designed the UI and UX.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>UI and UX design</dd></div>
+        <div><dt>Timeline</dt><dd>2016</dd></div>
+        <div><dt>Collaborators</dt><dd>Northland’s leadership team</dd></div>
+      </dl>
+
+      <section class="feature">
+        <h2>Building blocks</h2>
+        <p>Labels, dates, and cards that work the same on the website and in the app.</p>
+        <ui-pieces name="northland"></ui-pieces>
+      </section>
+
+      <section class="feature">
+        <h2>Home</h2>
+        <p>The latest message comes first, with news and the daily liturgy close by.</p>
+        <device-view desktop="northland/home"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Events</h2>
+        <p>Pick a day, find something to join, and register.</p>
+        <device-view desktop="northland/events"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Prayer</h2>
+        <p>Share a request so that others can pray for you.</p>
+        <device-view desktop="northland/prayer"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>iOS app</h2>
+        <p>Services, studies, and a liturgy card for each day.</p>
+        <device-view mobile="northland/app"></device-view>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

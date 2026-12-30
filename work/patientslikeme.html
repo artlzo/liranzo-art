@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>PatientsLikeMe — Arturo Liranzo</title>
+<meta name="description" content="Arturo Liranzo's product design work at PatientsLikeMe.">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/work/case.css">
+<link rel="stylesheet" href="/work/covers.css">
+<link rel="stylesheet" data-scene="pieces" href="/work/pieces.css">
+<script src="/work/vendor/gsap.min.js"></script>
+<script type="module" src="/work/covers.js" blocking="render"></script>
+<link rel="stylesheet" data-scene="patientslikeme" href="/work/scenes/patientslikeme.css">
+<script type="module" src="/work/scenes/patientslikeme.js" blocking="render"></script>
+<script type="module" src="/work/case.js" blocking="render"></script>
+</head>
+<body>
+  <main>
+    <nav class="back-row"><a class="back" href="/work/">Back</a></nav>
+    <article>
+      <work-cover name="patientslikeme"></work-cover>
+      <h1>PatientsLikeMe</h1>
+      <p class="meta"><a href="https://www.patientslikeme.com/">patientslikeme.com</a></p>
+      <p class="intro">I helped redesign the iOS and Android apps from the ground up, along with the design system behind them. The community has more than 830,000 people living with over 2,900 conditions.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Senior Interface Designer</dd></div>
+        <div><dt>Timeline</dt><dd>2017–2019</dd></div>
+        <div><dt>Collaborators</dt><dd>Nicole Brazio, Dan Matiaudes, and Kristina Ng, UX design</dd></div>
+      </dl>
+
+      <section class="feature">
+        <h2>Design system</h2>
+        <p>One set of parts for iOS and Android: tabs, toggles, check-ins, reactions, and messages.</p>
+        <ui-pieces name="patientslikeme"></ui-pieces>
+      </section>
+
+      <section class="feature">
+        <h2>Community</h2>
+        <p>A feed where people share how they are doing and support each other.</p>
+        <device-view mobile="patientslikeme/community"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>DailyMe</h2>
+        <p>A simple way to track how you feel each day. Your answer shows up in the feed, so others can react.</p>
+        <device-view mobile="patientslikeme/dailyme"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Messages</h2>
+        <p>One of the most requested features. Conversations carry over between web and mobile.</p>
+        <device-view mobile="patientslikeme/messages"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Onboarding</h2>
+        <p>Small tasks in the feed teach the app one step at a time. Task completion went up 50%.</p>
+        <device-view mobile="patientslikeme/onboarding"></device-view>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -9,7 +9,7 @@ email: arturolzo@gmail.com
 linkedin: https://www.linkedin.com/in/arturo-liranzo-08b07868/
 website: https://liranzo-art.pages.dev/
 source: https://liranzo-art.pages.dev/cv
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 
 # Arturo Liranzo
@@ -38,6 +38,8 @@ Designing lead capture, client onboarding, and financial assessments.
 
 Sole designer, from research to implementation.
 
+Case study: https://liranzo-art.pages.dev/work/acclivity
+
 ### Senior Product Designer, Signal Advisors
 
 - Company: Signal Advisors
@@ -46,6 +48,8 @@ Sole designer, from research to implementation.
 - Website: https://www.signaladvisors.com/
 
 Led design of all wealth products, from idea to market.
+
+Case study: https://liranzo-art.pages.dev/work/signal-advisors
 
 ### Senior Product Designer, DEPT
 
@@ -57,6 +61,8 @@ Led design of all wealth products, from idea to market.
 Led product design for [one of the biggest disruptors in the world](https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html).
 Helped redesign and launch a [digital contact tracing platform](https://www.pathcheck.org/).
 
+Case study: https://liranzo-art.pages.dev/work/dept
+
 ### Senior Interface Designer, PatientsLikeMe
 
 - Company: PatientsLikeMe
@@ -66,6 +72,8 @@ Helped redesign and launch a [digital contact tracing platform](https://www.path
 
 Designed the iOS and Android apps and their design systems.
 Ran design workshops and helped move the team to Figma.
+
+Case study: https://liranzo-art.pages.dev/work/patientslikeme
 
 ### Lead Digital Designer, Blossom Creative
 
@@ -90,6 +98,26 @@ Helped design identities, packaging, and campaigns for automotive brands. Protot
 - Dates: 2013 to 2014
 
 Designed websites and visual identities.
+
+## More work
+
+### Ritmo
+
+A [side project](https://artlzo.github.io/ritmo/). The fastest way to write drum notation.
+
+Case study: https://liranzo-art.pages.dev/work/ritmo
+
+### Northland Church
+
+Website and iOS app.
+
+Case study: https://liranzo-art.pages.dev/work/northland
+
+### Filutowski Eye Institute
+
+Website.
+
+Case study: https://liranzo-art.pages.dev/work/filutowski
 
 ## Stack
 

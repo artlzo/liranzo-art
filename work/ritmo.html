@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Ritmo — Arturo Liranzo</title>
+<meta name="description" content="Ritmo, the fastest way to write drum notation, by Arturo Liranzo.">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/work/case.css">
+<link rel="stylesheet" href="/work/covers.css">
+<link rel="stylesheet" data-scene="pieces" href="/work/pieces.css">
+<script src="/work/vendor/gsap.min.js"></script>
+<script type="module" src="/work/covers.js" blocking="render"></script>
+<link rel="stylesheet" data-scene="ritmo" href="/work/scenes/ritmo.css">
+<script type="module" src="/work/scenes/ritmo.js" blocking="render"></script>
+<script type="module" src="/work/case.js" blocking="render"></script>
+</head>
+<body>
+  <main>
+    <nav class="back-row"><a class="back" href="/work/">Back</a></nav>
+    <article>
+      <work-cover name="ritmo"></work-cover>
+      <h1>Ritmo</h1>
+      <p class="meta"><a href="https://artlzo.github.io/ritmo/">Try it</a></p>
+      <p class="intro">The fastest way to write drum notation. I design and build it.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Design and code</dd></div>
+        <div><dt>Timeline</dt><dd>Ongoing side project</dd></div>
+        <div><dt>Collaborators</dt><dd>Just me</dd></div>
+      </dl>
+
+      <section class="feature">
+        <h2>Building blocks</h2>
+        <p>Every control answers right away, so writing a groove feels close to playing it.</p>
+        <ui-pieces name="ritmo"></ui-pieces>
+      </section>
+
+      <section class="feature">
+        <h2>Write a groove</h2>
+        <p>Tap a grid and the sheet music writes itself.</p>
+        <device-view desktop="ritmo/groove" mobile="ritmo/groove"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Start from a groove</h2>
+        <p>A library of rock, funk, hip hop and more. Pick one and make it yours.</p>
+        <device-view desktop="ritmo/library" mobile="ritmo/library"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Play it in</h2>
+        <p>Record on the pads or the keyboard. Every hit lands on the staff.</p>
+        <device-view desktop="ritmo/take" mobile="ritmo/take"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Stickings</h2>
+        <p>Show which hand plays each note. Fill a whole row at once.</p>
+        <device-view desktop="ritmo/stickings" mobile="ritmo/stickings"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Mixer</h2>
+        <p>Set the level of each drum and change the sound of the kit while it plays.</p>
+        <device-view desktop="ritmo/levels" mobile="ritmo/levels"></device-view>
+      </section>
+
+      <section class="feature">
+        <h2>Practice</h2>
+        <p>Just the notes and the tempo, big enough to read from behind the kit.</p>
+        <device-view desktop="ritmo/practice"></device-view>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* Project covers. 1em = 1/40 of the cover's width or 1/30 of its height, whichever is smaller. */
+
+work-cover { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 1rem; container-type: size; background: #eee; user-select: none; -webkit-user-select: none; }
+article > work-cover { margin-bottom: 3rem; }
+work-cover[name="signal-advisors"] { background: #0a1c3a; }
+work-cover[name="dept"] { background: #4d5a3f; }
+work-cover[name="patientslikeme"] { background: #ffd22e; }
+work-cover[name="ritmo"] { background: #2f62e8; }
+work-cover[name="northland"] { background: #31543c; }
+work-cover[name="filutowski"] { background: #b9bcbb; }
+
+/* Pause and play, in the corner of the cover. The tap area is bigger than the circle. */
+.cover-play { position: absolute; right: 0.75rem; bottom: 0.75rem; z-index: 1; display: grid; place-items: center; width: 1.875rem; height: 1.875rem; padding: 0; border: 0; border-radius: 50%; background: rgb(20 20 20 / 0.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fff; cursor: pointer; transition: opacity 0.25s, background 0.2s; -webkit-tap-highlight-color: transparent; }
+.cover-play::after { content: ""; position: absolute; inset: -0.75rem; }
+.cover-play:hover { background: rgb(20 20 20 / 0.62); }
+.cover-play:focus-visible { outline: 2px solid #fff; box-shadow: 0 0 0 4px #1a1a1a; }
+.cover-play svg { display: block; width: 0.8125rem; height: 0.8125rem; }
+[data-held] > .cover-play { opacity: 0; }
+
+.art { position: absolute; left: 50%; top: 50%; width: 40em; height: 30em; margin: -15em 0 0 -20em; font-size: min(2.5cqw, 3.3333cqh); line-height: 1.2; }
+.art svg { display: block; overflow: visible; }
+.art p, .art b, .art small, .art em { margin: 0; font-style: normal; }
+
+.ring { position: absolute; left: 9em; top: 4em; width: 22em; height: 22em; color: #fff; font-family: Inter, sans-serif; text-align: center; }
+.ring svg { width: 100%; fill: none; }
+.ring p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3em; max-width: none; color: inherit; }
+.ring p + p { visibility: hidden; }
+.ring b { font-size: 3.1em; font-weight: 700; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.ring small { font-size: 1.15em; font-weight: 500; color: #b8c4e6; }
+
+.land { position: absolute; left: -7.6em; top: -1.5em; width: 62em; height: 33.4em; }
+.land img, .land svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.land .field { fill: rgb(255 255 255 / 0.1); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.layers { position: absolute; left: 1.6em; top: 3.4em; display: grid; gap: 1em; font-family: Inter, sans-serif; }
+.layers span { display: grid; place-items: center; align-content: center; gap: 0.15em; width: 7.2em; height: 5.6em; border-radius: 0.7em; background: #fff; color: #0e7fb8; box-shadow: 0 0.25em 0.8em rgb(0 0 0 / 0.28); }
+.layers span { font-size: 1.2em; }
+.layers .on { background: #0d82bd; color: #fff; }
+.layers .line { width: 2em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.feel { position: absolute; left: 2.5em; top: 7.5em; width: 35em; height: 15em; border-radius: 1.6em; background: #fff; box-shadow: 0 1.2em 3em -0.8em rgb(120 85 0 / 0.38); font-family: Inter, sans-serif; text-align: center; }
+.feel p { max-width: none; padding-top: 1.35em; font-size: 1.75em; font-weight: 700; color: #1c1c1c; }
+.feel div { display: flex; justify-content: center; gap: 1.35em; margin-top: 2.1em; }
+.feel span { --ring: 0; position: relative; width: 4.9em; border-radius: 50%; }
+.feel span::before { content: ""; position: absolute; inset: -0.42em; border: 0.2em solid #2272d9; border-radius: 50%; opacity: var(--ring); }
+.feel span:first-child { --ring: 1; }
+
+/* Ritmo: sheet and grid share one set of columns. The art is 39em wide, 10 svg units to 1em. */
+.writer { position: absolute; left: 3.6em; top: 2.9em; font-size: 0.86em; width: 39em; height: 26.8em; border-radius: 1em; background: #fff; box-shadow: 0 1.6em 3.4em -1em rgb(6 22 84 / 0.6); color: #1c1c1e; }
+.writer .staves { position: relative; width: 39em; padding-top: 1.9em; fill: #111; } .writer .line, .writer .stem, .writer .hat { fill: none; stroke: #111; stroke-width: 1.3; } .writer .hat { stroke-width: 2.2; }
+.writer .grid8 { position: absolute; left: 0; right: 0; top: 14em; bottom: 0; padding-top: 1em; border-top: 0.1em solid #e8e8e8; }
+.writer p { position: relative; max-width: none; height: 3.8em; } .writer p b { position: absolute; left: 1.7em; font-size: 1.1em; font-weight: 500; line-height: 3.09em; color: #666; }
+.writer p i { position: absolute; left: var(--x); top: 0; width: 3.4em; height: 3.4em; border-radius: 0.6em; background: #f0f0f0; }
+.writer u { position: absolute; inset: 0; border-radius: inherit; background: #868686; } .writer .S u { background: #636363; } .writer .K u { background: #2b2b2c; }
+.writer u::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1em; height: 1em; margin: -0.5em; border-radius: 50%; background: #fff; }
+.writer .H u::after { width: 1.5em; height: 1.5em; margin: -0.75em; border-radius: 0; background: linear-gradient(45deg, transparent 45%, #fff 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, #fff 45% 55%, transparent 55%); }
+.writer .now { position: absolute; left: 6.3em; top: 1.1em; bottom: 0.9em; width: 3.4em; border-radius: 0.6em; background: #d3dffd; opacity: 0; }
+.writer .tap { position: absolute; left: 6.3em; top: 18.8em; width: 3.4em; height: 3.4em; border: 0.28em solid #2f62e8; border-radius: 50%; opacity: 0; }
+
+.series { position: absolute; left: -1em; top: 0.6em; width: 42em; height: 29.4em; }
+.series svg { position: absolute; inset: 0; width: 100%; fill: none; stroke: #f2603a; stroke-width: 1.6; }
+.series .star { fill: #f2603a; stroke: none; }
+.series p { position: absolute; left: 3.6em; top: 1.2em; max-width: none; font: 700 1em/1 Inter, sans-serif; text-transform: uppercase; }
+.series span { display: block; font-size: 7.5em; line-height: 1.196; letter-spacing: -0.04em; color: #f7b98f; }
+.series span + span { color: #f58a5e; } .series span:last-child { color: #f2603a; }
+
+.exam { position: absolute; left: -7em; top: -1.5em; width: 54em; } .exam img { display: block; width: 100%; }
+/* The photo has a play button printed on it. This ring sits right on top. */
+.watch { position: absolute; left: 20em; top: 15em; } .watch i { position: absolute; left: -2.8em; top: -2.8em; width: 5.6em; height: 5.6em; border: 0.25em solid #fff; border-radius: 50%; }
+
+@media (max-width: 40rem) { work-cover { aspect-ratio: 4 / 3; } article > work-cover { margin-bottom: 2.25rem; } }
+
+work-cover[name="acclivity"] { background: #003b71; }
+.ed { position: absolute; left: 4.4em; top: 7.6em; width: 31.2em; padding: 1.5em 1.7em 1.1em; border-radius: 0.6em; background: #fff; color: #111827; font-family: Inter, sans-serif; box-shadow: 0 1.4em 3em -0.8em rgb(0 15 35 / 0.6); }
+.ed b { display: block; padding-bottom: 0.8em; border-bottom: 0.07em solid #dfe3e8; font-size: 1.55em; font-weight: 600; }
+.ed p { background: #fff; display: flex; justify-content: space-between; max-width: none; margin: 0.4em -0.6em 0; padding: 0.55em 0.6em; border-radius: 0.3em; font-size: 1.5em; line-height: 1.3; color: inherit; }
+.ed small { display: block; font-size: 0.82em; color: #4b5563; font-variant-numeric: tabular-nums; }
+.match { position: absolute; z-index: 1; right: 2.4em; top: 3em; display: grid; gap: 0.35em; padding: 0.85em 1em; border-radius: 0.6em; background: #0891b2; color: #fff; font: 500 1.35em/1.2 Inter, sans-serif; box-shadow: 0 0.6em 1.6em rgb(0 15 35 / 0.45); }
+.match svg { width: 2.3em; fill: currentColor; }

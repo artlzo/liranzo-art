@@ -3,49 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preload" href="/work/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <title>CV — Arturo Liranzo</title>
 <meta name="description" content="Work experience of Arturo Liranzo, product designer.">
 <link rel="alternate" type="text/markdown" href="/resume.md" title="Resume in Markdown">
+<script type="speculationrules">{ "prerender": [{ "where": { "href_matches": "/work/*" }, "eagerness": "moderate" }] }</script>
+<link rel="stylesheet" href="/site.css">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  :root { --ink: #1a1a1a; --soft: #666; --mark: 3.25rem; --gutter: 1.25rem; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    background: #ffffff;
-    color: var(--ink);
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-  }
-  main {
-    display: grid;
-    grid-template-columns: 17.5rem minmax(0, 36rem);
-    gap: clamp(3rem, 8vw, 8rem);
-    padding: clamp(4rem, 8vw, 6rem) clamp(2rem, 8vw, 6rem);
-  }
-  header { position: sticky; top: clamp(4rem, 8vw, 6rem); align-self: start; }
-
-  /* Links: dotted at rest, solid on hover. */
-  a {
-    color: var(--ink);
-    text-decoration: underline dotted #8a8a8a 1px;
-    text-underline-offset: 0.25em;
-    border-radius: 0.125rem;
-  }
-  a:hover { text-decoration: underline solid var(--ink) 1px; }
-  a:focus-visible { outline: 2px solid var(--ink); outline-offset: 0.1875rem; }
+  :root { --mark: 3rem; --gutter: 1.25rem; }
   .site a { color: inherit; text-decoration-color: transparent; }
   .site a:hover { color: var(--ink); text-decoration-color: currentColor; }
-
-  h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.022em; line-height: 1.2; }
-  .intro { color: var(--soft); margin-top: 0.25rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.125rem; margin-top: 1.25rem; }
-
-  h2 { font-size: inherit; font-weight: 400; color: var(--soft); margin-bottom: 1.5rem; }
-  h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.011em; line-height: 1.375; }
-  .jobs { list-style: none; }
+  section + section { margin-top: 5rem; }
+  h2 { font-size: inherit; font-weight: 400; letter-spacing: 0; color: var(--soft); margin-bottom: 1.75rem; }
+  ol, ul { list-style: none; }
   .jobs > li {
     display: grid;
     grid-template-columns: var(--mark) 1fr auto;
@@ -53,7 +23,7 @@
     align-items: baseline;
     break-inside: avoid;
   }
-  .jobs > li + li { margin-top: 2.75rem; }
+  .jobs > li + li { margin-top: 3.5rem; }
   .jobs > li > * { grid-column: 2 / -1; }
   .jobs h3 { grid-column: 2; }
   .jobs .dates { grid-column: 3; color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -67,58 +37,55 @@
     height: var(--mark);
     margin-top: 0.1875rem;
     border-radius: 23%;
-    background: #f4f4f4;
-    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+    background: var(--stage);
+    box-shadow: 0 0 0 1px var(--line);
     color: var(--soft);
     font-size: 1.125rem;
     font-weight: 600;
   }
-  .site { color: var(--soft); }
-  .did { color: #4d4d4d; margin-top: 0.375rem; text-wrap: pretty; }
-  .role + .did, .site + .did { margin-top: 0.75rem; }
+  .site { color: var(--soft); margin-top: 0.125rem; }
+  .did { color: var(--body); margin-top: 0.625rem; text-wrap: pretty; }
+  .role + .did, .site + .did { margin-top: 1rem; }
+  .stack ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .stack.side ul { flex-direction: column; gap: 1.75rem; }
 
-  .stack { margin-top: 4rem; }
-  .stack ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; }
-
-  @media (max-width: 60rem) {
-    main { grid-template-columns: minmax(0, 36rem); gap: 3.5rem; }
-    header { position: static; }
-  }
   @media (max-width: 40rem) {
     :root { --mark: 2.75rem; --gutter: 1rem; }
-    body { font-size: 0.8125rem; }
-    h1 { font-size: 1.375rem; }
-    h3 { font-size: 0.9375rem; }
-    .jobs > li + li { margin-top: 2.5rem; }
+    h2 { font-size: inherit; }
+    .jobs > li + li { margin-top: 3rem; }
   }
   @media print {
     :root { --mark: 2.75rem; }
     html { font-size: 8.75pt; }
     body { font-size: 1rem; line-height: 1.45; }
-    main { display: block; padding: 0; }
-    header { position: static; margin-bottom: 1.5rem; }
+    main { max-width: none; padding: 0; }
     a { text-decoration: none; }
-    .links { margin-top: 0.25rem; }
+    .lede { margin-bottom: 1.5rem; }
+    .lede p, .links { margin-top: 0.25rem; }
+    .site { margin-top: 0; }
     .links .web { display: none; }
     .links a { font-size: 0; }
     .links a::after { content: attr(data-print); font-size: 1rem; }
     h2 { margin-bottom: 0.75rem; }
     h3 { font-size: 1.125rem; }
-    .jobs > li + li { margin-top: 1.25rem; }
+    .jobs > li + li { margin-top: 1rem; }
+    .stack.side ul { flex-flow: row wrap; gap: 0.75rem 3rem; }
     .jobs .mark { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     .did { margin-top: 0.125rem; }
     .role + .did, .site + .did { margin-top: 0.25rem; }
-    .stack { margin-top: 1.5rem; }
+    .case { display: none; }
+    section + section { margin-top: 1.25rem; }
   }
 </style>
 </head>
 <body>
   <main>
-    <header>
+    <header class="lede">
       <h1>Arturo Liranzo</h1>
-      <p class="intro">Product designer in finance and health.</p>
+      <p>Product designer in finance and health.</p>
       <div class="links">
         <a class="web" href="/">Home</a>
+        <a class="web" href="/work/">Work</a>
         <a href="mailto:arturolzo@gmail.com" data-print="arturolzo@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/arturo-liranzo-08b07868/" data-print="linkedin.com/in/arturo-liranzo-08b07868">LinkedIn</a>
         <a class="web" href="/resume.md">resume.md</a>
@@ -143,6 +110,7 @@
             <p class="role">UX Designer</p>
             <p class="site"><a href="https://www.acclivityhealth.com/">acclivityhealth.com</a></p>
             <p class="did">Sole designer, from research to implementation.</p>
+            <p class="did case"><a href="/work/acclivity" aria-label="Acclivity Health case study">Case study</a></p>
           </li>
           <li>
             <img class="mark" src="/logos/signal-advisors.png" alt="" width="52" height="52">
@@ -151,6 +119,7 @@
             <p class="role">Senior Product Designer</p>
             <p class="site"><a href="https://www.signaladvisors.com/">signaladvisors.com</a></p>
             <p class="did">Led design of all wealth products, from idea to market.</p>
+            <p class="did case"><a href="/work/signal-advisors" aria-label="Signal Advisors case study">Case study</a></p>
           </li>
           <li>
             <img class="mark" src="/logos/dept.png" alt="" width="52" height="52">
@@ -160,6 +129,7 @@
             <p class="site"><a href="https://www.deptagency.com/">deptagency.com</a>, formerly Rocket Insights</p>
             <p class="did">Led product design for <a href="https://www.cnbc.com/2019/05/14/indigo-ag-2019-disruptor-50.html">one of the biggest disruptors in the world</a>.</p>
             <p class="did">Helped redesign and launch a <a href="https://www.pathcheck.org/">digital contact tracing platform</a>.</p>
+            <p class="did case"><a href="/work/dept" aria-label="DEPT case study">Case study</a></p>
           </li>
           <li>
             <img class="mark" src="/logos/patientslikeme.png" alt="" width="52" height="52">
@@ -169,6 +139,7 @@
             <p class="site"><a href="https://www.patientslikeme.com/">patientslikeme.com</a></p>
             <p class="did">Designed the iOS and Android apps and their design systems.</p>
             <p class="did">Ran design workshops and helped move the team to Figma.</p>
+            <p class="did case"><a href="/work/patientslikeme" aria-label="PatientsLikeMe case study">Case study</a></p>
           </li>
           <li>
             <span class="mark" aria-hidden="true">B</span>
@@ -192,6 +163,14 @@
             <p class="did">Designed websites and visual identities.</p>
           </li>
         </ol>
+      </section>
+      <section class="stack side">
+        <h2>More work</h2>
+        <ul>
+          <li><h3>Ritmo</h3><p class="did">A <a href="https://artlzo.github.io/ritmo/">side project</a>. The fastest way to write drum notation.</p><p class="did case"><a href="/work/ritmo" aria-label="Ritmo case study">Case study</a></p></li>
+          <li><h3>Northland Church</h3><p class="did">Website and iOS app.</p><p class="did case"><a href="/work/northland" aria-label="Northland Church case study">Case study</a></p></li>
+          <li><h3>Filutowski Eye Institute</h3><p class="did">Website.</p><p class="did case"><a href="/work/filutowski" aria-label="Filutowski Eye Institute case study">Case study</a></p></li>
+        </ul>
       </section>
       <section class="stack">
         <h2>Stack</h2>
