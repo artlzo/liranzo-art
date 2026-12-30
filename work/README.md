@@ -19,6 +19,16 @@ One HTML file per company. `case.css` and `case.js` are shared.
 - Everything that moves gets pause and half speed icons, stops when it is off screen, and does not autoplay for people who prefer reduced motion.
 - The side list is built from the headings.
 
+## Show before and after
+
+```html
+<before-after before="acclivity/reportBefore" after="acclivity/risk">Optional caption</before-after>
+```
+
+One plain window with a divider to drag, and "Before" and "After" buttons that slide it all the way. Put it in a `.feature`. Values work like `device-view` (a desktop scene, shown still, or an image). On phones the window is 720 x 760 instead of 1024 x 640, and has the class `narrow`, so a scene can drop side menus there. It sweeps once when first seen, unless the person prefers reduced motion.
+
+Older screens are redrawn, never screenshots, because the originals show real names and contact details.
+
 ## Make a scene
 
 A scene is real HTML drawn at device size (1024 x 640 or 393 x 852) plus a script that acts it out:

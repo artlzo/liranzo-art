@@ -135,3 +135,29 @@ export const match = { desktop: { html: browser, run: runMatch } };
 export const visits = { desktop: { html: browser, run: runPanel } };
 export const risk = { desktop: { html: shell(overview), run: runRisk } };
 export const drilldown = { desktop: { html: shell(details + overview), run: runDetails } };
+
+/* The older platform, for the before and after views. Redrawn from its public product screenshots. */
+const oldBar = `<div class="obar">${mark}<strong>Acclivity<small>HEALTH</small></strong>${['Home', 'Referral', 'Profile', 'My Calendar', 'Care Coordinators', 'Report', 'QA Report', 'Analytics', 'Admin'].map((x) => `<span${x === 'Profile' ? ' class="on"' : ''}>${x}</span>`).join('')}<span class="end">Change Role</span><span>Logout</span></div>`;
+const TCM = [68, 74, 52, 83, 57, 79, 71, 66, 97, 85, 80, 91], IP = [842, 811, 795, 868, 804, 853, 817, 790, 829, 806, 798, 774];
+const MON = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+const cells = (name, data) => `<tr><td>${name}</td>${data.map((v) => `<td>${v}</td>`).join('')}</tr>`;
+const months = `<tr><th rowspan="2">Totals</th>${[3, 4, 1, 2].map((q, i) => `<th colspan="3">Qtr ${q} ${i < 2 ? 2020 : 2021}</th>`).join('')}</tr><tr>${MON.map((m, i) => `<th>${m}-${i < 6 ? 20 : 21}</th>`).join('')}</tr>`;
+const pct = TCM.map((v, i) => `${Math.round((v / IP[i]) * 100)}%`);
+const report = `<div class="old">${oldBar}<div class="otabs">${['Raw Data Summary', 'Organization List', 'Provider List', 'Advanced Analytics', 'HCC Report', 'Insight Report', 'PMPM Report', 'ACO Report', 'TCM Historical Report'].map((x, i) => `<span${i === 8 ? ' class="on"' : ''}>${x}</span>`).join('')}</div>
+<p class="opick">GROUP : <i>All</i> Organization ID : <i>All Organization IDs Sum…</i> PCP : <i>None selected</i></p><h4>Contract :All<br>Group :All<br>Organization ID : All Organization IDs Summary</h4>
+<h5>TCM Encounters</h5><div class="obars">${TCM.map((v, i) => `<p style="--v:${v}" class="${v > 95 ? 'hi' : v < 60 ? 'lo' : ''}"><b>${v}</b><i></i><span>${i < 6 ? 2020 : 2021}-${String(((i + 6) % 12) + 1).padStart(2, '0')}</span></p>`).join('')}</div>
+<h5 class="plain">Summary</h5><table>${months}${cells('TCM Encounters', TCM)}${cells('IP Discharges', IP)}${cells('% Current', pct)}</table>
+<h5 class="plain">Performance Summary</h5><p><em>Excel</em> <em>Print</em></p><table>${months.replace('Totals', 'Group')}${cells('** All Groups **', pct)}</table></div>`;
+
+const kv = (a, b) => `<td>${a}</td><td class="n">${b}</td>`;
+const HCC = [['I50.9', 'Heart failure, unspecified', 'HCC85', 'Congestive Heart Failure', '05/11/2021', '0.331'], ['J45.40', 'Moderate persistent asthma', 'HCC112', 'Chronic Lung Disorders', '03/29/2021', '0.219'], ['E78.5', 'High cholesterol, unspecified', '--', 'Not risk adjusted', '02/16/2021', '0.000'], ['I35.0', 'Aortic valve stenosis', 'HCC86', 'Valve and Rheumatic Heart Disease', '01/08/2021', '0.274']];
+const appointment = `<div class="old">${oldBar}<div class="ghost"><i></i><p></p><p></p><p></p><p></p></div><div class="oshade"><div class="omodal"><h3>Schedule Appointment<span>×</span></h3><h4>Patient Name: <b>Winslow, Nora</b></h4>
+<dl><dt>DOB:</dt><dd>03/09/1953</dd><dt>Appt Date:</dt><dd>06/22/2021 10:30 AM</dd><dt>Payor Name:</dt><dd>******</dd><dt>Scheduled PCP:</dt><dd>ASH******</dd><dt>Last PCP Visit:</dt><dd>******</dd><dt>AWV Status:</dt><dd>AWV Due 2021-10-04</dd></dl>
+<table><tr class="bar"><th colspan="6">Patient Profile</th></tr><tr class="sub"><th colspan="2">Medical Costs<br>(Last 12 months)</th><th colspan="2">ER, IP &amp; OP Hospitalizations<br>(Last 12 months)</th><th colspan="2">Risk Score</th></tr>
+<tr>${kv('Professional:', '$1,412.08')}${kv('ER Discharges:', 2)}${kv('Current HCC Comm Score:', '1.840')}</tr><tr>${kv('Institutional:', '$903.55')}${kv('Office Visits:', 6)}${kv('Probability of High Util:', '27%')}</tr><tr>${kv('Pharmacy:', '$518.20')}${kv('IP Hospitalizations:', 1)}${kv('Probability of Hosp Admit:', '35%')}</tr><tr class="sum">${kv('Total Expenses:', '$2,833.83')}${kv('Total Visits:', 9)}${kv('Probability of Hosp Readmit:', '4%')}</tr></table>
+<table><tr class="bar"><th>Alerts &amp; Notifications</th></tr><tr><td>High Admit Risk | Fall Risk</td></tr><tr><td>Rx Compliance Issue - [Heart Failure]</td></tr></table>
+<table><tr class="bar"><th colspan="6">HCC Summary - PLEASE ADDRESS AND RECODE ACCORDINGLY</th></tr><tr class="sub">${['DX Code:', 'Description', 'HCC', 'Description', 'Date', 'RAF Score'].map((x) => `<th>${x}</th>`).join('')}</tr>${HCC.map((r) => `<tr>${r.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>
+<table><tr class="bar"><th colspan="2">Suspected Condition: (Rx w/o ICD Code)</th></tr><tr><td>thyroid condition</td><td>deficiency anemia condition</td></tr></table><table><tr class="bar"><th colspan="2">Patient Utilization</th></tr><tr class="sub"><th>ER</th><th>InPatient</th></tr><tr><td>04/18/2021 - Northgate Hospital</td><td>02/09/2021 - Lakeside Hospital</td></tr><tr><td>01/27/2021 - Lakeside Hospital</td><td></td></tr></table></div></div></div>`;
+export const reportBefore = { desktop: { html: report } };
+export const historyBefore = { desktop: { html: appointment } };
+export const historyAfter = { desktop: { html: browser.replace('class="ah"', 'class="ah open"') } };

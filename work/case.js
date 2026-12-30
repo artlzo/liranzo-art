@@ -286,6 +286,107 @@ class DeviceView extends HTMLElement {
 }
 customElements.define('device-view', DeviceView);
 
+// <before-after before="acclivity/reportBefore" after="acclivity/risk">Caption</before-after>
+// Two desktop screens in one window, with a divider to drag. No device around it.
+// Values work like device-view: a scene, shown still, or an image. Before is on the left.
+class BeforeAfter extends HTMLElement {
+  async connectedCallback() {
+    if (this.ready) return;
+    this.ready = true;
+    const caption = this.textContent.trim();
+    const title = this.closest('.feature')?.querySelector('h2')?.textContent ?? caption;
+    this.replaceChildren(node(`<div class="compare"><div class="ends"><button type="button">Before</button><button type="button">After</button></div>
+      <div class="window"><div class="half" role="img" aria-label="${title}, before"></div><div class="half after" role="img" aria-label="${title}, after"></div>
+      <div class="divider" role="slider" tabindex="0" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100"><i><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></i></div></div></div>`));
+    if (caption) this.append(Object.assign(node('<p class="caption"></p>'), { textContent: caption }));
+    this.window = this.querySelector('.window');
+    this.divider = this.querySelector('.divider');
+    this.ends = [...this.querySelectorAll('.ends button')];
+    this.halves = [...this.querySelectorAll('.half')];
+    this.set(50);
+    this.ends[0].onclick = () => this.slide(100);
+    this.ends[1].onclick = () => this.slide(0);
+    this.divider.onkeydown = (e) => {
+      const to = { ArrowLeft: this.at - 5, ArrowDown: this.at - 5, ArrowRight: this.at + 5, ArrowUp: this.at + 5, Home: 0, End: 100 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      this.halt();
+      this.set(to);
+    };
+    this.drag();
+    new ResizeObserver(() => this.fit()).observe(this.window);
+    await Promise.all(['before', 'after'].map((side, i) => this.fill(this.halves[i], this.getAttribute(side))));
+    this.fit();
+    // One slow sweep the first time it is seen, to show that it moves.
+    if (calm) return;
+    const eye = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      eye.disconnect();
+      if (this.touched) return;
+      for (const x of [82, 18, 50]) if (!(await this.slide(x, 1300, true))) return;
+    }, { threshold: 0.7 });
+    eye.observe(this.window);
+  }
+  async fill(half, src) {
+    if (/\.\w+$/.test(src)) { half.append(Object.assign(node('<img alt="">'), { src })); return; }
+    const [file, scene] = src.split('/');
+    const m = await import(`./scenes/${file}.js`);
+    half.append(node(`<div class="ui">${m[scene].desktop.html}</div>`));
+  }
+  // Drawn at desktop size, then scaled. Phones get a narrower, taller window, so text stays readable.
+  fit() {
+    const narrow = small.matches, [w, h] = narrow ? [720, 760] : [1024, 640];
+    this.window.classList.toggle('narrow', narrow);
+    this.window.style.aspectRatio = `${w} / ${h}`;
+    const k = this.window.clientWidth / w;
+    for (const ui of this.querySelectorAll('.half > .ui')) Object.assign(ui.style, { width: `${w}px`, height: `${h}px`, transform: `scale(${k})` });
+  }
+  set(x) {
+    this.at = Math.min(100, Math.max(0, x));
+    this.window.style.setProperty('--x', `${this.at}%`);
+    this.divider.setAttribute('aria-valuenow', Math.round(this.at));
+    this.divider.setAttribute('aria-valuetext', `${Math.round(this.at)}% before`);
+    this.ends[0].classList.toggle('on', this.at > 12);
+    this.ends[1].classList.toggle('on', this.at < 88);
+  }
+  halt() { this.touched = true; cancelAnimationFrame(this.raf); this.done?.(false); }
+  slide(to, ms = 650, auto) {
+    if (!auto) this.halt();
+    if (calm) { this.set(to); return Promise.resolve(true); }
+    const from = this.at, t0 = performance.now();
+    return new Promise((done) => {
+      this.done = done;
+      const step = (now) => {
+        const x = Math.min(Math.max(now - t0, 0) / ms, 1);
+        this.set(from + (to - from) * EASE(x));
+        if (x < 1) this.raf = requestAnimationFrame(step); else done(true);
+      };
+      this.raf = requestAnimationFrame(step);
+    });
+  }
+  drag() {
+    const box = this.window;
+    const where = (e) => { const r = box.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 100; };
+    let start = null, moved = false;
+    box.onpointerdown = (e) => {
+      if (e.button) return;
+      this.halt();
+      start = e.clientX; moved = false;
+      box.setPointerCapture(e.pointerId);
+    };
+    // Up and down still scrolls the page (touch-action in case.css).
+    box.onpointermove = (e) => {
+      if (start === null) return;
+      if (!moved && Math.abs(e.clientX - start) < 4) return;
+      moved = true;
+      this.set(where(e));
+    };
+    box.onpointerup = (e) => { if (start !== null && !moved) this.slide(where(e), 450); start = null; };
+    box.onpointercancel = () => { start = null; };
+  }
+}
+customElements.define('before-after', BeforeAfter);
+
 // The side list comes from the feature headings. The Work page calls this too,
 // when it opens a case study in place.
 export function contents(page) {
